@@ -1,0 +1,21 @@
+name: A card
+description: A sharper question, a better picture, or a card that should be another one
+title: "Card: "
+body:
+  - type: input
+    id: number
+    attributes:
+      label: Which card?
+      placeholder: KU-14
+    validations: { required: true }
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong with it?
+      description: Where did you use it, and what happened?
+    validations: { required: true }
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would be better?
+      description: One question that a person could ask out loud, and that is hard to answer with "yes".

@@ -1,0 +1,13 @@
+version: 2
+updates:
+  # The renderer and the font reader decide the bytes in dist/. Build again after an update.
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: monthly }
+    commit-message: { prefix: chore }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+    commit-message: { prefix: ci }
+    groups:
+      actions: { patterns: ["*"] }

@@ -1,0 +1,14 @@
+# The owner reviews everything. The lines below name what must never change without that.
+*                          @vicenteopaso
+/cards/                    @vicenteopaso
+/deck.json                 @vicenteopaso
+/docs/                     @vicenteopaso
+/sdd.yaml                  @vicenteopaso
+/sdd.schema.json           @vicenteopaso
+/AGENTS.md                 @vicenteopaso
+/.github/                  @vicenteopaso
+/scripts/                  @vicenteopaso
+/LICENSE.md                @vicenteopaso
+/LICENSES/                 @vicenteopaso
+/ADDITIONAL-PERMISSION.md  @vicenteopaso
+/CREDITS.md                @vicenteopaso

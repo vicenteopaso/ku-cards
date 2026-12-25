@@ -12,6 +12,14 @@ npm run build
 npm run verify
 ```
 
+## How a change starts
+
+Typos and sharper wording: open a pull request. A different question, a new picture or a new file starts with a [spec](./docs/specs/README.md). The rules that hold for every change are in the [constitution](./docs/CONSTITUTION.md). Agents start with [AGENTS.md](./AGENTS.md).
+
+Work on a branch. The title of a pull request looks like `fix: shorten the question on KU-22`, and CI checks that the sections of the template are there.
+
+Optional: `git config core.hooksPath .husky` looks for secrets before each commit.
+
 ## Change a card
 
 1. Edit its file in `cards/`. One `key: value` per line; the fields are the ones you see there.
@@ -28,7 +36,7 @@ A question should be:
 
 ## Change a picture
 
-Pictures are drawn in `src/art.mjs`. One rule holds the deck together: dark is known, and the white shape with the broken outline is not. Nothing else is white. The tests check this.
+Each object is a model in `engrave/objects/`, and its unknown part is marked `gap`. After a change run `npm run engrave`, which writes `plates/`, and then `npm run build`. Commit the model, the plate and `dist/` together. One rule holds the deck together: what is known is engraved, and what is not known is blank white paper. Nothing else is white. The tests check this, and [ADR-0005](./docs/adr/0005-engrave-from-models.md) has the reasons.
 
 ## If the files differ only on your machine
 
