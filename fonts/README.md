@@ -1,10 +1,10 @@
 # Fonts
 
-Both fonts are under the SIL Open Font License 1.1. They come from [Google Fonts](https://github.com/google/fonts). Libre Franklin is a variable font and is stored here at one fixed weight. Nothing else was changed.
+One typeface in two weights, under the SIL Open Font License 1.1. It is the Latin part of the variable font from [Google Fonts](https://fonts.google.com/specimen/Host+Grotesk), taken from the npm package `@fontsource-variable/host-grotesk` 5.3.1 and stored here at two fixed weights. Nothing else was changed.
 
 | File | From | Weight | Licence |
 | --- | --- | --- | --- |
-| `Gloock-Regular.ttf` | Gloock | 400 | [Gloock-OFL.txt](./Gloock-OFL.txt) |
-| `LibreFranklin-SemiBold.ttf` | Libre Franklin | 600 | [LibreFranklin-OFL.txt](./LibreFranklin-OFL.txt) |
+| `HostGrotesk-SemiBold.ttf` | Host Grotesk | 600 | [HostGrotesk-OFL.txt](./HostGrotesk-OFL.txt) |
+| `HostGrotesk-Medium.ttf` | Host Grotesk | 500 | [HostGrotesk-OFL.txt](./HostGrotesk-OFL.txt) |
 
 They are needed only to build the cards. In the finished files all text is outlines.

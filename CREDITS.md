@@ -8,4 +8,4 @@ The idea grew out of a comment on one of his LinkedIn posts.
   This is the only place to change: every other page links here.
 -->
 
-Typefaces: [Gloock](https://github.com/duartp/gloock) by The Gloock Project Authors and [Libre Franklin](https://github.com/googlefonts/Libre-Franklin) by The Libre Franklin Project Authors, both under the SIL Open Font License.
+Typeface: [Host Grotesk](https://github.com/Element-Type/HostGrotesk) by The Host Grotesk Project Authors, under the SIL Open Font License.

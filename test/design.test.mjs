@@ -3,7 +3,7 @@ import test from "node:test";
 import { plate } from "../src/art.mjs";
 import { backShapes, cardShapes } from "../src/card.mjs";
 import { loadDeck } from "../src/deck.mjs";
-import { question, spaceFor } from "../src/layout.mjs";
+import { question, wordsOf } from "../src/layout.mjs";
 import { BACK, CARD, GAP, INKS, TYPE } from "../src/theme.mjs";
 import { measure } from "../src/type.mjs";
 
@@ -21,45 +21,47 @@ const contrast = (a, b) => {
   return (hi + 0.05) / (lo + 0.05);
 };
 
-test("text is at least 7:1 against its card (WCAG AAA), also where the fine pattern runs behind it", () => {
-  for (const [kind, { stock, ground, line }] of Object.entries(INKS)) {
-    assert.ok(contrast(line, stock) >= 7, `${kind}: ${contrast(line, stock).toFixed(1)}`);
-    assert.ok(contrast(line, ground) >= 4.5, `${kind} on the pattern: ${contrast(line, ground).toFixed(1)}`);
+test("text is at least 7:1 against its card (WCAG AAA)", () => {
+  for (const [suit, { stock, line }] of [...Object.entries(INKS), ["back", { stock: BACK.stock, line: BACK.text }]]) {
+    assert.ok(contrast(line, stock) >= 7, `${suit}: ${contrast(line, stock).toFixed(1)}`);
   }
-  assert.ok(contrast(BACK.text, BACK.stock) >= 7);
 });
 
-test("every question fits in four lines, inside the margins", () => {
+test("every question fits in three lines, inside the margins", () => {
   for (const c of deck.cards) {
     const lines = question(c.question);
-    assert.ok(lines.length <= 4, `${c.id} needs ${lines.length} lines`);
+    assert.ok(lines.length <= 3, `${c.id} needs ${lines.length} lines`);
     for (const l of lines) assert.ok(measure(l.text, TYPE.question) <= CARD.width - 2 * CARD.margin, c.id);
     assert.equal(lines.map((l) => l.text).join(" "), c.question);
   }
 });
 
-test("every object sits between the label and the question", () => {
+const points = ({ known, unknown, wires }) =>
+  [known, ...unknown, ...wires.map((w) => w.line)].flatMap((p) => p.commands).filter((c) => c.length > 1).map((c) => c.slice(-2));
+
+test("every object keeps clear of the question", () => {
+  const air = 14;
   for (const c of deck.cards) {
-    const space = spaceFor(c);
-    const { known, unknown } = plate(c.art);
-    for (const p of [known, ...unknown]) {
-      const { y0, y1 } = p.bounds();
-      assert.ok(y0 >= space.y0 - 4 && y1 <= space.y1 + 4, `${c.id}: ${y0} to ${y1}, but the space is ${space.y0} to ${space.y1}`);
+    const boxes = wordsOf(c.question);
+    for (const [x, y] of points(plate(c.art))) {
+      const hit = boxes.some((b) => x > b.x0 - air && x < b.x1 + air && y > b.y0 - air && y < b.y1 + air);
+      assert.ok(!hit, `${c.id}: the object touches the words at ${x}, ${y}`);
     }
   }
 });
 
-test("the number and the title do not collide", () => {
+test("every object fills its card and keeps its unknown part in view", () => {
+  const { width: W, height: H } = CARD;
+  const inside = ([x, y]) => x >= 0 && x <= W && y >= 0 && y <= H;
   for (const c of deck.cards) {
-    const free = CARD.width - 2 * CARD.margin - measure(c.id, TYPE.id) - measure(c.title, TYPE.title);
-    assert.ok(free > 24, `${c.id}: only ${free.toFixed(0)} units left`);
-  }
-});
-
-test("the rank and the label do not collide", () => {
-  for (const c of deck.cards) {
-    const free = CARD.width - 2 * CARD.margin - 40 - measure(deck.kinds[c.kind].label, TYPE.label) - measure(c.rank, TYPE.rank);
-    assert.ok(free > 30, `${c.id}: only ${free.toFixed(0)} units left`);
+    const { known, unknown } = plate(c.art);
+    const box = [known, ...unknown].map((p) => p.bounds());
+    const [x0, x1] = [Math.max(0, Math.min(...box.map((b) => b.x0))), Math.min(W, Math.max(...box.map((b) => b.x1)))];
+    const [y0, y1] = [Math.max(0, Math.min(...box.map((b) => b.y0))), Math.min(H, Math.max(...box.map((b) => b.y1)))];
+    assert.ok((x1 - x0) * (y1 - y0) > 0.24 * W * H, `${c.id} covers ${(((x1 - x0) * (y1 - y0)) / (W * H)).toFixed(2)} of its card`);
+    const seen = points({ known: unknown[0], unknown: unknown.slice(1), wires: [] });
+    const share = seen.filter(inside).length / seen.length;
+    assert.ok(share > 0.5, `${c.id}: only ${(share * 100).toFixed(0)}% of the unknown part's outline is on the card`);
   }
 });
 

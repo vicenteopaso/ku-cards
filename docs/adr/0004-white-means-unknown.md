@@ -1,6 +1,6 @@
 # ADR-0004: White means unknown
 
-**Status:** Accepted
+**Status:** Accepted, changed in part by [ADR-0008](./0008-close-up-cards.md)
 
 ## Context
 

@@ -1,28 +1,19 @@
-// Where things sit on a card. The engraver reads this too, so that every object is
-// cut to the size of the space its question leaves.
+// Where things sit on a card: a line with the mark, the rank and the number, then the
+// question, then the object, which is cropped by the edges.
 
-import { loadCards } from "./source.mjs";
 import { CARD, TYPE } from "./theme.mjs";
-import { wrap } from "./type.mjs";
+import { measure, wrap } from "./type.mjs";
 
-const { width: W, height: H, margin: M } = CARD;
+const { width: W, margin: M } = CARD;
 
-export const question = (text) => {
-  const lines = wrap(text, TYPE.question, W - 2 * M);
-  const last = H - 118;
-  return lines.map((t, i) => ({ text: t, y: last - (lines.length - 1 - i) * TYPE.question.leading }));
-};
+export const HEAD = { baseline: 71, mark: { x: M, y: 47, size: 26 }, rank: M + 40 };
 
-/** The space between the label and the question. */
-export const spaceFor = (card) => ({
-  x0: 42,
-  y0: 98,
-  x1: W - 42,
-  y1: question(card.question)[0].y - TYPE.question.size * 0.76 - 30,
-});
+const FIRST = 145; // baseline of the first line of the question
+const MEASURE = W - 2 * M - 2;
 
-export const artBox = (plate) => {
-  const card = loadCards().find((c) => c.art === plate);
-  if (!card) throw new Error(`No card uses the plate "${plate}"`);
-  return spaceFor(card);
-};
+export const question = (text) =>
+  wrap(text, TYPE.question, MEASURE).map((t, i) => ({ text: t, y: FIRST + i * TYPE.question.leading }));
+
+/** The boxes that the words of a question fill. The object keeps clear of them. */
+export const wordsOf = (text) =>
+  question(text).map((l) => ({ x0: M, y0: l.y - 34, x1: M + measure(l.text, TYPE.question), y1: l.y + 12 }));

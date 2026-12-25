@@ -2,7 +2,7 @@
 
 **Fifty-two questions that get an AI coding agent, or anyone else, to say what they did not check.**
 
-![All fifty-two KU Cards in four rows of thirteen: oxblood for what the diff shows, green for what the author knows, deep blue for what the reviewer asks, and umber for what happens after the merge. Each card is an engraved object with one part left as blank white paper.](./dist/overview.png)
+![All fifty-two KU Cards in four rows of thirteen: burgundy for what the diff shows, petrol for what the author knows, midnight blue for what the reviewer asks, and graphite for what happens after the merge. On each card a question stands above a large engraved object, cropped by the edges, with one part left as blank white paper.](./dist/overview.png)
 
 KU Cards is short for **Known Unknowns Cards**, and it is meant to sound like "cue cards". A cue card prompts a speaker on what to say. These prompt a coding agent, or anyone else who opens a pull request, on what to admit.
 
@@ -104,7 +104,7 @@ Each card also has a line on why it matters, a good answer and a weak one. They 
 
 A number, once given, keeps its meaning forever. Wording may improve. A question that changes its purpose gets a new number.
 
-**How to read a card.** Each picture is an ordinary object, engraved the way a banknote is: every tone is made of fine lines that follow the form. What is known is engraved. What is not known is left as blank paper, and nothing else on a card is white. The mark at the top is the suit, and the words beside it tell you when to ask. The corner has the rank.
+**How to read a card.** The symbol is the suit, and the letter or number beside it is the rank. Below the question is an ordinary object, engraved the way a banknote is: every tone is made of lines that follow the form. What is known is engraved. What is not known is left as blank paper, and nothing else on a card is white. When to ask a card is in the table above, not on the card.
 
 ## What a card cannot do
 
