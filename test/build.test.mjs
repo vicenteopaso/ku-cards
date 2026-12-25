@@ -65,6 +65,15 @@ test("print shop file: 53 pages, 63 x 88 mm trim, 3 mm bleed on each side", () =
   });
 });
 
+test("home sheets: every sheet has nine backs, also the last one, so no card has a blank back", () => {
+  for (const name of Object.keys(SHEETS)) {
+    const content = contentOf(readFileSync(join(one, `print/ku-cards-home-${name}.pdf`)));
+    const calls = [...content.matchAll(/\/(\w+) Do\b/g)].map((m) => m[1]);
+    const uses = calls.reduce((n, id) => n.set(id, (n.get(id) ?? 0) + 1), new Map());
+    assert.equal(Math.max(...uses.values()), 6 * 9, name);
+  }
+});
+
 test("home sheets: right paper size, cards at full size, inside the printable area", () => {
   for (const [name, [w, h]] of Object.entries(SHEETS)) {
     const media = boxes(`print/ku-cards-home-${name}.pdf`, "MediaBox");
