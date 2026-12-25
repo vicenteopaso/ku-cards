@@ -10,3 +10,4 @@ Short notes on choices that someone may otherwise undo by accident. To change a 
 | [0004](./0004-white-means-unknown.md) | White means unknown | Accepted |
 | [0005](./0005-engrave-from-models.md) | Engrave the pictures from models | Accepted |
 | [0006](./0006-a-full-deck.md) | A full deck of fifty-two | Accepted |
+| [0007](./0007-adopt-the-sdd-template.md) | Adopt the SDD template, in a small form | Proposed |

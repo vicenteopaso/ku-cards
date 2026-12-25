@@ -1,0 +1,151 @@
+# Machine-readable description of this repository. Only docs/CONSTITUTION.md ranks higher.
+# CI validates it against sdd.schema.json and scripts/check-sdd-refs.mjs.
+
+version: 1
+name: "ku-cards"
+description: >
+  KU Cards (Known Unknowns Cards): fifty-two questions about what the author of a change
+  does not know, as text, pictures and print files. Free to use, not to sell.
+status: draft # nothing has been released yet
+
+principles:
+  - spec-first
+  - one-source-per-card
+  - accessibility
+  - reproducible-files
+  - numbers-never-change-meaning
+
+constitution:
+  path: docs/CONSTITUTION.md
+  # ci:<check> | hook | review | codeowners | script:<name>
+  enforcement:
+    CONSTITUTION-01: [review, ci:pr-template-check]
+    CONSTITUTION-02: [review, ci:pr-template-check]
+    CONSTITUTION-03: [ci:sdd-check, script:check-sdd-refs]
+    CONSTITUTION-04: [ci:verify, review]
+    CONSTITUTION-07: [codeowners, review]
+    CONSTITUTION-08: [codeowners, review]
+    CONSTITUTION-09: [hook, ci:audit-secrets]
+    CONSTITUTION-10: [ci:verify]
+    CONSTITUTION-11: [ci:verify, review]
+    CONSTITUTION-12: [ci:verify, review]
+    CONSTITUTION-13: [ci:verify, review]
+    CONSTITUTION-14: [codeowners, review]
+    CONSTITUTION-16: [ci:sdd-check, ci:verify, review]
+    CONSTITUTION-17: [codeowners, review]
+    CONSTITUTION-18: [ci:verify, review]
+    CONSTITUTION-19: [ci:verify]
+    CONSTITUTION-20: [ci:verify]
+    CONSTITUTION-21: [ci:verify, review]
+    CONSTITUTION-22: [ci:verify, codeowners, review]
+    CONSTITUTION-23: [ci:verify, review]
+    CONSTITUTION-24: [review]
+
+stack:
+  runtime: node24 # .nvmrc. Node 22 also works.
+  package-manager: npm
+  framework: none
+  language: javascript-esm
+  dependencies: ["@resvg/resvg-js", "opentype.js"] # pinned, used by the build only
+  testing: node-test
+  distribution: git-tag # files are linked and downloaded at a tag
+  reference-platform: linux-x64 # dist/ is compared byte for byte there (ADR-0002)
+
+standards:
+  coding:
+    languages: [js]
+    linting: none # ADR-0007: a small build, covered by tests and by comparing its output
+  architecture:
+    patterns:
+      - one-text-file-per-card
+      - everything-in-dist-is-built
+      - one-list-of-shapes-for-screen-and-print
+    layers:
+      cards:
+        paths: ["cards", "deck.json"]
+        may-import: []
+        rules: "Text only. One key: value per line."
+      engrave:
+        paths: ["engrave"]
+        may-import: [build] # only the size of the picture, from src/layout.mjs
+        rules: "Turns models of objects into plates/. Slow, and run by hand after a model changes."
+      build:
+        paths: ["src"]
+        may-import: [cards]
+        must-not-import: [engrave]
+        rules: "Reads cards/, deck.json, plates/ and fonts/, and writes dist/ and the table in README.md."
+    prohibited:
+      - editing dist/ or plates/ by hand
+      - naming a card by its number in code
+      - a date, a random number or an installed font in the build
+
+accessibility:
+  targets: [wcag-2.1-aa, contrast-7-to-1-on-cards]
+  checks:
+    manual: [read-the-alt-text-without-the-picture, look-at-the-card-at-300-px]
+    automated: ["npm test (contrast, alt text, suits that differ in shape and not only in colour)"]
+
+security:
+  secrets-management:
+    - "The repository needs no secrets. scripts/scan-secrets.mjs looks for them in CI and in the pre-commit hook."
+  rules:
+    - "Workflows have read-only permission and actions pinned by commit."
+
+devex:
+  commands:
+    build: npm run build
+    engrave: npm run engrave
+    test: npm test
+    check-generated: npm run check
+    check-docs: npm run check:docs
+    verify: npm run verify
+  ci:
+    # Names of the jobs in .github/workflows. Make them required in the branch rules.
+    required-checks:
+      - verify # tests, and dist/ compared with a fresh build
+      - sdd-check # sdd.yaml, traceability, links, versions
+      - audit-secrets
+      - pr-template-check # title, sections, ADR link when required
+  pr:
+    template: .github/PULL_REQUEST_TEMPLATE.md
+    title-format: "type: summary  (feat|fix|chore|docs|refactor|test|perf|ci)"
+    adr-required-for: [architecture-change, constitution-amendment]
+
+specs:
+  directory: docs/specs
+  template: docs/specs/_template
+  statuses: [draft, approved, implemented, superseded]
+  required-for: [a-new-or-different-question, a-change-of-the-look, a-new-or-removed-file]
+  exempt: [typos, sharper-wording-with-the-same-purpose, dependency-patch-updates]
+adr:
+  directory: docs/adr
+  statuses: [proposed, accepted, deprecated, superseded]
+
+ai-governance:
+  entry-points: [AGENTS.md, CLAUDE.md, .github/copilot-instructions.md]
+  sources-of-truth:
+    - ./docs/CONSTITUTION.md
+    - ./sdd.yaml
+    - ./docs/specs/README.md
+    - ./docs/adr/README.md
+    - ./CONTRIBUTING.md
+  autonomy:
+    autonomous:
+      - "Fix typos, tests and documents"
+      - "Run npm run build and npm run verify"
+    ask-first:
+      - "Change the wording of a question"
+      - "Change a picture, a colour, a font or the layout"
+      - "Add a file to dist/, a dependency or a format"
+      - "Touch CI, permissions or sdd.yaml"
+    never:
+      - "Give a number to another question"
+      - "Change the licence, the additional permission or the credits"
+      - "Edit dist/ or plates/ by hand"
+      - "Move a released tag, commit secrets, or push directly to main"
+  rules:
+    - "Read the Constitution and the spec for the part you change."
+    - "Look at the picture at 300 px wide before you call a visual change done."
+    - "Commit the source and dist/ together."
+  safety:
+    - "Stop and ask if a request conflicts with the Constitution."

@@ -3,15 +3,18 @@ name: CI
 on:
   push:
     branches: [main]
+    tags: ["v*"]
   pull_request:
 
 permissions:
   contents: read
 
+# The names of the jobs are the checks listed in sdd.yaml (devex.ci.required-checks).
 jobs:
   verify:
+    name: verify
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -23,3 +26,31 @@ jobs:
       - run: npm test
       - name: dist/ matches the sources
         run: npm run check
+
+  sdd-check:
+    name: sdd-check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - name: sdd.yaml is valid
+        run: npx --yes ajv-cli@5.0.0 validate --spec=draft7 -s sdd.schema.json -d sdd.yaml
+      - name: References, links and versions
+        run: npm run check:docs
+      - name: The governance scripts themselves
+        run: npm run test:governance
+
+  audit-secrets:
+    name: audit-secrets
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: node scripts/scan-secrets.mjs

@@ -4,9 +4,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- Governance after web-app-sdd-template, in a small form: constitution, `sdd.yaml`, specs, checks and instructions for agents.
+
 ## [0.1.0]
 
 ### Added
 
 - Fifty-two cards in four suits, KU-01 to KU-52, and a back.
-- `cards.json`, SVG, PNG in two sizes, home printing sheets for A4 and US Letter, a print shop file at 63 x 88 mm with 3 mm bleed, and a mask for a spot finish.
+- `cards.json`, SVG, PNG, home printing sheets for A4 and US Letter, a print shop file at 63 x 88 mm with 3 mm bleed, and a mask for a spot finish.
