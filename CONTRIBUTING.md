@@ -30,13 +30,13 @@ Keep the purpose of a card. If the question should be about something else, it n
 
 A question should be:
 
-- one question that a person could ask out loud, and that fits on the card in four lines;
+- one question that a person could ask out loud, and that fits on the card in three lines;
 - hard to answer with "yes" or "done";
 - about something the author knows and the diff does not show.
 
 ## Change a picture
 
-Each object is a model in `engrave/objects/`, and its unknown part is marked `gap`. After a change run `npm run engrave`, which writes `plates/`, and then `npm run build`. Commit the model, the plate and `dist/` together. One rule holds the deck together: what is known is engraved, and what is not known is blank white paper. Nothing else is white. The tests check this, and [ADR-0005](./docs/adr/0005-engrave-from-models.md) has the reasons.
+Each object is a model in `engrave/objects/`, and its unknown part is marked `gap`. How the card crops it is in `engrave/crops.mjs`: its width, and where the middle of the unknown part goes. After a change run `npm run engrave`, which writes `plates/`, and then `npm run build`. Commit the model, the plate and `dist/` together. One rule holds the deck together: what is known is engraved, and what is not known is blank white paper. Nothing else is white. The tests check this, and [ADR-0005](./docs/adr/0005-engrave-from-models.md) has the reasons.
 
 ## If the files differ only on your machine
 

@@ -437,30 +437,53 @@ const edges = (seen, keep, parts, margin) => {
   return lines;
 };
 
-/** Sizes and places a model so that it fills `box`. Parts marked `off` may run off the card. */
-export const fit = (model, view, box) => {
-  let m = model;
-  for (let turn = 0; turn < 3; turn += 1) {
-    const { w, h, res, x0, y0, part, project } = look(m, view, 0.4, true);
-    let [a, b, c, d] = [Infinity, Infinity, -Infinity, -Infinity];
-    const add = (x, y) => {
-      a = min(a, x);
-      b = min(b, y);
-      c = max(c, x);
-      d = max(d, y);
-    };
-    for (let q = 0; q < w * h; q += 1) if (part[q] >= 0 && !m.parts[part[q]].off) add(x0 + (q % w) / res, y0 + floor(q / w) / res);
-    for (const { points } of m.wires ?? []) for (const p of points) add(...project(p).slice(0, 2));
-    for (const { points } of m.strokes ?? []) for (const [x, y] of points) add(x, y);
-    const k = min((box.x1 - box.x0) / (c - a), (box.y1 - box.y0) / (d - b));
-    const [tx, ty] = [(box.x0 + box.x1) / 2 - ((a + c) / 2) * k, (box.y0 + box.y1) / 2 - ((b + d) / 2) * k];
-    m = {
-      ...m,
-      camera: { ...m.camera, scale: m.camera.scale * k, centre: [m.camera.centre[0] * k + tx, m.camera.centre[1] * k + ty] },
-      strokes: m.strokes?.map((s) => ({ ...s, points: s.points.map(([x, y]) => [x * k + tx, y * k + ty]) })),
-    };
+/** Scales a model's picture by `k` around the origin and moves it by `tx`, `ty`. */
+const shift = (m, k, tx, ty) => ({
+  ...m,
+  camera: { ...m.camera, scale: m.camera.scale * k, centre: [m.camera.centre[0] * k + tx, m.camera.centre[1] * k + ty] },
+  strokes: m.strokes?.map((s) => ({ ...s, points: s.points.map(([x, y]) => [x * k + tx, y * k + ty]) })),
+});
+
+/** The box around a model on the card, without the parts marked `off`, and the middle of the unknown part. */
+const extent = (m, view, res) => {
+  const { w, h, x0, y0, part, project } = look(m, view, res, true);
+  let [a, b, c, d] = [Infinity, Infinity, -Infinity, -Infinity];
+  let [gx, gy, n] = [0, 0, 0];
+  const add = (x, y) => {
+    a = min(a, x);
+    b = min(b, y);
+    c = max(c, x);
+    d = max(d, y);
+  };
+  for (let q = 0; q < w * h; q += 1) {
+    if (part[q] < 0) continue;
+    const { off, gap } = m.parts[part[q]];
+    const [x, y] = [x0 + (q % w) / res, y0 + floor(q / w) / res];
+    if (!off) add(x, y);
+    if (gap) {
+      gx += x;
+      gy += y;
+      n += 1;
+    }
   }
-  return m;
+  for (const { points } of m.wires ?? []) for (const p of points) add(...project(p).slice(0, 2));
+  for (const { points } of m.strokes ?? []) for (const [x, y] of points) add(x, y);
+  return { a, b, c, d, gx: gx / n, gy: gy / n };
+};
+
+/** Makes the object `width` wide, and puts the middle of its unknown part at `x`, `y`. */
+export const place = (model, [width, x, y]) => {
+  const view = { x0: 0, y0: 0, x1: 700, y1: 700 };
+  let m = model;
+  // Bring the whole object into view first, because a model can start at any size.
+  for (let turn = 0; turn < 3; turn += 1) {
+    const { a, b, c, d } = extent(m, { x0: -400, y0: -400, x1: 1030, y1: 1000 }, 0.4);
+    const k = min(560 / (c - a), 560 / (d - b));
+    m = shift(m, k, 350 - ((a + c) / 2) * k, 350 - ((b + d) / 2) * k);
+  }
+  const { a, c, gx, gy } = extent(m, view, 1);
+  const k = width / (c - a);
+  return shift(m, k, x - gx * k, y - gy * k);
 };
 
 export const engrave = (model, view, { res = 1.5, pitch = 3.35, margin = 2.3, finest = 0.5, full = 0.86 } = {}) => {

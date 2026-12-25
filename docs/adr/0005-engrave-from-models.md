@@ -1,6 +1,6 @@
 # ADR-0005: Engrave the pictures from models
 
-**Status:** Accepted
+**Status:** Accepted, changed in part by [ADR-0008](./0008-close-up-cards.md)
 
 ## Context
 

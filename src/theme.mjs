@@ -5,21 +5,23 @@ export const CARD = { width: 630, height: 880, bleed: 30, radius: 30, margin: 50
 
 export const GAP = "#FFFFFF"; // what is not known: nothing else in the deck is white
 
-/** One deep ground for each suit. `line` engraves and writes; `ground` draws the fine pattern behind. */
+/**
+ * One deep, quiet ground for each suit: burgundy, petrol, midnight and graphite.
+ * `line` engraves and writes.
+ */
 export const INKS = {
-  delta: { stock: "#4B0F1E", ground: "#742637", line: "#FFC9BC" },
-  ring: { stock: "#0A3933", ground: "#17594F", line: "#C6EBD3" },
-  speech: { stock: "#221F4D", ground: "#3E3A7C", line: "#D4D0FF" },
-  moon: { stock: "#38220F", ground: "#5D4022", line: "#FBD9A6" },
+  delta: { stock: "#4C1026", line: "#FBC4CB" },
+  ring: { stock: "#07363F", line: "#AEE3E4" },
+  speech: { stock: "#12264F", line: "#BCD1FF" },
+  moon: { stock: "#1E212A", line: "#CDD3E3" },
 };
 
-/** The back belongs to no kind, so it has a ground of its own. */
-export const BACK = { stock: "#17131F", ground: "#3A3247", text: "#EFE6F2" };
+/** The back belongs to no suit, so it has a ground of its own. */
+export const BACK = { stock: "#101420", text: "#E3E6F2" };
 
+/** `tracking` is in shares of the size: large type is set closer than small type. */
 export const TYPE = {
-  question: { font: "display", size: 58, leading: 62 },
-  id: { font: "display", size: 38 },
-  rank: { font: "display", size: 46 },
-  title: { font: "text", size: 26 },
-  label: { font: "text", size: 26 },
+  question: { font: "strong", size: 46, leading: 50, tracking: -0.035 },
+  rank: { font: "strong", size: 34, tracking: -0.02 },
+  id: { font: "plain", size: 25, tracking: -0.005 },
 };

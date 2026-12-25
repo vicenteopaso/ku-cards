@@ -2,10 +2,9 @@
 // that list, so the screen version and the print version cannot differ.
 
 import { plate } from "./art.mjs";
-import { rings } from "./guilloche.mjs";
 import { ellipse, path, polygon, rect, roundRect } from "./path.mjs";
 import { BACK, CARD, GAP, INKS, TYPE } from "./theme.mjs";
-import { question } from "./layout.mjs";
+import { HEAD, question } from "./layout.mjs";
 import { measure, outline } from "./type.mjs";
 
 const { width: W, height: H, bleed: B, margin: M } = CARD;
@@ -38,30 +37,19 @@ export const mark = (suit, x, y, s) => {
     .Z();
 };
 
-const lace = ([cx, cy], colour) => {
-  const base = { cx, cy, from: 26, to: 1050, step: 15, waves: 24, swing: 15, box: BLEED };
-  return [0.17, -0.17].map((twist) => ({ path: rings({ ...base, twist }), stroke: colour, width: 1.1, join: "round" }));
-};
-
 export const cardShapes = (deck, card) => {
-  const ink = INKS[card.suit];
-  const { mass, known, unknown, wires, centre } = plate(card.art);
-  const footer = H - 50;
-  const { label } = deck.kinds[card.kind];
-  const idWidth = measure(card.id, TYPE.id);
+  const { stock, line } = INKS[card.suit];
+  const { mass, known, unknown, wires } = plate(card.art);
   return [
-    ground(ink.stock),
-    ...lace(centre, ink.ground),
-    { path: mass, fill: ink.stock, stroke: ink.stock, width: 9, join: "round" },
-    { path: known, fill: ink.line },
+    ground(stock),
+    { path: mass, fill: stock, stroke: stock, width: 12, join: "round" },
+    { path: known, fill: line },
     ...unknown.map((p) => ({ path: p, fill: GAP, rule: "evenodd", isGap: true })),
-    ...wires.flatMap(({ line, margin }) => [{ path: margin, fill: ink.stock }, { path: line, fill: ink.line }]),
-    { path: mark(card.suit, M, 42, 25), fill: ink.line, rule: "evenodd", isMark: true },
-    { path: outline(label, M + 40, 64, TYPE.label), fill: ink.line },
-    { path: outline(card.rank, W - M - measure(card.rank, TYPE.rank), 70, TYPE.rank), fill: ink.line, isRank: true },
-    ...question(card.question).map((l) => ({ path: outline(l.text, M, l.y, TYPE.question), fill: ink.line })),
-    { path: outline(card.title, M, footer, TYPE.title), fill: ink.line },
-    { path: outline(card.id, W - M - idWidth, footer, TYPE.id), fill: ink.line },
+    ...wires.flatMap((w) => [{ path: w.margin, fill: stock }, { path: w.line, fill: line }]),
+    { path: mark(card.suit, HEAD.mark.x, HEAD.mark.y, HEAD.mark.size), fill: line, rule: "evenodd", isMark: true },
+    { path: outline(card.rank, HEAD.rank, HEAD.baseline, TYPE.rank), fill: line },
+    { path: outline(card.id, W - M - measure(card.id, TYPE.id), HEAD.baseline, TYPE.id), fill: line },
+    ...question(card.question).map((l) => ({ path: outline(l.text, M, l.y, TYPE.question), fill: line })),
   ];
 };
 
@@ -83,7 +71,7 @@ const petal = (cx, cy, turn, { from, to, half, count }) => {
       const edge = k === 0 || k === count - 1;
       // Light falls from the left of each petal, so every petal is rounded.
       const light = 0.5 + 0.5 * Math.cos((v + 0.35) * 2.2);
-      const wide = (edge ? 1.5 : 0.35 + 3.9 * light * Math.sin(Math.PI * u) ** 1.4) / 2;
+      const wide = (edge ? 2 : 0.5 + 5.4 * light * Math.sin(Math.PI * u) ** 1.4) / 2;
       const [px, py] = [-Math.sin(turn), Math.cos(turn)];
       one.push([x + px * wide, y + py * wide]);
       two.unshift([x - px * wide, y - py * wide]);
@@ -94,42 +82,39 @@ const petal = (cx, cy, turn, { from, to, half, count }) => {
   return { lines: path().add(...lines), shape: polygon(...edge(-1), ...edge(1).reverse()) };
 };
 
-/** The back: a rosette of fifty-two petals, a ring of thirteen for each suit. One is blank. */
+/**
+ * The back: a rosette of fifty-two petals, a ring of thirteen for each suit, set and
+ * cropped like the objects on the front. One petal is blank.
+ */
 export const backShapes = (deck) => {
-  const [cx, cy] = [W / 2, H / 2 - 18];
-  const { stock, ground: fine, text } = BACK;
-  const shapes = [
-    ground(stock),
-    ...[0.13, -0.13].map((twist) => ({
-      path: rings({ cx, cy, from: 24, to: 660, step: 13, waves: 26, swing: 19, twist, box: BLEED }),
-      stroke: fine,
-      width: 1.1,
-      join: "round",
-    })),
-  ];
+  const [cx, cy] = [W / 2, 640];
+  const { stock, text } = BACK;
+  const suits = Object.keys(deck.suits);
+  const n = deck.ranks.length;
+  const shapes = [ground(stock)];
   // From the outside in, so that each ring lies on the one behind it.
   const sizes = [
-    { from: 150, to: 292, half: 36, count: 13 },
-    { from: 112, to: 226, half: 29, count: 11 },
-    { from: 78, to: 168, half: 22, count: 9 },
-    { from: 50, to: 118, half: 15, count: 7 },
+    { from: 207, to: 403, half: 50, count: 13 },
+    { from: 155, to: 312, half: 40, count: 11 },
+    { from: 108, to: 232, half: 30, count: 9 },
+    { from: 16, to: 163, half: 23, count: 7 },
   ];
-  const suits = Object.keys(deck.suits).reverse();
-  const n = deck.ranks.length;
   sizes.forEach((size, k) => {
     for (let i = 0; i < n; i += 1) {
       const turn = ((i + (k % 2) / 2) / n) * 2 * Math.PI - Math.PI / 2;
       const { lines, shape } = petal(cx, cy, turn, size);
-      shapes.push({ path: shape, fill: stock, stroke: stock, width: 6, join: "round" });
-      if (k === 0 && i === 2) shapes.push({ path: shape, fill: GAP, rule: "evenodd", isGap: true });
-      else shapes.push({ path: lines, fill: INKS[suits[k]].line });
+      shapes.push({ path: shape, fill: stock, stroke: stock, width: 8, join: "round" });
+      if (k === 0 && i === 1) shapes.push({ path: shape, fill: GAP, rule: "evenodd", isGap: true });
+      else shapes.push({ path: lines, fill: INKS[suits[suits.length - 1 - k]].line });
     }
   });
-  shapes.push({ path: ellipse(cx, cy, 47), fill: stock }, { path: ellipse(cx, cy, 43), stroke: text, width: 1.4 });
-  const big = { font: "display", size: 38 };
-  shapes.push({ path: outline(deck.prefix, cx - measure(deck.prefix, big) / 2, cy + 13, big), fill: text });
-  const name = { font: "display", size: 40 };
-  shapes.push({ path: outline(deck.longName, cx - measure(deck.longName, name) / 2, H - 58, name), fill: text });
+  suits.forEach((suit, i) =>
+    shapes.push({ path: mark(suit, HEAD.mark.x + i * 44, HEAD.mark.y, HEAD.mark.size), fill: INKS[suit].line, rule: "evenodd" }),
+  );
+  shapes.push(
+    { path: outline(deck.name, W - M - measure(deck.name, TYPE.id), HEAD.baseline, TYPE.id), fill: text },
+    ...question(deck.longName).map((l) => ({ path: outline(l.text, M, l.y, TYPE.question), fill: text })),
+  );
   return shapes;
 };
 
