@@ -15,6 +15,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
+- The site, in English and Spanish, in `site/`, with a list for people who would like a printed deck.
 - Governance after web-app-sdd-template, in a small form: constitution, `sdd.yaml`, specs, checks and instructions for agents.
 
 ## [0.1.0]

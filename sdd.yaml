@@ -74,6 +74,10 @@ standards:
         may-import: [cards]
         must-not-import: [engrave]
         rules: "Reads cards/, deck.json, plates/ and fonts/, and writes dist/ and the table in README.md."
+      site:
+        paths: ["site"]
+        may-import: []
+        rules: "Plain files, no build step. test/site.test.mjs compares them with the deck (ADR-0009)."
     prohibited:
       - editing dist/ or plates/ by hand
       - naming a card by its number in code

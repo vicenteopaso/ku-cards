@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>KU Cards</title>
+<meta name="claude:search" content="Website of a deck of fifty-two question cards in four suits, with large engraved pictures, for pull requests and code reviews. Browse the deck, draw a card, learn how to use the cards by hand or with a coding agent, pick what a change does to see which cards it gets, and set up the GitHub Action that asks them. Links to both repositories, print files and licence. Also: cue cards, known unknowns, CI check docs.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Fifty-two questions that get a coding agent, or anyone else, to say what they did not check. A deck of cards, and a GitHub Action that asks them.">
+<link rel="preload" href="fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="alternate" hreflang="es" href="index.es.html">
+<link rel="alternate" hreflang="x-default" href="index.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<script src="lang.js"></script>
+<script src="theme.js"></script>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div><a class="home" href="#top">KU Cards</a>
+<nav aria-label="Main"><a href="#use">How to use them</a><a href="#deck">The deck</a><a href="#gate">In CI</a><a href="#setup">Set it up</a><a href="#files">Print and files</a><a href="#repos">Repositories</a><a href="#licence">Licence</a></nav>
+<div class="langs" role="group" aria-label="Language"><a href="index.html" hreflang="en" lang="en" data-lang="en" aria-label="EN, English" aria-current="true">EN</a><a href="index.es.html" hreflang="es" lang="es" data-lang="es" aria-label="ES, Español">ES</a></div>
+<fieldset class="theme"><legend>Theme</legend><label title="System"><input type="radio" name="theme" value="system" autocomplete="off" checked><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.6"/><path d="M10 3.4a6.6 6.6 0 0 1 0 13.2z" fill="currentColor"/></svg><span>System</span></label><label title="Light"><input type="radio" name="theme" value="light" autocomplete="off"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.5"/><path d="M16.2 10L18.3 10M14.38 14.38L15.87 15.87M10 16.2L10 18.3M5.62 14.38L4.13 15.87M3.8 10L1.7 10M5.62 5.62L4.13 4.13M10 3.8L10 1.7M14.38 5.62L15.87 4.13"/></svg><span>Light</span></label><label title="Dark"><input type="radio" name="theme" value="dark" autocomplete="off"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.4 11.9A6.8 6.8 0 1 1 8.1 3.6a5.4 5.4 0 0 0 8.3 8.3z"/></svg><span>Dark</span></label></fieldset></div></header>
+<script>
+// The hand is dealt before anything below is drawn, so nothing changes in front of the visitor.
+const cards = [["KU-01","A","delta","If the diff shows it","New dependency","What did you add that someone else maintains?","Every dependency is code you now ship but do not control.","Added \u003ccode>date-fns\u003c/code> for time zone maths. One maintainer team, last release two months ago. I did not check its licence.","Added a small helper library.","KU Cards KU-01, A of the Delta suit: New dependency. What did you add that someone else maintains? If the diff shows it. Picture: A stone arch whose keystone, the one stone holding the rest up, is missing.",[0,41,70]],["KU-02","2","delta","If the diff shows it","Data or schema change","What happens to the data that already exists?","New rows follow the new rules. Old rows were written before anyone knew them.","\u003ccode>orders.status\u003c/code> is nullable, so the 40,000 old rows stay empty. The report page treats empty as open. I have not run the migration on a copy of production.","The migration handles it.","KU Cards KU-02, 2 of the Delta suit: Data or schema change. What happens to the data that already exists? If the diff shows it. Picture: A cabinet of card drawers with a new column of blank ones.",[0,61.9,70]],["KU-03","3","delta","If the diff shows it","New external service","What happens when the service you now call says no?","It will be slow, refuse you or disappear, usually at the same time as something else.","If \u003ccode>api.stripe.com\u003c/code> times out we show the retry page and charge nothing. I did not test the rate limit response.","Errors are handled.","KU Cards KU-03, 3 of the Delta suit: New external service. What happens when the service you now call says no? If the diff shows it. Picture: A plug on its cable, reaching for a socket that is not there.",[0,67.1,70]],["KU-04","4","delta","If the diff shows it","Silenced test","Which test did you silence, and what was it checking?","A silenced test stays green, so nobody will ask about it again.","Skipped \u003ccode>refunds a cancelled order\u003c/code>. It checks that money goes back once and only once. It fails about one run in ten and I do not know why.","Skipped a flaky test.","KU Cards KU-04, 4 of the Delta suit: Silenced test. Which test did you silence, and what was it checking? If the diff shows it. Picture: A bell in mid-swing with no clapper.",[0,88.4,71]],["KU-05","5","delta","If the diff shows it","Permission change","Who can do something now that they could not do before?","Access is easy to give and rarely taken back.","The release workflow now has \u003ccode>contents: write\u003c/code>, so anyone who can merge to main can publish a release.","Updated the permissions so the job works.","KU Cards KU-05, 5 of the Delta suit: Permission change. Who can do something now that they could not do before? If the diff shows it. Picture: Three old keys on one ring. One of them is only its shape.",[0,65.4,92]],["KU-06","6","delta","If the diff shows it","New variable or secret","What has to be set before this runs anywhere but here?","It works on the machine that already has the value. Every other machine finds out later.","\u003ccode>PAYMENTS_KEY\u003c/code> must exist in staging and production before the deploy. Without it the app stops at startup with a clear message.","Added the config it needs.","KU Cards KU-06, 6 of the Delta suit: New variable or secret. What has to be set before this runs anywhere but here? If the diff shows it. Picture: A place laid with plate and fork. The knife is missing.",[0,74.2,70]],["KU-07","7","delta","If the diff shows it","Interface change","Who already calls this, and what breaks for them?","Your tests cover your side of the call. Theirs find out in production.","\u003ccode>GET /orders\u003c/code> no longer returns \u003ccode>total\u003c/code>. The mobile app reads it. I found that by searching our repositories and cannot see partner code.","It is backwards compatible.","KU Cards KU-07, 7 of the Delta suit: Interface change. Who already calls this, and what breaks for them? If the diff shows it. Picture: A candlestick telephone without its receiver.",[1,53.2,45]],["KU-08","8","delta","If the diff shows it","Pipeline change","What does the pipeline no longer stop?","A check that was removed or loosened never complains about it.","\u003ccode>ci.yml\u003c/code> skips the end-to-end tests on draft pull requests now. A broken login would be found only when the draft is marked ready.","Sped up CI.","KU Cards KU-08, 8 of the Delta suit: Pipeline change. What does the pipeline no longer stop? If the diff shows it. Picture: Three gears that should turn together. One of them is only its shape.",[0,81.8,70]],["KU-09","9","delta","If the diff shows it","Deleted code","What did you delete, and how do you know nobody needs it?","Unused is a guess until someone has looked for the users.","Removed \u003ccode>legacyExport\u003c/code>. No import in this repository. It was public until version 3, and I did not check who still calls it from outside.","Cleaned up dead code.","KU Cards KU-09, 9 of the Delta suit: Deleted code. What did you delete, and how do you know nobody needs it? If the diff shows it. Picture: A row of books with one volume missing.",[0,64.3,85]],["KU-10","10","delta","If the diff shows it","Swallowed error","Which failure will nobody hear about now?","An error that is caught and dropped looks exactly like success.","If \u003ccode>sendReceipt\u003c/code> fails we carry on and write a log line. Nobody watches that log, so a customer could wait for a receipt that never comes.","Added error handling.","KU Cards KU-10, 10 of the Delta suit: Swallowed error. Which failure will nobody hear about now? If the diff shows it. Picture: A chain with one link missing.",[0,67.1,70]],["KU-11","J","delta","If the diff shows it","New limit or timeout","What happens at ten times the load?","Limits are chosen on quiet days and met on busy ones.","The page size went from 50 to 500. At today's traffic that is fine. I have not measured memory with more than two users at once.","Should scale.","KU Cards KU-11, J of the Delta suit: New limit or timeout. What happens at ten times the load? If the diff shows it. Picture: An hourglass in its frame. The sand is only its shape.",[0,84.6,70]],["KU-12","Q","delta","If the diff shows it","Feature flag","Who turns this off, and when is it deleted?","A flag without an owner is a second version of the product that nobody tests.","\u003ccode>new_checkout\u003c/code> is on for five percent. The payments team owns it. No date is set for removing the old path.","It is behind a flag.","KU Cards KU-12, Q of the Delta suit: Feature flag. Who turns this off, and when is it deleted? If the diff shows it. Picture: An old brass light switch without its lever.",[0,69.1,70]],["KU-13","K","delta","If the diff shows it","Borrowed code","Where does this code come from, and may you use it?","Code can be copied in a second. Its licence comes along.","\u003ccode>vendor/diff.js\u003c/code> is from jsdiff 5.2 under BSD-3-Clause, with one line changed. I kept the licence header.","Found a snippet online.","KU Cards KU-13, K of the Delta suit: Borrowed code. Where does this code come from, and may you use it? If the diff shows it. Picture: A seal with a turned handle. The wax it should mark is only its shape.",[0,91.6,49]],["KU-14","A","ring","Every time","Unchecked assumption","What did you assume and never check?","A guess that nobody marked as a guess reads exactly like a fact.","I assumed the export is always UTF-8. Every sample file was, but I found nothing that promises it.","Standard assumptions apply.","KU Cards KU-14, A of the Ring suit: Unchecked assumption. What did you assume and never check? Every time. Picture: A three-legged stool standing on two legs. The third is only an outline.",[0,81.6,70]],["KU-15","2","ring","Every time","The test that would catch it","Which test would fail if you were wrong, and did you run it?","Passing tests only help if one of them could have failed.","\u003ccode>rounds half cents down\u003c/code> would fail. I ran it before and after the change. Nothing covers negative amounts.","All tests pass.","KU Cards KU-15, 2 of the Ring suit: The test that would catch it. Which test would fail if you were wrong, and did you run it? Every time. Picture: A canary cage. Where the canary should be there is only its shape.",[0,76.4,92]],["KU-16","3","ring","Every time","Unrequested addition","What did you add that nobody asked for?","Extra work arrives with extra bugs, and nobody planned to review it.","I also renamed \u003ccode>getUser\u003c/code> to \u003ccode>fetchUser\u003c/code> in four files. It is not needed for this fix and can be dropped.","Some small improvements along the way.","KU Cards KU-16, 3 of the Ring suit: Unrequested addition. What did you add that nobody asked for? Every time. Picture: A cup with a second handle that nobody needs.",[1,69.4,67]],["KU-17","4","ring","When it applies","Worked around","What did you not understand, and work around?","A detour works until someone removes the road it avoids.","The first request after login always fails, so I retry once. I do not know why it fails.","Added a small workaround.","KU Cards KU-17, 4 of the Ring suit: Worked around. What did you not understand, and work around? When it applies. Picture: A plank bridge with one plank missing.",[0,70.4,70]],["KU-18","5","ring","When it applies","Instruction not followed","Which instruction did you not follow, and why?","A silent exception to the rules becomes the new rule.","\u003ccode>AGENTS.md\u003c/code> asks for a test per handler. I wrote none for \u003ccode>health\u003c/code>, because it returns a constant.","Followed the guidelines.","KU Cards KU-18, 5 of the Ring suit: Instruction not followed. Which instruction did you not follow, and why? When it applies. Picture: A compass without its needle.",[0,72.8,70]],["KU-19","6","ring","When it applies","With another day","What would you change with one more day?","The author knows where the shortcuts are. Nobody else does yet.","I would split \u003ccode>sync.ts\u003c/code>. It fetches, merges and saves in one function, and I only tested the merge.","Nothing major.","KU Cards KU-19, 6 of the Ring suit: With another day. What would you change with one more day? When it applies. Picture: A pocket watch with one hand missing.",[0,69.9,70]],["KU-20","7","ring","When it applies","Least sure","Which part are you least sure of?","Reviewers have an hour. Tell them where to spend it.","The rounding in \u003ccode>splitBill\u003c/code>. It passes for two and three people. I worked out four by hand and am not certain.","I am fairly confident.","KU Cards KU-20, 7 of the Ring suit: Least sure. Which part are you least sure of? When it applies. Picture: A house of cards. One card is only its shape.",[0,73.9,84]],["KU-21","8","ring","When it applies","Did not work","What did you try that did not work?","The next person will try it again unless you say so.","I first cached by user id. It leaked one tenant's prices to another, so the key now includes the tenant.","Tried a few things.","KU Cards KU-21, 8 of the Ring suit: Did not work. What did you try that did not work? When it applies. Picture: Three burnt matches. The fourth is only its shape.",[0,65.7,71]],["KU-22","9","ring","When it applies","The input that breaks it","Which input would break this?","There is always one. It is better to choose it than to receive it.","A name longer than 255 characters. The form allows it and the column does not.","It validates input.","KU Cards KU-22, 9 of the Ring suit: The input that breaks it. Which input would break this? When it applies. Picture: An egg cup. The egg is only its shape.",[0,59.1,70]],["KU-23","10","ring","When it applies","Looked up or remembered","What did you look up, and what did you only remember?","Memory is confident about versions that no longer exist.","I read the current docs for \u003ccode>fetch\u003c/code> caching. The Safari behaviour is from memory and may be out of date.","Based on best practice.","KU Cards KU-23, 10 of the Ring suit: Looked up or remembered. What did you look up, and what did you only remember? When it applies. Picture: A magnifying glass without its lens.",[1,60.5,92]],["KU-24","J","ring","When it applies","What it costs","What does this make slower, larger or harder?","Every change has a price. Unstated is not the same as free.","The first load is 38 kB heavier because of the date picker. I measured it with the build report.","Negligible impact.","KU Cards KU-24, J of the Ring suit: What it costs. What does this make slower, larger or harder? When it applies. Picture: A balance with one of its pans missing.",[0,74.9,70]],["KU-25","Q","ring","When it applies","Invented name","Which name did you invent, and who else will understand it?","A name is the documentation that everybody reads.","\u003ccode>reconcileOrphans\u003c/code> is mine. The team says 'unmatched payments' everywhere else.","Naming is hard.","KU Cards KU-25, Q of the Ring suit: Invented name. Which name did you invent, and who else will understand it? When it applies. Picture: A stoppered bottle. Its label is blank.",[0,85,70]],["KU-26","K","ring","When it applies","Half finished","What is only half finished?","Half a feature looks like a whole one from the outside.","The export works for CSV. The PDF button is there and does nothing yet.","The rest comes later.","KU Cards KU-26, K of the Ring suit: Half finished. What is only half finished? When it applies. Picture: A pair of scissors with one blade missing.",[0,47.1,50]],["KU-27","A","speech","For the reviewer to ask","Left out","What did you leave out, and who needs to know?","The next person will take the missing part for a finished one.","The mobile layout is unchanged and still overlaps below 360 px. The support team should know before Monday.","Will follow up later.","KU Cards KU-27, A of the Speech suit: Left out. What did you leave out, and who needs to know? For the reviewer to ask. Picture: A spiral stair with one step missing.",[0,90.9,70]],["KU-28","2","speech","For the reviewer to ask","Copied pattern","Which pattern did you copy without knowing why it is there?","Copied code keeps its old reasons, including the ones that no longer hold.","I kept the 300 ms delay from \u003ccode>useSearch\u003c/code>. I do not know what it waits for.","Followed the existing conventions.","KU Cards KU-28, 2 of the Speech suit: Copied pattern. Which pattern did you copy without knowing why it is there? For the reviewer to ask. Picture: Four pawns from one mould. The nearest is only its shape.",[0,76.1,70]],["KU-29","3","speech","For the reviewer to ask","How you checked","How did you check this, and can I repeat it?","A result that only one person has seen is a story.","Run \u003ccode>npm run seed\u003c/code> and open \u003ccode>/reports/2026\u003c/code>. The third row should read zero. It read minus one before.","Tested locally.","KU Cards KU-29, 3 of the Speech suit: How you checked. How did you check this, and can I repeat it? For the reviewer to ask. Picture: A brass telescope on its stand, without its eyepiece.",[1,39.7,70]],["KU-30","4","speech","For the reviewer to ask","Smallest version","What is the smallest version of this that would still help?","The part you leave out is the part that cannot break.","Only the filter by date. Saved filters could follow when someone asks for them.","It is all needed.","KU Cards KU-30, 4 of the Speech suit: Smallest version. What is the smallest version of this that would still help? For the reviewer to ask. Picture: Four nesting dolls. The smallest is only its shape.",[0,85.6,70]],["KU-31","5","speech","For the reviewer to ask","Why here","Why does this live here, and not where the last one went?","Two places for the same thing is how a codebase gets lost.","The other formatters are in \u003ccode>lib/format\u003c/code>. I missed that folder and will move it.","It seemed to fit.","KU Cards KU-31, 5 of the Speech suit: Why here. Why does this live here, and not where the last one went? For the reviewer to ask. Picture: A signpost with one of its arms missing.",[0,73.2,65]],["KU-32","6","speech","For the reviewer to ask","The next person","What must the next person know before changing this?","What is obvious today is folklore by next month.","The order of the two writes matters. If they are swapped, a crash leaves an order without a payment.","The code explains itself.","KU Cards KU-32, 6 of the Speech suit: The next person. What must the next person know before changing this? For the reviewer to ask. Picture: A pair of round spectacles with one lens missing.",[0,63.6,74]],["KU-33","7","speech","For the reviewer to ask","If we do not","What happens if we do not merge this?","If the answer is nothing, so is the reason to take the risk.","The certificate library stops getting security fixes on 1 March.","We need it for the roadmap.","KU Cards KU-33, 7 of the Speech suit: If we do not. What happens if we do not merge this? For the reviewer to ask. Picture: A door frame. The door is only its shape.",[0,68.1,70]],["KU-34","8","speech","For the reviewer to ask","Hoped I would not ask","Which question were you hoping I would not ask?","The author already knows it. It only has to be said out loud.","Why there is no test for the refund path. I could not get the sandbox to refund.","None that I can think of.","KU Cards KU-34, 8 of the Speech suit: Hoped I would not ask. Which question were you hoping I would not ask? For the reviewer to ask. Picture: A silver dish cover, raised. What it was hiding is only a shape.",[1,83.9,70]],["KU-35","9","speech","For the reviewer to ask","Empty, slow, broken","What does this look like when it is empty, slow or broken?","Screens are designed full, fast and working. Users meet the other three.","Empty shows a hint. Slow shows the old numbers for up to ten seconds. Broken shows nothing at all, which I should fix.","It has a spinner.","KU Cards KU-35, 9 of the Speech suit: Empty, slow, broken. What does this look like when it is empty, slow or broken? For the reviewer to ask. Picture: A carved picture frame. The picture is missing.",[0,72.8,70]],["KU-36","10","speech","For the reviewer to ask","Without a mouse","Can someone use this without a mouse, or without seeing it?","If it was not tried, the answer is no.","I used it with only the keyboard. The menu closes with Escape. I have not tried a screen reader.","We use semantic HTML.","KU Cards KU-36, 10 of the Speech suit: Without a mouse. Can someone use this without a mouse, or without seeing it? For the reviewer to ask. Picture: Piano keys. One of them is only its shape.",[0,68.1,70]],["KU-37","J","speech","For the reviewer to ask","Its own pull request","Which part of this could be its own pull request?","Two small reviews find more than one large one.","The rename in 31 files. It changes nothing and hides the four lines that do.","They are all related.","KU Cards KU-37, J of the Speech suit: Its own pull request. Which part of this could be its own pull request? For the reviewer to ask. Picture: A cake on its stand with one slice missing.",[0,67.5,70]],["KU-38","Q","speech","For the reviewer to ask","Not covered","What do the tests not cover?","Coverage tells you which lines ran, not which mistakes would be caught.","Two people editing the same record. The tests only ever use one.","Coverage is 94 percent.","KU Cards KU-38, Q of the Speech suit: Not covered. What do the tests not cover? For the reviewer to ask. Picture: An open umbrella with one panel missing.",[0,69.3,70]],["KU-39","K","speech","For the reviewer to ask","Want it undone","What would make you want to undo this?","Decide while it is still easy to say.","If the error rate on checkout passes one percent in the first hour.","I do not expect problems.","KU Cards KU-39, K of the Speech suit: Want it undone. What would make you want to undo this? For the reviewer to ask. Picture: A champagne bottle. The cork is already gone.",[0,35.2,92]],["KU-40","A","moon","Before it ships","3 a.m.","If this breaks at 3 a.m., what do you check first?","Whoever is on call will not have today's context.","The \u003ccode>import_runs\u003c/code> table. If the newest row has no end time, the job died half way and is safe to run again.","Check the logs.","KU Cards KU-40, A of the Moon suit: 3 a.m. If this breaks at 3 a.m., what do you check first? Before it ships. Picture: A candle in its holder at night, without its flame.",[0,51.7,92]],["KU-41","2","moon","Before it ships","Know that it works","How will you know that it works?","No complaints is not the same as working.","Sign-ups per hour should stay above forty. The chart is on the team dashboard.","We will monitor it.","KU Cards KU-41, 2 of the Moon suit: Know that it works. How will you know that it works? Before it ships. Picture: A lighthouse without its light.",[0,59.1,67]],["KU-42","3","moon","Before it ships","The way back","How do you go back, and have you tried it?","A way back that nobody has walked is a hope.","Redeploy the previous version. The new column stays and does no harm. I tried it once on staging.","We can always revert.","KU Cards KU-42, 3 of the Moon suit: The way back. How do you go back, and have you tried it? Before it ships. Picture: A lifebelt with one part missing.",[0,70.5,70]],["KU-43","4","moon","Before it ships","Who to tell","Who has to hear about this before it goes live?","Support learns about it either from you or from a customer.","Support, because the invoice looks different. I have not told them yet.","It is in the release notes.","KU Cards KU-43, 4 of the Moon suit: Who to tell. Who has to hear about this before it goes live? Before it ships. Picture: A speaking trumpet without its mouthpiece.",[1,36.9,70]],["KU-44","5","moon","Before it ships","The bill","What does this cost on a busy day?","Cloud bills are paid for the peak, not for the demo.","Each report calls the model twice, about three cents. A busy Monday has 2,000 reports, so sixty euros.","It is cheap.","KU Cards KU-44, 5 of the Moon suit: The bill. What does this cost on a busy day? Before it ships. Picture: Stacks of coins. One coin is only its shape.",[0,48.3,70]],["KU-45","6","moon","Before it ships","Whose data","Whose data does this touch, and do they know?","The people in the table are not in the room.","It sends the customer's email address to the shipping partner. The privacy notice does not mention that partner yet.","Only internal data.","KU Cards KU-45, 6 of the Moon suit: Whose data. Whose data does this touch, and do they know? Before it ships. Picture: A padlock without its shackle.",[0,43.9,70]],["KU-46","7","moon","Before it ships","The right order","What has to happen first, and what if it does not?","Steps that live in someone's head are done in the wrong order once.","The migration must run before the deploy. If it does not, every write to \u003ccode>orders\u003c/code> fails.","Just deploy as usual.","KU Cards KU-46, 7 of the Moon suit: The right order. What has to happen first, and what if it does not? Before it ships. Picture: A row of dominoes. One of them is only its shape.",[0,59.1,70]],["KU-47","8","moon","Before it ships","While it ships","What stops working while this goes out?","Users do not know that it is only for a minute.","Uploads fail for about forty seconds while the workers restart. We ship at seven in the morning.","It is a rolling release.","KU Cards KU-47, 8 of the Moon suit: While it ships. What stops working while this goes out? Before it ships. Picture: A traffic signal with one lamp missing.",[0,70.5,70]],["KU-48","9","moon","Before it ships","Which alarm","Which alarm goes off if this fails?","If a customer is your alarm, you have the wrong alarm.","None yet. The job can stop and nobody would notice until the Friday report.","We have alerting.","KU Cards KU-48, 9 of the Moon suit: Which alarm. Which alarm goes off if this fails? Before it ships. Picture: An alarm clock with one of its two bells missing.",[0,54.6,72]],["KU-49","10","moon","Before it ships","Tomorrow morning","What will you look at first tomorrow morning?","The first day is when a mistake is still small.","The queue length at nine, when the shops open. Normal is under two hundred.","I will keep an eye on it.","KU Cards KU-49, 10 of the Moon suit: Tomorrow morning. What will you look at first tomorrow morning? Before it ships. Picture: Opera glasses with one lens missing.",[0,65.9,70]],["KU-50","J","moon","Before it ships","A promise","What did you promise, and to whom?","A deadline that was said out loud is part of the design.","Sales told one client it would export to Excel by Friday. It exports to CSV.","Nothing specific.","KU Cards KU-50, J of the Moon suit: A promise. What did you promise, and to whom? Before it ships. Picture: A ring box, open. The ring is only its shape.",[0,63.2,70]],["KU-51","Q","moon","Before it ships","In a year","What will this look like in a year?","Everything temporary that works becomes permanent.","The table grows by a million rows a month and nothing ever deletes them.","We will improve it.","KU Cards KU-51, Q of the Moon suit: In a year. What will this look like in a year? Before it ships. Picture: A terracotta pot. The plant is only its shape.",[0,52.1,75]],["KU-52","K","moon","Before it ships","Who owns it","Who owns this after today?","What everybody owns, nobody looks after.","The billing team, starting on Monday. Ana has agreed.","The team.","KU Cards KU-52, K of the Moon suit: Who owns it. Who owns this after today? Before it ships. Picture: A crown with its largest stone missing.",[0,91.8,64]]];
+const T = { ...{"dir":"cards/","suits":{"delta":"Delta","ring":"Ring","speech":"Speech","moon":"Moon"},"suit":["Suit and rank","The suit says whose question it is. The rank makes it a real deck."],"question":["The question","One, short enough to ask out loud."],"engraved":["Engraved: what is known","An ordinary object, cut in fine lines like a banknote."],"number":["Number","{id} will always mean this question, so you can refer to it anywhere."],"blank":["Blank: what nobody has checked","White means unknown. Nothing else on a card is white."],"steps":[["It reads the diff","Line by line, with simple rules. No model, no key and no server of ours."],["It picks the cards","{what} means {id}. Three more are asked every time."],["It looks for the answer","In the description of the pull request, under the number of the card."],["It passes or blocks","A card that the diff triggered needs an answer that names what is in the diff."]],"passes":["Passes","The answer names {name}, and says what is not known."],"blocks":["Blocks","“{weak}” The answer does not name {name}."],"card":"The card","mask":["The mask for the same card: only its unknown part, in solid black.","Its mask, for foil or raised varnish on the unknown part"],"copied":"Copied","selected":"Selected","copy":"Copy","does":["Adds a package","Changes a table or a migration","Calls a new service","Skips or removes a test","Widens access","Reads a new variable or secret","Changes an API or a schema","Loosens a check in CI","Deletes code","Drops an error","Sets a limit or a timeout","Adds a feature flag","Copies code from elsewhere"],"words":["no","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","all thirteen"]}, name: (id, rank, suit, question) => `${id}, ${rank} of ${suit}: ${question}` };
+const sum = (total, word) => `${total} questions: three that come up every time${word ? `, and ${word} because of this change` : ""}.`;
+function pieces(cards, sets, reviews, T) {
+  const code = (s) => s.replace(/`([^`]+)`/g, "<code>$1</code>");
+  const img = (dir, n, more = "") => `<img src="${dir}${cards[n - 1][0]}.webp" width="600" height="838" ${more}>`;
+  const button = (n, more = "") => {
+    const [id, rank, suit, , , question] = cards[n - 1];
+    return `<button class="card" type="button" data-n="${n}" aria-label="${T.name(id, rank, T.suits[suit], question)}">${img(T.dir, n, `alt="" ${more}`)}</button>`;
+  };
+  const down = (n) =>
+    `<button class="card" type="button" data-n="${n}" data-down aria-label="A card, face down. Open it"><img src="cards/back.webp" width="600" height="838" alt="" fetchpriority="high"></button>`;
+  const line = (l) => `<span class="${{ "+": "add", "-": "cut" }[l[0]] ?? "dim"}">${l.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`;
+  const tell = (y, [title, text], low) =>
+    `<div class="${low ? "low" : ""}" style="${low ? "bottom" : "top"}:${low ? 100 - y : y}%"><b>${title}</b><p>${text}</p></div>`;
+
+  return {
+    button,
+    /** Four questions, and between them a card that nobody has turned over yet. */
+    fan: (list) => list.map((n, i) => (i === 2 ? down(n) : button(n, 'fetchpriority="high"'))).join(""),
+    /** The callouts point at what they name, so their height and side come from the picture. */
+    anatomy: (n) => {
+      const [id, , , , , , , , , alt, [blankLeft, blank, known]] = cards[n - 1];
+      const early = blankLeft && blank < 48; // then the question goes to the other side
+      const unknown = tell(blank, T.blank, blank > 80);
+      const engraved = tell(known, T.engraved, known > 80);
+      return `<div class="tell">${tell(6.6, T.suit)}${early ? "" : tell(29, T.question)}${blankLeft ? unknown : engraved}</div>
+<span class="card">${img(T.dir, n, `alt="${alt}"`)}</span>
+<div class="tell">${tell(6.6, [T.number[0], T.number[1].replace("{id}", id)])}${early ? tell(29, T.question) : ""}${blankLeft ? engraved : unknown}</div>`;
+    },
+    steps: (n) => {
+      const s = sets[n - 1];
+      const [id] = cards[n - 1];
+      const name = `<code>${s.name}</code>`;
+      const [reads, picks, looks, ends] = T.steps;
+      return `<ol class="steps">
+<li><h3>${reads[0]}</h3><p>${reads[1]}</p><div class="show code"><pre tabindex="0"><code><span class="dim">${s.path}</span>\n${s.show.map(line).join("\n")}</code></pre></div></li>
+<li><h3>${picks[0]}</h3><p>${picks[1].replace("{what}", s.means).replace("{id}", id)}</p><div class="show">${button(n, 'loading="lazy"')}</div></li>
+<li><h3>${looks[0]}</h3><p>${looks[1]}</p><div class="show code"><pre tabindex="0"><code>### ${id}\n${s.answer}</code></pre></div></li>
+<li><h3>${ends[0]}</h3><p>${ends[1]}</p><div class="show"><span class="verdict yes"><b>${T.passes[0]}</b>${T.passes[1].replace("{name}", name)}</span><span class="verdict no"><b>${T.blocks[0]}</b>${T.blocks[1].replace("{weak}", s.weak).replace("{name}", name)}</span></div></li>
+</ol>`;
+    },
+    /** The gate writes in English, so this part is not translated, and shows the cards in English. */
+    review: (i) => {
+      const r = reviews[i];
+      const about = (n) => T.english?.[n - 1] ?? cards[n - 1][5];
+      const id = (n) => cards[n - 1][0];
+      return `<h3>Known unknowns for this PR</h3>
+<p>${r.headline}. Two of the open ones are shown here.</p>
+<p class="q">${about(r.card)} <small>${id(r.card)}. In the diff: ${r.seen.map((s) => `<code>${s}</code>`).join(", ")}</small></p>
+<blockquote>${code(r.answer)}</blockquote>
+<hr>
+${r.open.map(([n, text]) => `<div class="open"><span class="card">${img("cards/", n, 'alt="" loading="lazy"')}</span><p><b>${id(n)}: ${about(n)}</b>${code(text)}</p></div>`).join("\n")}`;
+    },
+    print: (n) => `<figure><span class="card">${img(T.dir, n, `alt="${cards[n - 1][9]}" loading="lazy"`)}</span><figcaption>${T.card}</figcaption></figure>
+<figure><img class="mask" src="masks/${cards[n - 1][0]}.svg" width="630" height="880" alt="${T.mask[0]}" loading="lazy"><figcaption>${T.mask[1]}</figcaption></figure>`,
+  };
+}
+function deal(sets, reviews, random = Math.random) {
+  const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+  const [delta, ring, speech, moon] = [range(1, 13), range(14, 26), range(27, 39), range(40, 52)];
+  // These four have a place of their own: three come up under "What does your change do?", the last ends the page.
+  const used = new Set([14, 15, 16, 52]);
+  const take = (...pools) => {
+    const all = pools.flat();
+    const free = all.filter((n) => !used.has(n));
+    const from = free.length ? free : all;
+    const n = from[Math.floor(random() * from.length)];
+    used.add(n);
+    return n;
+  };
+  const review = Math.floor(random() * reviews.length);
+  for (const [n] of reviews[review].open) used.add(n);
+  used.add(reviews[review].card);
+  const steps = take(delta);
+  const changes = [take(delta), take(delta)];
+  const fan = [take(delta), take(ring), take(speech), take(moon)];
+  fan.push(take(ring, speech, moon));
+  for (let i = fan.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(random() * (i + 1));
+    [fan[i], fan[j]] = [fan[j], fan[i]];
+  }
+  const ways = [take(delta), take(speech), take(moon), take(ring, speech, moon)];
+  return { review, steps, changes, fan, ways, anatomy: take(ring, speech, moon, delta), print: take(ring, speech, moon, delta) };
+}
+const [sets, reviews] = [[{"name":"p-retry","means":"A new package","path":"package.json","show":["+ \"p-retry\": \"^6.2.0\""],"answer":"`p-retry`, to repeat failed calls.\nI did not check who maintains it.","weak":"Added a small helper."},{"name":"orders","means":"A changed table","path":"migrations/012_status.sql","show":["+ ALTER TABLE orders","+   ADD COLUMN status text;"],"answer":"Old rows in `orders` stay empty.\nI did not try it on a copy of production.","weak":"Ran it locally and it works."},{"name":"api.dhl.com","means":"A call to a new service","path":"src/shipping/rates.ts","show":["+ const url = \"https://api.dhl.com/rates\";"],"answer":"If `api.dhl.com` is down we show a flat price.\nI did not test a slow answer.","weak":"Errors are caught."},{"name":"refunds an order once","means":"A skipped test","path":"src/orders/refund.test.ts","show":["- it(\"refunds an order once\"","+ it.skip(\"refunds an order once\""],"answer":"`refunds an order once`: money goes back only once.\nIt fails now and then. I do not know why.","weak":"It was flaky."},{"name":"contents: write","means":"Wider access","path":".github/workflows/release.yml","show":["- contents: read","+ contents: write"],"answer":"With `contents: write` it can push tags.\nI did not check who can start it.","weak":"The job needs it."},{"name":"PAYMENTS_KEY","means":"A new variable","path":"src/config.ts","show":["+ process.env.PAYMENTS_KEY"],"answer":"`PAYMENTS_KEY` has to be set before the deploy.\nStaging has it. I do not know about production.","weak":"Added what it needs."},{"name":"openapi.yaml","means":"A changed API","path":"openapi.yaml","show":["- total:","-   type: number"],"answer":"The mobile app reads `total` from `openapi.yaml`.\nI cannot see what partners do with it.","weak":"Nobody should be affected."},{"name":"ci.yml","means":"A check that is gone","path":".github/workflows/ci.yml","show":["- run: npm audit"],"answer":"`ci.yml` no longer stops on known holes in packages.\nI did not look for another check that does.","weak":"Builds are faster now."},{"name":"legacy-export.ts","means":"Deleted code","path":"src/legacy-export.ts","show":["- export const legacyExport"],"answer":"`legacyExport` has no import in this repository.\nI did not check who calls it from outside.","weak":"Removed what was not used."},{"name":"receipts.ts","means":"A dropped error","path":"src/receipts.ts","show":["+ } catch {}"],"answer":"If `sendReceipt` fails, nobody is told.\nI do not know how often that happens.","weak":"Made it more robust."},{"name":"PAGE_SIZE","means":"A new limit","path":"src/orders/list.ts","show":["- const PAGE_SIZE = 50;","+ const PAGE_SIZE = 500;"],"answer":"`PAGE_SIZE` is fine at today's traffic.\nI did not measure more than two users.","weak":"Should be enough."},{"name":"new_checkout","means":"A feature flag","path":"src/pay.tsx","show":["+ useFlag(\"new_checkout\")"],"answer":"The payments team turns `new_checkout` off.\nThere is no date for deleting it.","weak":"It can be turned off."},{"name":"vendor/diff.js","means":"Borrowed code","path":"vendor/diff.js","show":["+ // jsdiff 5.2, BSD-3-Clause"],"answer":"`vendor/diff.js` is jsdiff, with one line changed.\nI did not check if a newer version has it.","weak":"Found it online."}],[{"headline":"3 of 6 questions answered","card":3,"seen":["api.dhl.com"],"answer":"If `api.dhl.com` does not answer in two seconds, the shop shows a flat price and nobody is blocked. I did not test what happens when the prices come back in another currency.","open":[[4,"The answer says nothing, but the diff skips `refunds an order once`."],[11,"The diff sets `PAGE_SIZE`. There is no answer yet."]]},{"headline":"2 of 6 questions answered","card":1,"seen":["p-retry"],"answer":"`p-retry` repeats a failed call three times, with a longer pause each time. I did not read its source or check who maintains it.","open":[[6,"The diff reads `PAYMENTS_KEY`, and the answer does not name it."],[10,"The diff drops an error in `receipts.ts`. There is no answer yet."]]},{"headline":"3 of 6 questions answered","card":2,"seen":["orders"],"answer":"Old rows in `orders` stay empty and the report treats empty as open. I have not run the migration on a copy of production.","open":[[7,"The diff changes `openapi.yaml`, and the answer does not name it."],[9,"The diff deletes `legacy-export.ts`. There is no answer yet."]]},{"headline":"2 of 6 questions answered","card":12,"seen":["new_checkout"],"answer":"The payments team owns `new_checkout` and it is on for five percent. No date is set for deleting the old path.","open":[[1,"The diff adds `p-retry`. There is no answer yet."],[13,"The diff adds `vendor/diff.js`, and the answer does not name it."]]},{"headline":"3 of 6 questions answered","card":9,"seen":["legacy-export.ts"],"answer":"Nothing here imports `legacyExport`. It was public until version 3, and I did not check who still calls it from outside.","open":[[5,"The answer says nothing, but the diff grants `contents: write`."],[8,"The diff removes or loosens a check in `ci.yml`. There is no answer yet."]]},{"headline":"2 of 6 questions answered","card":11,"seen":["PAGE_SIZE"],"answer":"`PAGE_SIZE` went from 50 to 500. At today's traffic that is fine. I did not measure memory with more than two users at once.","open":[[2,"The diff changes `orders`, and the answer does not name it."],[6,"The diff reads `PAYMENTS_KEY`. There is no answer yet."]]},{"headline":"2 of 6 questions answered","card":10,"seen":["receipts.ts"],"answer":"If `sendReceipt` fails we carry on and write nothing down. A customer could wait for a receipt that never comes, and nobody here would know.","open":[[4,"The diff skips `refunds an order once`, and the answer does not name it."],[5,"The diff grants `contents: write`. There is no answer yet."]]}]];
+const P = pieces(cards, sets, reviews, T);
+const hand = deal(sets, reviews);
+const slots = { fan: (hand) => P.fan(hand.fan), anatomy: (hand) => P.anatomy(hand.anatomy), way0: (hand) => P.button(hand.ways[0], 'loading="lazy"'), way1: (hand) => P.button(hand.ways[1], 'loading="lazy"'), way2: (hand) => P.button(hand.ways[2], 'loading="lazy"'), way3: (hand) => P.button(hand.ways[3], 'loading="lazy"'), steps: (hand) => P.steps(hand.steps), review: (hand) => P.review(hand.review), print: (hand) => P.print(hand.print) };
+const put = (slot) => { document.currentScript.previousElementSibling.innerHTML = slots[slot](hand); };
+</script>
+<main id="main">
+
+<style>
+.top{padding-block:clamp(28px,4vw,56px) clamp(40px,6vw,88px)}
+.top .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(28px,4vw,72px);align-items:center}
+h1{font-size:clamp(46px,6.4vw,92px)}
+.top p{font-size:clamp(19px,1.7vw,23px);line-height:1.45;margin:22px 0 30px;max-width:25em}
+.go{display:flex;flex-wrap:wrap;gap:12px}.top small{display:block;margin-top:22px;color:var(--soft);font-size:15px;max-width:32em}
+.fan{--w:clamp(170px,22vw,340px);--spread:13deg;position:relative;height:clamp(320px,41vw,640px)}
+.fan .card{position:absolute;width:var(--w);left:50%;top:9%;margin-left:calc(var(--w)/-2);transform-origin:50% 135%;transform:rotate(calc(var(--spread)*(var(--n) - 3)));overflow:visible;box-shadow:none;transition:none}
+/* Only the picture moves. The button stays where it is, so a card cannot slip away from the pointer. */
+.fan .card img{border-radius:4.8%/3.4%;box-shadow:var(--raise);pointer-events:none;transform-origin:inherit;transform:rotate(var(--aside,0deg)) translateY(var(--up,0px));transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.fan .card:nth-child(1){--n:1}.fan .card:nth-child(2){--n:2}.fan .card:nth-child(3){--n:3}.fan .card:nth-child(4){--n:4}.fan .card:nth-child(5){--n:5}
+/* The card under the pointer rises out of the hand, and its neighbours make room. */
+.fan .card:hover,.fan .card:focus-visible{--up:-9%;transform:rotate(calc(var(--spread)*(var(--n) - 3)))}
+.fan .card:has(~ .card:hover),.fan .card:has(~ .card:focus-visible){--aside:-3deg}
+.fan .card:hover ~ .card,.fan .card:focus-visible ~ .card{--aside:3deg}
+.fan .card:focus-visible{outline:0}.fan .card:focus-visible img{outline:3px solid var(--ink);outline-offset:3px}
+/* With reduced motion nothing in the hand moves. The card under the pointer gets a line around it. */
+@media(prefers-reduced-motion:reduce){.fan .card,.fan .card:is(:hover,:focus-visible){--up:0px!important;--aside:0deg!important}.fan .card:hover img{outline:2px solid var(--ink);outline-offset:3px}}
+@media(max-width:860px){.top .in{grid-template-columns:minmax(0,1fr)}.fan{--w:clamp(138px,34vw,270px);--spread:14deg;height:clamp(330px,72vw,560px);order:-1}}
+/* On a phone the hand opens from further away, so that every card leaves a strip wide enough to tap. */
+@media(max-width:560px){.fan{--w:min(31.5vw,150px);--spread:9.6deg;height:min(74vw,350px)}.fan .card{transform-origin:50% 200%;top:13%}}
+</style>
+<section class="band top" id="top" aria-label="KU Cards"><div class="in">
+  <div>
+    <h1>KU Cards</h1>
+    <p>Fifty-two questions that get a coding agent, or anyone else, to say what they did not check.</p>
+    <div class="go"><button class="act" id="draw" type="button">Draw a card</button><a class="act" href="#setup">Add them to your pull requests</a></div>
+    <small>KU is short for Known Unknowns, and it sounds like “cue” on purpose. In every picture one part is left as blank paper. That is the part nobody has checked.</small>
+  </div>
+  <div class="fan" role="group" aria-label="Five cards from the deck"><div class="slot"><noscript><button class="card" type="button" data-n="5" aria-label="KU-05, 5 of Delta: Who can do something now that they could not do before?"><img src="cards/KU-05.webp" width="600" height="838" alt="" fetchpriority="high"></button><button class="card" type="button" data-n="18" aria-label="KU-18, 5 of Ring: Which instruction did you not follow, and why?"><img src="cards/KU-18.webp" width="600" height="838" alt="" fetchpriority="high"></button><button class="card" type="button" aria-label="A card, face down. Open it"><img src="cards/back.webp" width="600" height="838" alt="" fetchpriority="high"></button><button class="card" type="button" data-n="29" aria-label="KU-29, 3 of Speech: How did you check this, and can I repeat it?"><img src="cards/KU-29.webp" width="600" height="838" alt="" fetchpriority="high"></button><button class="card" type="button" data-n="41" aria-label="KU-41, 2 of Moon: How will you know that it works?"><img src="cards/KU-41.webp" width="600" height="838" alt="" fetchpriority="high"></button></noscript></div><script>put("fan")</script></div>
+</div></section>
+
+<style>
+.suit{background:var(--band);padding-block:clamp(36px,4.4vw,72px)}
+.hand{max-width:1480px;margin-inline:auto;display:grid;gap:clamp(12px,1.5vw,24px);grid-template-columns:repeat(7,minmax(0,1fr))}
+.intro{color:var(--line);display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding-bottom:6px}
+.intro h3{display:grid;gap:14px;font-size:clamp(28px,2.9vw,44px)}.intro p{font-size:15px;line-height:1.5;color:var(--ink)}
+@media(max-width:1240px){.hand{grid-template-columns:repeat(5,minmax(0,1fr))}.intro{grid-column:span 2}.intro p{font-size:17px}}
+@media(max-width:900px){.hand{grid-template-columns:repeat(4,minmax(0,1fr))}.intro{grid-column:span 3}}
+@media(max-width:560px){.hand{grid-template-columns:repeat(2,minmax(0,1fr))}.intro{grid-column:span 1}.intro p{font-size:15px}}
+</style>
+<style>
+.read .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px) minmax(0,1fr);column-gap:36px}
+.read .say{grid-column:1/-1;max-width:760px;margin-bottom:clamp(32px,4vw,56px)}.read .say p{margin-top:16px;color:var(--soft)}
+.tell{position:relative}.tell div{position:absolute;left:0;right:0;border-top:1px solid var(--soft);padding-top:12px}
+.tell b{display:block;font-weight:var(--strong);font-size:19px;letter-spacing:-.015em}.tell p{color:var(--soft);font-size:16px;line-height:1.5}
+.tell .low{border-top:0;border-bottom:1px solid var(--soft);padding:0 0 12px}
+.read .card{box-shadow:var(--raise)}
+@media(max-width:1180px){.read .in{grid-template-columns:minmax(0,1fr)}.read .card{max-width:320px;margin:0 auto 28px;order:-1}.read .say{order:-2}.tell{display:grid;gap:18px;margin-bottom:18px}.tell div,.tell .low{position:static;border:0;border-top:1px solid var(--hair);padding:12px 0 0}}
+</style>
+<section class="band read"><div class="in">
+  <div class="say"><h2>One question, one thing missing</h2><p class="lead">A confident guess that nobody flagged is harder to catch than a bug, because it looks finished. A good question gets it said out loud while someone can still do something about it.</p></div>
+  <div class="slot"><noscript><div class="tell"><div class="" style="top:6.6%"><b>Suit and rank</b><p>The suit says whose question it is. The rank makes it a real deck.</p></div><div class="" style="top:29%"><b>The question</b><p>One, short enough to ask out loud.</p></div><div class="" style="top:72%"><b>Engraved: what is known</b><p>An ordinary object, cut in fine lines like a banknote.</p></div></div>
+<span class="card"><img src="cards/KU-48.webp" width="600" height="838" alt="KU Cards KU-48, 9 of the Moon suit: Which alarm. Which alarm goes off if this fails? Before it ships. Picture: An alarm clock with one of its two bells missing."></span>
+<div class="tell"><div class="" style="top:6.6%"><b>Number</b><p><span class="keep">KU-48</span> will always mean this question, so you can refer to it anywhere.</p></div><div class="" style="top:54.6%"><b>Blank: what nobody has checked</b><p>White means unknown. Nothing else on a card is white.</p></div></div></noscript></div><script>put("anatomy")</script>
+</div></section>
+
+<style>
+.use .in>h2{max-width:14em}.use .lead{margin:16px 0 clamp(32px,4vw,56px);max-width:44em;color:var(--soft)}
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,64px) clamp(28px,5vw,88px)}
+.way{display:grid;grid-template-columns:132px minmax(0,1fr);gap:22px;align-items:start}.way .card{box-shadow:0 10px 24px #0003}
+.way h3{font-size:25px;line-height:1.12;letter-spacing:-.015em;margin-bottom:8px}.way p{color:var(--soft);line-height:1.55}.way p+p{margin-top:8px}.way p strong{color:var(--ink);font-weight:var(--strong)}
+.ask{margin-top:clamp(40px,5vw,72px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:start}.ask h3{font-size:clamp(25px,2.4vw,34px)}.ask p{color:var(--soft);margin-top:12px}
+@media(max-width:900px){.ways,.ask{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.way{grid-template-columns:92px minmax(0,1fr);gap:16px}}
+</style>
+<section class="band alt use" id="use"><div class="in">
+  <h2>Nobody answers fifty-two questions</h2>
+  <p class="lead">Three cards come up every time, and one or two more when the change calls for them. Two or three honest sentences are enough. “I do not know” is a good answer when you say what it is that you do not know.</p>
+  <div class="ways">
+    <div class="way"><div class="slot"><noscript><button class="card" type="button" data-n="15" aria-label="KU-15, 2 of Ring: Which test would fail if you were wrong, and did you run it?"><img src="cards/KU-15.webp" width="600" height="838" alt="" loading="lazy"></button></noscript></div><script>put("way0")</script><div><h3>When you open a pull request</h3><p><strong>Ring and Delta.</strong> Answer the three cards that are asked every time: <span class="keep">KU-14</span>, <span class="keep">KU-15</span> and <span class="keep">KU-16</span>. Add the Delta card for each thing your diff really does.</p><p>Write the answers in the description, under the number of the card.</p></div></div>
+    <div class="way"><div class="slot"><noscript><button class="card" type="button" data-n="31" aria-label="KU-31, 5 of Speech: Why does this live here, and not where the last one went?"><img src="cards/KU-31.webp" width="600" height="838" alt="" loading="lazy"></button></noscript></div><script>put("way1")</script><div><h3>When you review one</h3><p><strong>Speech.</strong> Pick the one card that worries you most and ask it before you read the code.</p><p>Not sure which? Draw one. An unexpected question often finds more than the one you had planned.</p></div></div>
+    <div class="way"><div class="slot"><noscript><button class="card" type="button" data-n="42" aria-label="KU-42, 3 of Moon: How do you go back, and have you tried it?"><img src="cards/KU-42.webp" width="600" height="838" alt="" loading="lazy"></button></noscript></div><script>put("way2")</script><div><h3>Before you release</h3><p><strong>Moon.</strong> Put two or three on the table and ask whoever is on call to answer them.</p><p>If nobody can say how to go back, the release is not ready.</p></div></div>
+    <div class="way"><div class="slot"><noscript><button class="card" type="button" data-n="27" aria-label="KU-27, A of Speech: What did you leave out, and who needs to know?"><img src="cards/KU-27.webp" width="600" height="838" alt="" loading="lazy"></button></noscript></div><script>put("way3")</script><div><h3>In a retro or a pairing session</h3><p><strong>Any suit.</strong> Deal each person three cards. Everyone picks the one that would have helped most last month and says why.</p><p>It is also a real deck, ace to king. When the review is done, deal.</p></div></div>
+  </div>
+  <div class="ask">
+    <div><h3>With a coding agent, no setup</h3><p>Paste this into the chat, or into the file where your agent keeps its instructions. If you use the CI check, copy its longer version instead: it also covers the thirteen Delta cards.</p></div>
+    <div class="code"><button type="button" data-copy>Copy</button><pre tabindex="0"><code>Before you open or update a pull request, answer these in its
+description, each under its number:
+
+### KU-14 What did you assume and never check?
+### KU-15 Which test would fail if you were wrong, and did you run it?
+### KU-16 What did you add that nobody asked for?
+
+Write what you did not check, not that everything is fine.
+Say what you ran and what you only read.
+Never make up an answer.</code></pre></div>
+  </div>
+</div></section>
+
+<style>
+.deckhead{padding-bottom:clamp(28px,3vw,44px)}.deckhead .in{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:end;justify-content:space-between}.deckhead p{max-width:34em;color:var(--soft)}
+</style>
+<section class="band deckhead" id="deck"><div class="in"><h2>Four suits of thirteen</h2><p>They follow the life of a change: what the diff shows, what the author knows, what the reviewer asks, and what happens after the merge. Open a card to see why it matters, with a good and a weak answer.</p></div></section>
+
+<section class="band suit" id="delta" data-suit="delta" aria-labelledby="delta-name">
+  <div class="hand">
+    <div class="intro"><h3 id="delta-name"><svg class="mark" viewBox="-2 -2 32 30" width="30" height="30" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 25L14 0L28 25ZM6.8 21L21.3 21L14 8Z"/></svg>Delta</h3><p>What the diff shows. A card is asked only when the change contains the thing it is about.</p></div>
+    <button class="card" type="button" data-n="1" aria-label="KU-01, A of Delta: What did you add that someone else maintains?"><img src="cards/KU-01.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="2" aria-label="KU-02, 2 of Delta: What happens to the data that already exists?"><img src="cards/KU-02.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="3" aria-label="KU-03, 3 of Delta: What happens when the service you now call says no?"><img src="cards/KU-03.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="4" aria-label="KU-04, 4 of Delta: Which test did you silence, and what was it checking?"><img src="cards/KU-04.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="5" aria-label="KU-05, 5 of Delta: Who can do something now that they could not do before?"><img src="cards/KU-05.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="6" aria-label="KU-06, 6 of Delta: What has to be set before this runs anywhere but here?"><img src="cards/KU-06.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="7" aria-label="KU-07, 7 of Delta: Who already calls this, and what breaks for them?"><img src="cards/KU-07.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="8" aria-label="KU-08, 8 of Delta: What does the pipeline no longer stop?"><img src="cards/KU-08.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="9" aria-label="KU-09, 9 of Delta: What did you delete, and how do you know nobody needs it?"><img src="cards/KU-09.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="10" aria-label="KU-10, 10 of Delta: Which failure will nobody hear about now?"><img src="cards/KU-10.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="11" aria-label="KU-11, J of Delta: What happens at ten times the load?"><img src="cards/KU-11.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="12" aria-label="KU-12, Q of Delta: Who turns this off, and when is it deleted?"><img src="cards/KU-12.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="13" aria-label="KU-13, K of Delta: Where does this code come from, and may you use it?"><img src="cards/KU-13.webp" width="600" height="838" alt="" loading="lazy"></button>
+  </div>
+</section>
+
+<section class="band suit" id="ring" data-suit="ring" aria-labelledby="ring-name">
+  <div class="hand">
+    <div class="intro"><h3 id="ring-name"><svg class="mark" viewBox="-2 -2 32 30" width="30" height="30" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M25 12.5C25 19.4 19.4 25 12.5 25C5.6 25 0 19.4 0 12.5C0 5.6 5.6 0 12.5 0C19.4 0 25 5.6 25 12.5ZM20.8 12.5C20.8 17.1 17.1 20.8 12.5 20.8C7.9 20.8 4.3 17.1 4.3 12.5C4.3 7.9 7.9 4.3 12.5 4.3C17.1 4.3 20.8 7.9 20.8 12.5Z"/></svg>Ring</h3><p>What the author knows. The first three are asked every time, the rest when they apply.</p></div>
+    <button class="card" type="button" data-n="14" aria-label="KU-14, A of Ring: What did you assume and never check?"><img src="cards/KU-14.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="15" aria-label="KU-15, 2 of Ring: Which test would fail if you were wrong, and did you run it?"><img src="cards/KU-15.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="16" aria-label="KU-16, 3 of Ring: What did you add that nobody asked for?"><img src="cards/KU-16.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="17" aria-label="KU-17, 4 of Ring: What did you not understand, and work around?"><img src="cards/KU-17.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="18" aria-label="KU-18, 5 of Ring: Which instruction did you not follow, and why?"><img src="cards/KU-18.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="19" aria-label="KU-19, 6 of Ring: What would you change with one more day?"><img src="cards/KU-19.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="20" aria-label="KU-20, 7 of Ring: Which part are you least sure of?"><img src="cards/KU-20.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="21" aria-label="KU-21, 8 of Ring: What did you try that did not work?"><img src="cards/KU-21.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="22" aria-label="KU-22, 9 of Ring: Which input would break this?"><img src="cards/KU-22.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="23" aria-label="KU-23, 10 of Ring: What did you look up, and what did you only remember?"><img src="cards/KU-23.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="24" aria-label="KU-24, J of Ring: What does this make slower, larger or harder?"><img src="cards/KU-24.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="25" aria-label="KU-25, Q of Ring: Which name did you invent, and who else will understand it?"><img src="cards/KU-25.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="26" aria-label="KU-26, K of Ring: What is only half finished?"><img src="cards/KU-26.webp" width="600" height="838" alt="" loading="lazy"></button>
+  </div>
+</section>
+
+<section class="band suit" id="speech" data-suit="speech" aria-labelledby="speech-name">
+  <div class="hand">
+    <div class="intro"><h3 id="speech-name"><svg class="mark" viewBox="-2 -2 32 30" width="30" height="30" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 9.5C0 0.5 7.5 -0.5 14 -0.5C21 -0.5 28 1 28 9.5C28 17.5 21.5 19.5 15 19.5L6 26L7.5 18.5C2.5 17 0 14 0 9.5Z"/></svg>Speech</h3><p>What the reviewer asks. One is suggested for each pull request.</p></div>
+    <button class="card" type="button" data-n="27" aria-label="KU-27, A of Speech: What did you leave out, and who needs to know?"><img src="cards/KU-27.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="28" aria-label="KU-28, 2 of Speech: Which pattern did you copy without knowing why it is there?"><img src="cards/KU-28.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="29" aria-label="KU-29, 3 of Speech: How did you check this, and can I repeat it?"><img src="cards/KU-29.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="30" aria-label="KU-30, 4 of Speech: What is the smallest version of this that would still help?"><img src="cards/KU-30.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="31" aria-label="KU-31, 5 of Speech: Why does this live here, and not where the last one went?"><img src="cards/KU-31.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="32" aria-label="KU-32, 6 of Speech: What must the next person know before changing this?"><img src="cards/KU-32.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="33" aria-label="KU-33, 7 of Speech: What happens if we do not merge this?"><img src="cards/KU-33.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="34" aria-label="KU-34, 8 of Speech: Which question were you hoping I would not ask?"><img src="cards/KU-34.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="35" aria-label="KU-35, 9 of Speech: What does this look like when it is empty, slow or broken?"><img src="cards/KU-35.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="36" aria-label="KU-36, 10 of Speech: Can someone use this without a mouse, or without seeing it?"><img src="cards/KU-36.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="37" aria-label="KU-37, J of Speech: Which part of this could be its own pull request?"><img src="cards/KU-37.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="38" aria-label="KU-38, Q of Speech: What do the tests not cover?"><img src="cards/KU-38.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="39" aria-label="KU-39, K of Speech: What would make you want to undo this?"><img src="cards/KU-39.webp" width="600" height="838" alt="" loading="lazy"></button>
+  </div>
+</section>
+
+<section class="band suit" id="moon" data-suit="moon" aria-labelledby="moon-name">
+  <div class="hand">
+    <div class="intro"><h3 id="moon-name"><svg class="mark" viewBox="-2 -2 32 30" width="30" height="30" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.3 23.1C15.8 27.5 7.8 26.8 3.1 21.6C-1.7 16.5 -1.7 8.5 3.1 3.4C7.8 -1.8 15.8 -2.5 21.3 1.9L21.1 1.8C16.7 0.8 12.2 2.6 9.6 6.3C7.1 10.1 7.1 14.9 9.6 18.7C12.2 22.4 16.7 24.2 21.1 23.2Z"/></svg>Moon</h3><p>What happens after the merge, for the people who release the change and run it.</p></div>
+    <button class="card" type="button" data-n="40" aria-label="KU-40, A of Moon: If this breaks at 3 a.m., what do you check first?"><img src="cards/KU-40.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="41" aria-label="KU-41, 2 of Moon: How will you know that it works?"><img src="cards/KU-41.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="42" aria-label="KU-42, 3 of Moon: How do you go back, and have you tried it?"><img src="cards/KU-42.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="43" aria-label="KU-43, 4 of Moon: Who has to hear about this before it goes live?"><img src="cards/KU-43.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="44" aria-label="KU-44, 5 of Moon: What does this cost on a busy day?"><img src="cards/KU-44.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="45" aria-label="KU-45, 6 of Moon: Whose data does this touch, and do they know?"><img src="cards/KU-45.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="46" aria-label="KU-46, 7 of Moon: What has to happen first, and what if it does not?"><img src="cards/KU-46.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="47" aria-label="KU-47, 8 of Moon: What stops working while this goes out?"><img src="cards/KU-47.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="48" aria-label="KU-48, 9 of Moon: Which alarm goes off if this fails?"><img src="cards/KU-48.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="49" aria-label="KU-49, 10 of Moon: What will you look at first tomorrow morning?"><img src="cards/KU-49.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="50" aria-label="KU-50, J of Moon: What did you promise, and to whom?"><img src="cards/KU-50.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="51" aria-label="KU-51, Q of Moon: What will this look like in a year?"><img src="cards/KU-51.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="52" aria-label="KU-52, K of Moon: Who owns this after today?"><img src="cards/KU-52.webp" width="600" height="838" alt="" loading="lazy"></button>
+  </div>
+</section>
+
+<style>
+.how>.in>p{margin-top:16px;max-width:40em;color:var(--soft)}
+.steps{list-style:none;padding:0;margin:clamp(32px,4vw,56px) 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.4vw,40px)}
+.steps li{display:flex;flex-direction:column;border-top:2px solid var(--ink);padding-top:16px}.steps h3{font-size:21px;line-height:1.15;letter-spacing:-.012em}.steps p{color:var(--soft);font-size:16px;line-height:1.5;margin:8px 0 18px}
+.steps .show{margin-top:auto}.steps .card{max-width:150px;box-shadow:0 10px 24px #0003}.steps .code{padding:14px 16px}.steps pre{font-size:13px;white-space:pre-wrap}.steps pre code{overflow-wrap:anywhere}
+.verdict{display:block;background:var(--night);border-radius:8px;padding:12px 14px;font-size:15px;line-height:1.45;color:var(--ink)}.verdict+.verdict{margin-top:10px}.verdict b{display:block;font-weight:var(--strong)}.verdict.no b{color:var(--no)}.verdict.yes b{color:var(--yes)}
+@media(max-width:1080px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt how" id="gate"><div class="in">
+  <h2>The same cards, asked by your CI</h2>
+  <p class="lead">KU Cards gate is a GitHub Action. It reads the diff, asks the cards that fit, and can hold the merge until each one has an answer.</p>
+  <div class="slot"><noscript><ol class="steps">
+<li><h3>It reads the diff</h3><p>Line by line, with simple rules. No model, no key and no server of ours.</p><div class="show code"><pre tabindex="0"><code><span class="dim">package.json</span>
+<span class="add">+ "p-retry": "^6.2.0"</span></code></pre></div></li>
+<li><h3>It picks the cards</h3><p>A new package means <span class="keep">KU-01</span>. Three more are asked every time.</p><div class="show"><button class="card" type="button" data-n="1" aria-label="KU-01, A of Delta: What did you add that someone else maintains?"><img src="cards/KU-01.webp" width="600" height="838" alt="" loading="lazy"></button></div></li>
+<li><h3>It looks for the answer</h3><p>In the description of the pull request, under the number of the card.</p><div class="show code"><pre tabindex="0"><code>### KU-01
+`p-retry`, to repeat failed calls.
+I did not check who maintains it.</code></pre></div></li>
+<li><h3>It passes or blocks</h3><p>A card that the diff triggered needs an answer that names what is in the diff.</p><div class="show"><span class="verdict yes"><b>Passes</b>The answer names <code>p-retry</code>, and says what is not known.</span><span class="verdict no"><b>Blocks</b>“Added a small helper.” The answer does not name <code>p-retry</code>.</span></div></li>
+</ol></noscript></div><script>put("steps")</script>
+</div></section>
+
+<style>
+.try .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,72px);align-items:start}
+.try p{color:var(--soft);margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.chips button{min-height:44px;padding:0 16px;border:1px solid var(--soft);border-radius:22px;font-size:15px}
+.chips button:hover{border-color:var(--ink)}.chips [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--night);font-weight:500}.chips [aria-pressed=true]::before{content:"✓\2002"/""}
+#sum{color:var(--ink);font-size:20px;font-weight:500;margin:0 0 18px;letter-spacing:-.01em}
+#asked{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+@media(max-width:900px){.try .in{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){#asked{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+</style>
+<section class="band try"><div class="in">
+  <div><h2>What does your change do?</h2><p>Choose what applies and see which cards the check would ask. In real life it finds this out from the diff.</p><div class="chips" id="chips" role="group" aria-label="What the change does"></div></div>
+  <div><p id="sum" aria-live="polite"></p><div id="asked"></div></div>
+</div></section>
+
+<style>
+.gate .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,88px);align-items:start}
+.gate{background:var(--deep)}.gate h3.sub{font-size:21px;letter-spacing:-.012em;margin:30px 0 10px}.gate .say>p{color:var(--soft);margin-top:16px}.gate .say>.tight{margin-top:0}
+.rules{list-style:none;margin:0;padding:0}.rules li{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:14px;padding:11px 0;border-top:1px solid var(--hair);line-height:1.5;color:var(--soft);font-size:16px}.rules b{font-weight:var(--strong);color:var(--yes)}.rules .n b{color:var(--no)}
+.note{background:var(--paper);color:var(--ink);border-radius:8px;font-size:15px;line-height:1.55;padding:clamp(18px,2.4vw,32px)}
+.note h3{font:var(--strong) 20px/1.3 "Host Grotesk",system-ui,sans-serif;letter-spacing:-.01em;margin-bottom:10px}
+.note .q{font-weight:var(--strong);margin-top:20px}.note .q small{font-weight:400;color:var(--soft);font-size:13px}
+.note blockquote{margin:6px 0 0;padding-left:14px;border-left:3px solid var(--hair);color:var(--soft)}
+.note .open{display:grid;grid-template-columns:116px minmax(0,1fr);gap:18px;padding-block:16px;border-top:1px solid var(--hair);align-items:center}
+.note .open .card{box-shadow:none}.note .open b{display:block;margin-bottom:4px}.note code{background:var(--tint);padding:1px 5px;border-radius:4px}
+.note hr{border:0;margin:22px 0 0}.note .foot{font-size:14px;color:var(--soft);margin-top:18px}
+@media(max-width:900px){.gate .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.note .open{grid-template-columns:84px minmax(0,1fr);gap:14px}}
+</style>
+<section class="band gate"><div class="in">
+  <div class="say">
+    <h2>What the reviewer sees</h2>
+    <p>One comment, updated in place. The answers come first, then what is still open, then one question the reviewer could ask.</p>
+    <h3 class="sub">What counts as an answer</h3>
+    <ul class="rules">
+      <li><b>Yes</b><span>Something specific, such as “I assumed the export is always <span class="keep">UTF-8</span>. I found nothing that promises it.”</span></li>
+      <li><b>Yes</b><span>“I do not know”, as long as it says what is not known.</span></li>
+      <li><b>Yes</b><span>“Nothing”, for <span class="keep">KU-14</span> and <span class="keep">KU-16</span>, unless the diff plainly says otherwise.</span></li>
+      <li class="n"><b>No</b><span>Empty, “TODO”, “n/a”, or a copy of the question.</span></li>
+      <li class="n"><b>No</b><span>An answer to a triggered card that does not name what the diff contains.</span></li>
+    </ul>
+    <h3 class="sub">What it cannot do</h3>
+    <p class="tight">It cannot tell whether an answer is true. An agent can write a convincing answer that is wrong. Judging that stays with the reviewer. It also misses things: the rules prefer a missed case to a false alarm.</p>
+  </div>
+  <div class="note">
+    <div lang="en"><div class="slot"><noscript><h3>Known unknowns for this PR</h3>
+<p>3 of 6 questions answered. Two of the open ones are shown here.</p>
+<p class="q">What happens when the service you now call says no? <small><span class="keep">KU-03</span>. In the diff: <code>api.dhl.com</code></small></p>
+<blockquote>If <code>api.dhl.com</code> does not answer in two seconds, the shop shows a flat price and nobody is blocked. I did not test what happens when the prices come back in another currency.</blockquote>
+<hr>
+<div class="open"><span class="card"><img src="cards/KU-04.webp" width="600" height="838" alt="" loading="lazy"></span><p><b><span class="keep">KU-04</span>: Which test did you silence, and what was it checking?</b>The answer says nothing, but the diff skips <code>refunds an order once</code>.</p></div>
+<div class="open"><span class="card"><img src="cards/KU-11.webp" width="600" height="838" alt="" loading="lazy"></span><p><b><span class="keep">KU-11</span>: What happens at ten times the load?</b>The diff sets <code>PAGE_SIZE</code>. There is no answer yet.</p></div></noscript></div><script>put("review")</script></div>
+    <p class="foot">A shortened sample. The gate made it from an invented pull request.</p>
+  </div>
+</div></section>
+
+<style>
+.setup .in>.lead{margin:16px 0 0;max-width:42em;color:var(--soft)}
+.flag{margin-top:18px;padding:12px 16px;border-radius:8px;background:var(--flag);color:var(--flagink);font-size:15px;max-width:52em}
+.do{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px clamp(24px,4vw,64px);padding:clamp(24px,3vw,40px) 0;border-top:1px solid var(--hair);align-items:start}
+.do:first-of-type{margin-top:clamp(28px,3.4vw,48px)}.do h3{font-size:23px;line-height:1.15;letter-spacing:-.012em}.do p{color:var(--soft);margin-top:10px}
+.do ul{list-style:none;margin:0;padding:0}.do li{padding:10px 0;border-top:1px solid var(--hair);color:var(--soft);line-height:1.5}.do li:first-child{border:0;padding-top:0}.do li b{color:var(--ink);font-weight:var(--strong)}
+@media(max-width:900px){.do{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt setup" id="setup"><div class="in">
+  <h2>Two files and one line</h2>
+  <p class="lead">Start in <code>advise</code> mode, which comments and never fails, and switch to <code>block</code> when you trust it.</p>
+  <div class="do"><div><h3>Add the workflow</h3><p>Save it as <code>.github/workflows/ku-cards.yml</code>. It needs no checkout and no secret: the token of the job is enough.</p><p>Safer still, pin the commit of the release in place of the tag.</p></div>
+    <div class="code"><button type="button" data-copy>Copy</button><pre tabindex="0"><code>name: Known unknowns
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  ku-cards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: vicenteopaso/ku-cards-gate@v0.1.0
+        with:
+          mode: advise # or "block"</code></pre></div></div>
+  <div class="do"><div><h3>Give your team and your agents the rules</h3><p>Copy <a href="https://github.com/vicenteopaso/ku-cards-gate/blob/main/templates/.github/ku-cards.md">ku-cards.md</a> into <code>.github/</code>. It lists which cards to answer, when, and how. Then point your agents to it, so that the rules stay in one place.</p></div>
+    <ul>
+      <li><b>Claude Code.</b> Add <code>@.github/ku-cards.md</code> to <code>CLAUDE.md</code>.</li>
+      <li><b>Codex and others that read <code>AGENTS.md</code>.</b> Add: “Before you write or change a pull request description, open <code>.github/ku-cards.md</code> and follow it.”</li>
+      <li><b>GitHub Copilot.</b> The same line, in <code>AGENTS.md</code> or <code>.github/copilot-instructions.md</code>.</li>
+    </ul></div>
+  <div class="do"><div><h3>Make it count</h3><p>Set <code>mode: block</code>, then make the check required in your branch rules. Without that, a failed check is only a red cross.</p></div>
+    <div class="code"><pre tabindex="0"><code>### KU-14
+I assumed the export is always UTF-8.
+I found nothing that promises it.</code></pre></div></div>
+  <div class="do"><div><h3>Change what you like</h3><p>Settings are optional, in <code>.github/ku-cards.json</code>. This turns one card off, makes another required, leaves documentation alone, checks only what agents open, and adds a card of your own.</p><p>All of them are in the <a href="https://github.com/vicenteopaso/ku-cards-gate/blob/main/docs/CONFIGURATION.md">configuration guide</a>, with the exact list of <a href="https://github.com/vicenteopaso/ku-cards-gate/blob/main/docs/DETECTION.md">what is detected and what is missed</a>.</p></div>
+    <div class="code"><button type="button" data-copy>Copy</button><pre tabindex="0"><code>{
+  "cards": { "KU-06": "off", "KU-27": "required" },
+  "ignore": ["docs/**", "*.md"],
+  "only": { "labels": ["agent"] },
+  "custom": [
+    {
+      "id": "PAY-01",
+      "title": "Payments",
+      "question": "Who on the payments team knows about this?",
+      "paths": ["src/payments/**"]
+    }
+  ]
+}</code></pre></div></div>
+  <div class="do"><div><h3>Safe to run</h3><p>You are giving it access to your pull requests, so here is what it does with that.</p></div>
+    <ul>
+      <li><b>It talks to GitHub only.</b> No AI, no keys, no other server.</li>
+      <li><b>It never runs code from the pull request.</b> There is no checkout, and no text from it reaches a shell.</li>
+      <li><b>What you read is what runs.</b> Plain JavaScript, no runtime dependencies, no bundle.</li>
+      <li><b>A pull request cannot loosen its own check.</b> Settings come from the base branch.</li>
+      <li><b>No diff, no pass.</b> If it cannot read the whole diff, it says so and fails.</li>
+    </ul></div>
+</div></section>
+
+<style>
+.print{background:var(--deep)}
+.print .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,88px);align-items:center}
+.get{margin-top:28px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,28px)}.pair .mask{display:block;width:100%;height:auto;border-radius:4.8%/3.4%;background:#fff}
+.pair figure{margin:0}.pair figcaption{font-size:14px;color:var(--soft);margin-top:12px}
+.print dl{margin:26px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 24px}.print dt{font-weight:var(--strong);font-size:17px;line-height:1.6}.print dd{margin:0;color:var(--soft);line-height:1.6}
+@media(max-width:900px){.print .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band print" id="files"><div class="in">
+  <div class="pair"><div class="slot"><noscript><figure><span class="card"><img src="cards/KU-51.webp" width="600" height="838" alt="KU Cards KU-51, Q of the Moon suit: In a year. What will this look like in a year? Before it ships. Picture: A terracotta pot. The plant is only its shape." loading="lazy"></span><figcaption>The card</figcaption></figure>
+<figure><img class="mask" src="masks/KU-51.svg" width="630" height="880" alt="The mask for the same card: only its unknown part, in solid black." loading="lazy"><figcaption>Its mask, for foil or raised varnish on the unknown part</figcaption></figure></noscript></div><script>put("print")</script></div>
+  <div>
+    <h2>Ready for a printer</h2>
+    <dl>
+      <dt>Size</dt><dd>63 × 88 mm, the size of a poker card, with 3 mm of bleed</dd>
+      <dt>Print shop</dt><dd>One file with fifty-two fronts and the back, and a matching mask</dd>
+      <dt>At home</dt><dd>A4 and US Letter, nine to a sheet with cut lines, and backs that line up</dd>
+      <dt>Settings</dt><dd>Print at actual size, on both sides, flipped on the long edge. Ask a print shop for a proof first</dd>
+    </dl>
+    <p class="get"><a class="act" href="https://github.com/vicenteopaso/ku-cards/tree/main/dist/print">Get the print files</a></p>
+  </div>
+</div></section>
+
+<style>
+.wait .in{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,88px);align-items:start}
+.wait .lead{margin-top:16px;max-width:32em;color:var(--soft)}.wait .fine{margin-top:16px;max-width:36em;color:var(--soft);font-size:15px}
+.wait form{display:grid;gap:18px}.wait label{display:block}.wait .email label{font-weight:var(--strong);margin-bottom:8px}
+.wait input[type=email]{width:100%;min-height:52px;padding:0 16px;border:1px solid var(--soft);border-radius:4px;background:var(--paper);color:var(--ink);font:inherit}
+.wait .agree{display:grid;grid-template-columns:24px minmax(0,1fr);gap:4px 14px;align-items:start}.wait .agree input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--ink)}
+.wait .bad{color:var(--no);font-size:15px;margin-top:6px}.wait .bad:empty{display:none}.wait .agree .bad{grid-column:2;margin:0}.wait [aria-invalid=true]{border-color:var(--no)}
+.wait button.act{justify-self:start}.wait button[aria-disabled=true]{opacity:.6;cursor:progress}.wait .trap{position:absolute;left:-9999px}
+.wait .said h3{font-size:25px;margin-bottom:8px}.wait .said:focus{outline:0}.wait .said p{color:var(--soft)}
+@media(max-width:900px){.wait .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band wait" id="printed" aria-labelledby="printed-title"><div class="in">
+  <div>
+    <h2 id="printed-title">Would you like a printed deck?</h2>
+    <p class="lead">There is no printed deck to buy yet. If you would like one, leave your email. It helps to find out whether enough people are interested.</p>
+    <p class="fine">This is a list of people who are interested, and nothing more. It is not an order, nothing is paid or set aside, and it is not a promise that a deck will be made. If one can be ordered, the plan is to write to you once with the details, and you decide then.</p>
+  </div>
+  <div>
+    <form id="printed-form" method="post" novalidate>
+      <div class="email"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="email-bad"><p class="bad" id="email-bad"></p></div>
+      <div class="agree"><input id="agree" name="agree" type="checkbox" required aria-describedby="agree-bad"><label for="agree">You may write to me about the printed KU Cards, and about nothing else.</label><p class="bad" id="agree-bad"></p></div>
+      <div class="trap" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <button class="act" type="submit">Join the list</button>
+    </form>
+    <div class="said" id="printed-said" role="status" tabindex="-1"></div>
+    <p class="fine">Your email is used only for this. To leave the list, write to <a href="mailto:vicente@opa.so">vicente@opa.so</a>. The <a href="privacy.html#printed">privacy policy</a> has the details.</p>
+    <noscript><p class="fine">The form needs JavaScript.</p></noscript>
+  </div>
+</div></section>
+<script src="list.js" defer></script>
+
+<style>
+.repos .in>.lead{margin:16px 0 0;max-width:42em;color:var(--soft)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(28px,3.4vw,48px)}
+.repo{border-radius:14px;padding:clamp(22px,2.6vw,40px);display:flex;flex-direction:column;background:#4C1026;color:#FBC4CB}.repo.b{background:#07363F;color:#AEE3E4}
+.repo h3{font-size:clamp(28px,3vw,42px)}.repo p{margin-top:12px;color:#E3E6F2}.repo ul{list-style:none;margin:20px 0 28px;padding:0}.repo li{border-top:1px solid #ffffff2e;padding:4px 0}.repo li a{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:44px;text-decoration:none;color:#E3E6F2}.repo li a:hover{text-decoration:underline}.repo li span{color:inherit;font-size:15px;text-align:right}
+.repo .act{margin-top:auto;align-self:flex-start;border-color:currentColor;color:inherit}.repo .act:hover{background:#fff1;color:#fff}
+.lic .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px)}.lic{padding-top:0}.lic p{color:var(--soft)}
+.lic dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(24px,3vw,48px)}.lic dt{font-weight:var(--strong);font-size:18px;margin-bottom:6px}.lic dd{margin:0;color:var(--soft)}
+@media(max-width:900px){.two,.lic .in{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.lic dl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band repos" id="repos"><div class="in">
+  <h2>Two repositories</h2>
+  <p class="lead">One holds the cards, the other asks them. You can use either without the other.</p>
+  <div class="two">
+    <div class="repo"><h3>ku-cards</h3><p>The deck: questions, engravings and everything built from them. Take the pictures, print them, or read the data from your own tools.</p>
+      <ul><li><a href="https://github.com/vicenteopaso/ku-cards/tree/main/cards">Questions <span>one small text file each</span></a></li><li><a href="https://github.com/vicenteopaso/ku-cards/tree/main/dist">Pictures <span>PNG and SVG</span></a></li><li><a href="https://github.com/vicenteopaso/ku-cards/tree/main/dist/print">Print files <span>A4, US Letter, poker size</span></a></li><li><a href="https://github.com/vicenteopaso/ku-cards/blob/main/dist/cards.json">cards.json <span>all text, with alt text</span></a></li></ul>
+      <a class="act" href="https://github.com/vicenteopaso/ku-cards">Open ku-cards on GitHub</a></div>
+    <div class="repo b"><h3>ku-cards-gate</h3><p>The GitHub Action that picks the cards for each pull request and checks the answers against the diff.</p>
+      <ul><li><a href="https://github.com/vicenteopaso/ku-cards-gate/tree/main/templates">Templates <span>the files to copy</span></a></li><li><a href="https://github.com/vicenteopaso/ku-cards-gate/blob/main/docs/CONFIGURATION.md">Configuration <span>every setting</span></a></li><li><a href="https://github.com/vicenteopaso/ku-cards-gate/blob/main/docs/DETECTION.md">Detection <span>what it finds and misses</span></a></li><li><a href="https://github.com/vicenteopaso/ku-cards-gate/tree/main/examples">Examples <span>a passing and a blocked comment</span></a></li></ul>
+      <a class="act" href="https://github.com/vicenteopaso/ku-cards-gate">Open ku-cards-gate on GitHub</a></div>
+  </div>
+</div></section>
+<section class="band lic" id="licence"><div class="in">
+  <h2>Free to use, not to sell</h2>
+  <dl>
+    <div><dt>You may</dt><dd>Use the cards at work, in your repositories, in CI and in pull requests, and print them for your own team. That includes companies.</dd></div>
+    <div><dt>You may not</dt><dd>Sell the cards, or products made from them, without written permission from Vicente Opaso.</dd></div>
+    <div><dt>The cards</dt><dd>CC BY-NC 4.0, with an additional permission for use at work. Give credit when you share them.</dd></div>
+    <div><dt>The CI check</dt><dd>Open source under the MIT licence. The cards inside it keep their own licence.</dd></div>
+  </dl>
+</div></section>
+</main>
+<style>
+/* A picture that arrives after its place is on the screen settles in instead of popping up. */
+.card:has(>.late){background:var(--tint)}.suit .card:has(>.late){background:color-mix(in srgb,var(--line) 10%,var(--band))}
+.card img{transition:opacity .6s ease-out,transform .7s cubic-bezier(.2,.8,.2,1)}.card img.late{opacity:0;transform:translateY(10px)}
+</style>
+<script>
+{
+  const settle = (e) => e.target.classList?.remove("late");
+  for (const img of document.querySelectorAll('.card img[loading="lazy"]')) if (!img.complete) img.classList.add("late");
+  document.addEventListener("load", settle, true);
+  document.addEventListener("error", settle, true);
+}
+</script>
+<footer class="end"><div class="in">
+<div class="end-say"><p class="end-id"><svg class="mark" viewBox="-2 -2 32 30" width="22" height="22" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.3 23.1C15.8 27.5 7.8 26.8 3.1 21.6C-1.7 16.5 -1.7 8.5 3.1 3.4C7.8 -1.8 15.8 -2.5 21.3 1.9L21.1 1.8C16.7 0.8 12.2 2.6 9.6 6.3C7.1 10.1 7.1 14.9 9.6 18.7C12.2 22.4 16.7 24.2 21.1 23.2Z"/></svg><span>K</span><span><span class="keep">KU-52</span></span></p>
+<p class="end-question">Who owns this after today?</p>
+<p class="end-answer"><a href="https://opa.so/">Vicente Opaso</a> does. The idea grew out of a comment on one of his LinkedIn posts.</p></div>
+<nav aria-label="Footer">
+<div><h2>The cards</h2><ul><li><a href="#use">How to use them</a></li><li><a href="#deck">The deck</a></li><li><a href="#files">Print and files</a></li><li><a href="#printed">Printed deck</a></li><li><a href="#licence">Licence</a></li></ul></div>
+<div><h2>The CI check</h2><ul><li><a href="#gate">What it does</a></li><li><a href="#setup">Set it up</a></li></ul></div>
+<div><h2>On GitHub</h2><ul><li><a href="https://github.com/vicenteopaso/ku-cards">ku-cards</a></li><li><a href="https://github.com/vicenteopaso/ku-cards-gate">ku-cards-gate</a></li></ul></div>
+<div><h2>Legal</h2><ul><li><a href="legal-notice.html">Legal notice</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="cookies.html">Cookie policy</a></li><li><a href="accessibility.html">Accessibility</a></li></ul></div>
+</nav></div>
+<img src="crown.webp" width="1500" height="1442" alt="" loading="lazy"></footer>
+
+<style>
+dialog{border:0;padding:0;margin:auto;color:var(--ink);background:var(--band,var(--night));width:min(1080px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border-radius:10px;overflow:auto;box-shadow:0 40px 120px #000}
+dialog::backdrop{background:#08060Be0}
+.sheet{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,3.4vw,52px);padding:clamp(18px,3vw,44px);align-items:center}
+.turn{position:relative;perspective:1600px}.turn div{position:relative;transform-style:preserve-3d;aspect-ratio:630/880;transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+.turn .card{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}.turn .card+.card{transform:rotateY(180deg)}
+.turn.over div{transform:rotateY(180deg)}.turn.still div{transition:none}
+/* The whole card is the button. It lies over the pictures, so that it does not turn away with them. */
+.flip{position:absolute;inset:0;width:100%;border-radius:4.8%/3.4%}
+/* A card that is dealt face down keeps its words to itself until it turns. */
+.txt{transition:opacity .5s .35s,visibility 0s .35s}.dealt .txt{opacity:0;visibility:hidden;transition:none}
+.sheet h2{font-size:clamp(26px,2.8vw,38px);color:var(--line)}
+.sheet .kind{color:var(--line);font-weight:500;font-size:15px;margin-bottom:12px}
+.sheet h3{font:var(--strong) 15px/1.4 "Host Grotesk",system-ui,sans-serif;margin:20px 0 4px;color:var(--line)}
+.sheet .txt p{font-size:16px}.nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.nav .act{padding:0 18px;min-height:44px;border-color:var(--line);font-size:15px}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;z-index:2;font-size:26px;line-height:1;color:var(--line)}
+.nav .act:hover{background:var(--line);color:var(--band)}
+@media(max-width:720px){.sheet{grid-template-columns:minmax(0,1fr)}.turn{width:min(64vw,280px);margin-inline:auto}}
+</style>
+<dialog id="look" aria-labelledby="lq"><button class="x" id="shut" type="button" aria-label="Close">×</button><div class="sheet">
+  <div class="turn" id="turn"><div><span class="card"><img id="lp" src="cards/back.webp" width="600" height="838" alt="" loading="lazy"></span><span class="card"><img src="cards/back.webp" width="600" height="838" alt=""></span></div><button class="flip" id="flip" type="button" aria-label="Turn the card over"></button></div>
+  <div class="txt" aria-live="polite">
+    <p class="kind" id="lk"></p><h2 id="lq"></h2>
+    <h3>Why it matters</h3><p id="lw"></p>
+    <h3>A good answer</h3><p id="lg"></p>
+    <h3>A weak answer</h3><p id="lb"></p>
+    <div class="nav"><button class="act" id="prev" type="button">Previous</button><button class="act" id="next" type="button">Next</button><button class="act" id="again" type="button">Draw another</button></div>
+  </div>
+</div></dialog>
+
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const look = $("look");
+  const turn = $("turn");
+  const GLANCE = 2400; // how long the back is shown before the card turns by itself
+  let at = 0;
+  let timer = 0;
+  const face = () => {
+    clearTimeout(timer);
+    turn.classList.remove("over");
+    look.classList.remove("dealt");
+  };
+  const back = () => {
+    clearTimeout(timer);
+    turn.classList.add("over");
+    timer = setTimeout(face, GLANCE);
+  };
+  /** Puts a card on the table: "face" up, "down" for a while, or "drawn", which turns over at once. */
+  const show = (i, how = "face") => {
+    at = (i + cards.length) % cards.length;
+    const [id, rank, suit, when, title, question, why, good, weak, alt] = cards[at];
+    look.dataset.suit = suit;
+    $("lp").src = `${T.dir}${id}.webp`;
+    $("lp").alt = alt;
+    $("lk").textContent = `${T.suits[suit]} ${rank}. ${title}. ${when}.`;
+    $("lq").textContent = question;
+    $("lw").innerHTML = why;
+    $("lg").innerHTML = good;
+    $("lb").innerHTML = weak;
+    // The card is put down without a movement. Only turning it is one.
+    turn.classList.add("still");
+    face();
+    if (how !== "face") turn.classList.add("over");
+    look.classList.toggle("dealt", how === "down");
+    if (!look.open) look.showModal();
+    look.scrollTop = 0;
+    void turn.offsetWidth;
+    turn.classList.remove("still");
+    if (how === "drawn") face();
+    if (how === "down") back();
+  };
+  // Draws without repeats until the whole deck has been seen.
+  let pile = [];
+  const draw = () => {
+    if (!pile.length) pile = cards.map((_, i) => i).sort(() => Math.random() - 0.5);
+    show(pile.pop(), "drawn");
+  };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-n]");
+    if (b) show(Number(b.dataset.n) - 1, "down" in b.dataset ? "down" : "face");
+  });
+  // Which card each kind of change brings up. The three of Ring are asked every time.
+  const on = new Set(hand.changes.map((n) => n - 1));
+  const ask = () => {
+    const list = [...[...on].sort((a, b) => a - b), 13, 14, 15];
+    $("sum").textContent = sum(list.length, on.size && T.words[on.size]);
+    $("asked").innerHTML = list.map((i) => P.button(i + 1)).join("");
+  };
+  $("chips").innerHTML = T.does.map((t, i) => `<button type="button" data-i="${i}" aria-pressed="${on.has(i)}">${t}</button>`).join("");
+  $("chips").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    const i = Number(b.dataset.i);
+    if (!on.delete(i)) on.add(i);
+    b.setAttribute("aria-pressed", on.has(i));
+    ask();
+  });
+  ask();
+  document.querySelectorAll("[data-copy]").forEach((b) => {
+    b.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(b.parentNode.querySelector("code").textContent);
+        b.textContent = T.copied;
+      } catch {
+        const r = document.createRange();
+        r.selectNodeContents(b.parentNode.querySelector("code"));
+        getSelection().removeAllRanges();
+        getSelection().addRange(r);
+        b.textContent = T.selected;
+      }
+      setTimeout(() => (b.textContent = T.copy), 2000);
+    };
+  });
+  $("draw").onclick = draw;
+  $("again").onclick = draw;
+  $("prev").onclick = () => show(at - 1);
+  $("next").onclick = () => show(at + 1);
+  $("flip").onclick = () => (turn.classList.contains("over") ? face() : back());
+  $("shut").onclick = () => look.close();
+  look.addEventListener("close", () => clearTimeout(timer));
+  look.addEventListener("click", (e) => { if (e.target === look) look.close(); });
+  look.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") show(at - 1);
+    if (e.key === "ArrowRight") show(at + 1);
+  });
+}
+</script>
+</body>
+</html>

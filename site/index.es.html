@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>KU Cards</title>
+<meta name="claude:search" content="Sitio de un mazo de cincuenta y dos cartas con preguntas, en cuatro palos y con grandes grabados, para pull requests y revisiones de código. Permite ver el mazo, sacar una carta, aprender a usarlas a mano o con un agente, elegir qué hace un cambio para ver qué cartas le tocan e instalar la GitHub Action que las pregunta.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Cincuenta y dos preguntas para que un agente de código, o cualquiera, diga qué no comprobó. Un mazo de cartas y una GitHub Action que las pregunta.">
+<link rel="preload" href="fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="alternate" hreflang="es" href="index.es.html">
+<link rel="alternate" hreflang="x-default" href="index.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<script src="lang.js"></script>
+<script src="theme.js"></script>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="bar"><div><a class="home" href="#top">KU Cards</a>
+<nav aria-label="Principal"><a href="#use">Cómo se usan</a><a href="#deck">El mazo</a><a href="#gate">En tu CI</a><a href="#setup">Instalación</a><a href="#files">Impresión</a><a href="#repos">Repositorios</a><a href="#licence">Licencia</a></nav>
+<div class="langs" role="group" aria-label="Idioma"><a href="index.html" hreflang="en" lang="en" data-lang="en" aria-label="EN, English">EN</a><a href="index.es.html" hreflang="es" lang="es" data-lang="es" aria-label="ES, Español" aria-current="true">ES</a></div>
+<fieldset class="theme"><legend>Tema</legend><label title="Sistema"><input type="radio" name="theme" value="system" autocomplete="off" checked><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.6"/><path d="M10 3.4a6.6 6.6 0 0 1 0 13.2z" fill="currentColor"/></svg><span>Sistema</span></label><label title="Claro"><input type="radio" name="theme" value="light" autocomplete="off"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.5"/><path d="M16.2 10L18.3 10M14.38 14.38L15.87 15.87M10 16.2L10 18.3M5.62 14.38L4.13 15.87M3.8 10L1.7 10M5.62 5.62L4.13 4.13M10 3.8L10 1.7M14.38 5.62L15.87 4.13"/></svg><span>Claro</span></label><label title="Oscuro"><input type="radio" name="theme" value="dark" autocomplete="off"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.4 11.9A6.8 6.8 0 1 1 8.1 3.6a5.4 5.4 0 0 0 8.3 8.3z"/></svg><span>Oscuro</span></label></fieldset></div></header>
+<script>
+// The hand is dealt before anything below is drawn, so nothing changes in front of the visitor.
+const cards = [["KU-01","A","delta","Si el diff lo muestra","Dependencia nueva","¿Qué agregaste que mantiene otra persona?","Cada dependencia es código que ahora entregas y que no controlas.","Agregué \u003ccode>date-fns\u003c/code> para calcular con zonas horarias. La mantiene un solo equipo y la última versión es de hace dos meses. No revisé su licencia.","Agregué una pequeña librería auxiliar.","KU Cards KU-01, A del palo Delta: Dependencia nueva. ¿Qué agregaste que mantiene otra persona? Si el diff lo muestra. Dibujo: Un arco de piedra al que le falta la clave, la piedra que sostiene a las demás.",[0,41,70]],["KU-02","2","delta","Si el diff lo muestra","Cambio de datos o de esquema","¿Qué pasa con los datos que ya existen?","Las filas nuevas siguen las reglas nuevas. Las antiguas se escribieron antes de que alguien las conociera.","\u003ccode>orders.status\u003c/code> admite nulos, así que las 40.000 filas antiguas quedan vacías. El informe trata lo vacío como abierto. No probé la migración con una copia de producción.","La migración se encarga.","KU Cards KU-02, 2 del palo Delta: Cambio de datos o de esquema. ¿Qué pasa con los datos que ya existen? Si el diff lo muestra. Dibujo: Un mueble de fichas con una columna nueva de cajones en blanco.",[0,61.9,70]],["KU-03","3","delta","Si el diff lo muestra","Servicio externo nuevo","¿Qué pasa cuando el servicio que ahora llamas dice que no?","Será lento, te rechazará o desaparecerá, y casi siempre a la vez que otra cosa.","Si \u003ccode>api.stripe.com\u003c/code> no responde a tiempo, mostramos la página de reintento y no cobramos nada. No probé la respuesta por límite de uso.","Los errores están controlados.","KU Cards KU-03, 3 del palo Delta: Servicio externo nuevo. ¿Qué pasa cuando el servicio que ahora llamas dice que no? Si el diff lo muestra. Dibujo: Un enchufe con su cable, frente a una toma que no está.",[0,67.1,70]],["KU-04","4","delta","Si el diff lo muestra","Prueba silenciada","¿Qué prueba silenciaste y qué comprobaba?","Una prueba silenciada sigue en verde, así que nadie volverá a preguntar por ella.","Desactivé \u003ccode>refunds a cancelled order\u003c/code>. Comprueba que el dinero se devuelve una vez y solo una. Falla más o menos una de cada diez veces y no sé por qué.","Desactivé una prueba inestable.","KU Cards KU-04, 4 del palo Delta: Prueba silenciada. ¿Qué prueba silenciaste y qué comprobaba? Si el diff lo muestra. Dibujo: Una campana en pleno balanceo, sin badajo.",[0,88.4,71]],["KU-05","5","delta","Si el diff lo muestra","Cambio de permisos","¿Quién puede hacer ahora algo que antes no podía?","El acceso se da con facilidad y casi nunca se retira.","El flujo de publicación tiene ahora \u003ccode>contents: write\u003c/code>, así que cualquiera que pueda integrar en main puede publicar una versión.","Actualicé los permisos para que funcione.","KU Cards KU-05, 5 del palo Delta: Cambio de permisos. ¿Quién puede hacer ahora algo que antes no podía? Si el diff lo muestra. Dibujo: Tres llaves antiguas en un aro. De una de ellas solo queda la forma.",[0,65.4,92]],["KU-06","6","delta","Si el diff lo muestra","Variable o secreto nuevo","¿Qué hay que configurar para que esto funcione en otro lugar?","Funciona en la máquina que ya tiene el valor. Las demás se enteran después.","\u003ccode>PAYMENTS_KEY\u003c/code> debe existir en pruebas y en producción antes del despliegue. Sin ella, la aplicación se detiene al arrancar con un mensaje claro.","Agregué la configuración necesaria.","KU Cards KU-06, 6 del palo Delta: Variable o secreto nuevo. ¿Qué hay que configurar para que esto funcione en otro lugar? Si el diff lo muestra. Dibujo: Un puesto en la mesa con plato y tenedor. Falta el cuchillo.",[0,74.2,70]],["KU-07","7","delta","Si el diff lo muestra","Cambio de interfaz","¿Quién ya usa esto y qué se le rompe?","Tus pruebas cubren tu lado de la llamada. El otro lado se entera en producción.","\u003ccode>GET /orders\u003c/code> ya no devuelve \u003ccode>total\u003c/code>. La aplicación móvil lo lee. Lo encontré buscando en nuestros repositorios, y no puedo ver el código de los socios.","Es compatible con lo anterior.","KU Cards KU-07, 7 del palo Delta: Cambio de interfaz. ¿Quién ya usa esto y qué se le rompe? Si el diff lo muestra. Dibujo: Un teléfono de candelero sin su auricular.",[1,53.2,45]],["KU-08","8","delta","Si el diff lo muestra","Cambio en el pipeline","¿Qué deja pasar ahora el pipeline?","Un control que se quitó o se relajó nunca se queja de ello.","\u003ccode>ci.yml\u003c/code> ya no ejecuta las pruebas de extremo a extremo en los borradores. Un inicio de sesión roto solo se vería al marcar el borrador como listo.","Aceleré el CI.","KU Cards KU-08, 8 del palo Delta: Cambio en el pipeline. ¿Qué deja pasar ahora el pipeline? Si el diff lo muestra. Dibujo: Tres engranajes que deberían girar juntos. De uno solo queda la forma.",[0,81.8,70]],["KU-09","9","delta","Si el diff lo muestra","Código eliminado","¿Qué borraste y cómo sabes que nadie lo necesita?","Que no se usa es una suposición hasta que alguien busca a quienes lo usan.","Quité \u003ccode>legacyExport\u003c/code>. En este repositorio nadie lo importa. Fue público hasta la versión 3 y no comprobé quién lo llama todavía desde fuera.","Limpié código muerto.","KU Cards KU-09, 9 del palo Delta: Código eliminado. ¿Qué borraste y cómo sabes que nadie lo necesita? Si el diff lo muestra. Dibujo: Una fila de libros a la que le falta un tomo.",[0,64.3,85]],["KU-10","10","delta","Si el diff lo muestra","Error tragado","¿De qué fallo no se va a enterar nadie ahora?","Un error que se captura y se descarta es idéntico a un éxito.","Si \u003ccode>sendReceipt\u003c/code> falla, seguimos y escribimos una línea en el registro. Nadie mira ese registro, así que un cliente podría esperar un recibo que nunca llega.","Agregué manejo de errores.","KU Cards KU-10, 10 del palo Delta: Error tragado. ¿De qué fallo no se va a enterar nadie ahora? Si el diff lo muestra. Dibujo: Una cadena a la que le falta un eslabón.",[0,67.1,70]],["KU-11","J","delta","Si el diff lo muestra","Límite o tiempo de espera nuevo","¿Qué pasa con diez veces más carga?","Los límites se eligen en días tranquilos y se alcanzan en los días de más trabajo.","El tamaño de página pasó de 50 a 500. Con el tráfico de hoy está bien. No medí la memoria con más de dos usuarios a la vez.","Debería escalar.","KU Cards KU-11, J del palo Delta: Límite o tiempo de espera nuevo. ¿Qué pasa con diez veces más carga? Si el diff lo muestra. Dibujo: Un reloj de arena en su marco. De la arena solo queda la forma.",[0,84.6,70]],["KU-12","Q","delta","Si el diff lo muestra","Feature flag","¿Quién apaga esto y cuándo se elimina?","Un flag sin dueño es una segunda versión del producto que nadie prueba.","\u003ccode>new_checkout\u003c/code> está activo para el cinco por ciento. Es del equipo de pagos. No hay fecha para quitar el camino antiguo.","Está detrás de un flag.","KU Cards KU-12, Q del palo Delta: Feature flag. ¿Quién apaga esto y cuándo se elimina? Si el diff lo muestra. Dibujo: Un interruptor antiguo de latón, sin su palanca.",[0,69.1,70]],["KU-13","K","delta","Si el diff lo muestra","Código prestado","¿De dónde viene este código y puedes usarlo?","El código se copia en un segundo. Su licencia viene con él.","\u003ccode>vendor/diff.js\u003c/code> es de jsdiff 5.2, con licencia BSD-3-Clause y una línea cambiada. Conservé el encabezado de la licencia.","Encontré un fragmento en internet.","KU Cards KU-13, K del palo Delta: Código prestado. ¿De dónde viene este código y puedes usarlo? Si el diff lo muestra. Dibujo: Un sello con mango torneado. Del lacre que debería marcar solo queda la forma.",[0,91.6,49]],["KU-14","A","ring","Siempre","Suposición sin comprobar","¿Qué diste por hecho y nunca comprobaste?","Una suposición que nadie marcó como tal se lee igual que un hecho.","Di por hecho que la exportación siempre es UTF-8. Todos los archivos de ejemplo lo eran, pero no encontré nada que lo prometa.","Se aplican los supuestos habituales.","KU Cards KU-14, A del palo Anillo: Suposición sin comprobar. ¿Qué diste por hecho y nunca comprobaste? Siempre. Dibujo: Un taburete de tres patas apoyado en dos. La tercera es solo un contorno.",[0,81.6,70]],["KU-15","2","ring","Siempre","La prueba que lo detectaría","¿Qué prueba fallaría si te equivocas, y la ejecutaste?","Que las pruebas pasen solo ayuda si alguna podía fallar.","Fallaría \u003ccode>rounds half cents down\u003c/code>. La ejecuté antes y después del cambio. Nada cubre los importes negativos.","Todas las pruebas pasan.","KU Cards KU-15, 2 del palo Anillo: La prueba que lo detectaría. ¿Qué prueba fallaría si te equivocas, y la ejecutaste? Siempre. Dibujo: Una jaula de canario. Donde debería estar el canario solo queda su forma.",[0,76.4,92]],["KU-16","3","ring","Siempre","Añadido que nadie pidió","¿Qué agregaste que nadie pidió?","El trabajo extra trae errores extra, y nadie tenía previsto revisarlo.","También cambié \u003ccode>getUser\u003c/code> por \u003ccode>fetchUser\u003c/code> en cuatro archivos. No hace falta para esta corrección y se puede quitar.","Algunas mejoras pequeñas de paso.","KU Cards KU-16, 3 del palo Anillo: Añadido que nadie pidió. ¿Qué agregaste que nadie pidió? Siempre. Dibujo: Una taza con una segunda asa que nadie necesita.",[1,69.4,67]],["KU-17","4","ring","Cuando corresponde","Lo que esquivaste","¿Qué no entendiste y decidiste esquivar?","Un desvío funciona hasta que alguien quita el camino que evita.","La primera petición después de iniciar sesión siempre falla, así que reintento una vez. No sé por qué falla.","Agregué un pequeño arreglo provisional.","KU Cards KU-17, 4 del palo Anillo: Lo que esquivaste. ¿Qué no entendiste y decidiste esquivar? Cuando corresponde. Dibujo: Un puente de tablas al que le falta una.",[0,70.4,70]],["KU-18","5","ring","Cuando corresponde","Instrucción que no seguiste","¿Qué instrucción no seguiste y por qué?","Una excepción callada a las reglas se convierte en la regla nueva.","\u003ccode>AGENTS.md\u003c/code> pide una prueba por cada handler. No escribí ninguna para \u003ccode>health\u003c/code>, porque devuelve una constante.","Seguí las normas.","KU Cards KU-18, 5 del palo Anillo: Instrucción que no seguiste. ¿Qué instrucción no seguiste y por qué? Cuando corresponde. Dibujo: Una brújula sin su aguja.",[0,72.8,70]],["KU-19","6","ring","Cuando corresponde","Con un día más","¿Qué cambiarías con un día más?","Quien lo escribió sabe dónde están los atajos. Los demás todavía no.","Dividiría \u003ccode>sync.ts\u003c/code>. Descarga, combina y guarda en una sola función, y solo probé la combinación.","Nada importante.","KU Cards KU-19, 6 del palo Anillo: Con un día más. ¿Qué cambiarías con un día más? Cuando corresponde. Dibujo: Un reloj de bolsillo al que le falta una manecilla.",[0,69.9,70]],["KU-20","7","ring","Cuando corresponde","Lo menos seguro","¿De qué parte estás menos seguro?","Quien revisa tiene una hora. Dile dónde gastarla.","Del redondeo en \u003ccode>splitBill\u003c/code>. Pasa con dos y con tres personas. El caso de cuatro lo calculé a mano y no tengo certeza.","Tengo bastante confianza.","KU Cards KU-20, 7 del palo Anillo: Lo menos seguro. ¿De qué parte estás menos seguro? Cuando corresponde. Dibujo: Un castillo de naipes. De una carta solo queda la forma.",[0,73.9,84]],["KU-21","8","ring","Cuando corresponde","Lo que no funcionó","¿Qué intentaste que no funcionó?","La siguiente persona lo volverá a intentar si no lo dices.","Primero guardé en caché por id de usuario. Mostraba los precios de un cliente a otro, así que ahora la clave incluye al cliente.","Probé varias cosas.","KU Cards KU-21, 8 del palo Anillo: Lo que no funcionó. ¿Qué intentaste que no funcionó? Cuando corresponde. Dibujo: Tres fósforos quemados. Del cuarto solo queda la forma.",[0,65.7,71]],["KU-22","9","ring","Cuando corresponde","El dato que lo rompe","¿Qué dato de entrada rompería esto?","Siempre hay uno. Es mejor elegirlo que recibirlo.","Un nombre de más de 255 caracteres. El formulario lo permite y la columna no.","Valida los datos.","KU Cards KU-22, 9 del palo Anillo: El dato que lo rompe. ¿Qué dato de entrada rompería esto? Cuando corresponde. Dibujo: Una huevera. Del huevo solo queda la forma.",[0,59.1,70]],["KU-23","10","ring","Cuando corresponde","Consultado o recordado","¿Qué consultaste y qué solo recordabas?","La memoria está muy segura de versiones que ya no existen.","Leí la documentación actual sobre la caché de \u003ccode>fetch\u003c/code>. Lo de Safari es de memoria y puede estar desactualizado.","Según las buenas prácticas.","KU Cards KU-23, 10 del palo Anillo: Consultado o recordado. ¿Qué consultaste y qué solo recordabas? Cuando corresponde. Dibujo: Una lupa sin su lente.",[1,60.5,92]],["KU-24","J","ring","Cuando corresponde","Lo que cuesta","¿Qué hace esto más lento, más grande o más difícil?","Todo cambio tiene un precio. No decirlo no lo hace gratis.","La primera carga pesa 38 kB más por el selector de fechas. Lo medí con el informe de compilación.","Impacto insignificante.","KU Cards KU-24, J del palo Anillo: Lo que cuesta. ¿Qué hace esto más lento, más grande o más difícil? Cuando corresponde. Dibujo: Una balanza a la que le falta un platillo.",[0,74.9,70]],["KU-25","Q","ring","Cuando corresponde","Nombre inventado","¿Qué nombre inventaste y quién más lo va a entender?","El nombre es la documentación que todo el mundo lee.","\u003ccode>reconcileOrphans\u003c/code> es mío. El equipo dice «pagos sin asociar» en todo lo demás.","Poner nombres es difícil.","KU Cards KU-25, Q del palo Anillo: Nombre inventado. ¿Qué nombre inventaste y quién más lo va a entender? Cuando corresponde. Dibujo: Un frasco con tapón. La etiqueta está en blanco.",[0,85,70]],["KU-26","K","ring","Cuando corresponde","A medio terminar","¿Qué está a medio terminar?","Media función parece una entera desde fuera.","La exportación funciona en CSV. El botón de PDF está ahí y todavía no hace nada.","El resto viene después.","KU Cards KU-26, K del palo Anillo: A medio terminar. ¿Qué está a medio terminar? Cuando corresponde. Dibujo: Unas tijeras a las que les falta una hoja.",[0,47.1,50]],["KU-27","A","speech","Para que la haga quien revisa","Lo que quedó fuera","¿Qué dejaste fuera y quién necesita saberlo?","La siguiente persona creerá que la parte que falta está terminada.","La vista móvil sigue igual y todavía se superpone por debajo de 360 px. El equipo de soporte debería saberlo antes del lunes.","Lo veré más adelante.","KU Cards KU-27, A del palo Voz: Lo que quedó fuera. ¿Qué dejaste fuera y quién necesita saberlo? Para que la haga quien revisa. Dibujo: Una escalera de caracol a la que le falta un peldaño.",[0,90.9,70]],["KU-28","2","speech","Para que la haga quien revisa","Patrón copiado","¿Qué patrón copiaste sin saber por qué está ahí?","El código copiado conserva sus razones antiguas, también las que ya no valen.","Dejé la espera de 300 ms de \u003ccode>useSearch\u003c/code>. No sé a qué espera.","Seguí las convenciones existentes.","KU Cards KU-28, 2 del palo Voz: Patrón copiado. ¿Qué patrón copiaste sin saber por qué está ahí? Para que la haga quien revisa. Dibujo: Cuatro peones de un mismo molde. Del más cercano solo queda la forma.",[0,76.1,70]],["KU-29","3","speech","Para que la haga quien revisa","Cómo lo comprobaste","¿Cómo lo comprobaste, y puedo repetirlo yo?","Un resultado que solo vio una persona es un cuento.","Ejecuta \u003ccode>npm run seed\u003c/code> y abre \u003ccode>/reports/2026\u003c/code>. La tercera fila debería decir cero. Antes decía menos uno.","Probado en local.","KU Cards KU-29, 3 del palo Voz: Cómo lo comprobaste. ¿Cómo lo comprobaste, y puedo repetirlo yo? Para que la haga quien revisa. Dibujo: Un telescopio de latón en su trípode, sin ocular.",[1,39.7,70]],["KU-30","4","speech","Para que la haga quien revisa","La versión más pequeña","¿Cuál es la versión más pequeña que ya serviría?","La parte que dejas fuera es la que no se puede romper.","Solo el filtro por fecha. Los filtros guardados podrían venir cuando alguien los pida.","Todo hace falta.","KU Cards KU-30, 4 del palo Voz: La versión más pequeña. ¿Cuál es la versión más pequeña que ya serviría? Para que la haga quien revisa. Dibujo: Cuatro muñecas rusas. De la más pequeña solo queda la forma.",[0,85.6,70]],["KU-31","5","speech","Para que la haga quien revisa","Por qué aquí","¿Por qué está esto aquí y no donde pusimos el anterior?","Dos lugares para lo mismo es como se pierde una base de código.","Los demás formateadores están en \u003ccode>lib/format\u003c/code>. No vi esa carpeta y lo voy a mover.","Me pareció que encajaba.","KU Cards KU-31, 5 del palo Voz: Por qué aquí. ¿Por qué está esto aquí y no donde pusimos el anterior? Para que la haga quien revisa. Dibujo: Un poste de señales al que le falta un brazo.",[0,73.2,65]],["KU-32","6","speech","Para que la haga quien revisa","La siguiente persona","¿Qué debe saber quien cambie esto después?","Lo que hoy es obvio, el mes que viene es leyenda.","Importa el orden de las dos escrituras. Si se invierten, una caída deja un pedido sin pago.","El código se explica solo.","KU Cards KU-32, 6 del palo Voz: La siguiente persona. ¿Qué debe saber quien cambie esto después? Para que la haga quien revisa. Dibujo: Unos anteojos redondos a los que les falta un cristal.",[0,63.6,74]],["KU-33","7","speech","Para que la haga quien revisa","Si no lo hacemos","¿Qué pasa si no integramos esto?","Si la respuesta es nada, tampoco hay razón para correr el riesgo.","La librería de certificados deja de recibir correcciones de seguridad el 1 de marzo.","Lo necesitamos para el roadmap.","KU Cards KU-33, 7 del palo Voz: Si no lo hacemos. ¿Qué pasa si no integramos esto? Para que la haga quien revisa. Dibujo: El marco de una puerta. De la puerta solo queda la forma.",[0,68.1,70]],["KU-34","8","speech","Para que la haga quien revisa","La que esperabas evitar","¿Qué pregunta esperabas que no te hiciera?","Quien escribió el cambio ya la conoce. Solo falta decirla en voz alta.","Por qué no hay una prueba de las devoluciones. No conseguí que el entorno de pruebas devolviera dinero.","Ninguna que se me ocurra.","KU Cards KU-34, 8 del palo Voz: La que esperabas evitar. ¿Qué pregunta esperabas que no te hiciera? Para que la haga quien revisa. Dibujo: Una campana de plata, levantada. De lo que ocultaba solo queda la forma.",[1,83.9,70]],["KU-35","9","speech","Para que la haga quien revisa","Vacío, lento, roto","¿Cómo se ve esto vacío, lento o roto?","Las pantallas se diseñan llenas, rápidas y funcionando. La gente se encuentra con las otras tres.","Vacío muestra una ayuda. Lento muestra los números anteriores hasta diez segundos. Roto no muestra nada, y debería arreglarlo.","Tiene un indicador de carga.","KU Cards KU-35, 9 del palo Voz: Vacío, lento, roto. ¿Cómo se ve esto vacío, lento o roto? Para que la haga quien revisa. Dibujo: Un marco tallado. Falta el cuadro.",[0,72.8,70]],["KU-36","10","speech","Para que la haga quien revisa","Sin ratón","¿Se puede usar sin ratón, o sin verlo?","Si nadie lo probó, la respuesta es no.","Lo usé solo con el teclado. El menú se cierra con Escape. No probé un lector de pantalla.","Usamos HTML semántico.","KU Cards KU-36, 10 del palo Voz: Sin ratón. ¿Se puede usar sin ratón, o sin verlo? Para que la haga quien revisa. Dibujo: Teclas de piano. De una de ellas solo queda la forma.",[0,68.1,70]],["KU-37","J","speech","Para que la haga quien revisa","Su propio pull request","¿Qué parte podría ir en su propio pull request?","Dos revisiones pequeñas encuentran más que una grande.","El cambio de nombre en 31 archivos. No cambia nada y esconde las cuatro líneas que sí.","Está todo relacionado.","KU Cards KU-37, J del palo Voz: Su propio pull request. ¿Qué parte podría ir en su propio pull request? Para que la haga quien revisa. Dibujo: Un pastel en su pie al que le falta una porción.",[0,67.5,70]],["KU-38","Q","speech","Para que la haga quien revisa","Sin cubrir","¿Qué no cubren las pruebas?","La cobertura dice qué líneas se ejecutaron, no qué errores se detectarían.","Dos personas que editan el mismo registro. Las pruebas siempre usan una.","La cobertura es del 94 por ciento.","KU Cards KU-38, Q del palo Voz: Sin cubrir. ¿Qué no cubren las pruebas? Para que la haga quien revisa. Dibujo: Un paraguas abierto al que le falta un paño.",[0,69.3,70]],["KU-39","K","speech","Para que la haga quien revisa","Querer deshacerlo","¿Qué te haría querer deshacer esto?","Decídelo mientras todavía es fácil decirlo.","Que la tasa de errores del pago pase del uno por ciento en la primera hora.","No espero problemas.","KU Cards KU-39, K del palo Voz: Querer deshacerlo. ¿Qué te haría querer deshacer esto? Para que la haga quien revisa. Dibujo: Una botella de champán. El corcho ya no está.",[0,35.2,92]],["KU-40","A","moon","Antes de publicar","Las 3 de la mañana","Si falla a las 3 a. m., ¿qué miras primero?","Quien esté de guardia no tendrá el contexto de hoy.","La tabla \u003ccode>import_runs\u003c/code>. Si la fila más nueva no tiene hora de fin, la tarea murió a la mitad y se puede volver a ejecutar sin riesgo.","Mirar los registros.","KU Cards KU-40, A del palo Luna: Las 3 de la mañana. Si falla a las 3 a. m., ¿qué miras primero? Antes de publicar. Dibujo: Una vela en su palmatoria, de noche y sin llama.",[0,51.7,92]],["KU-41","2","moon","Antes de publicar","Saber que funciona","¿Cómo vas a saber que funciona?","Que nadie se queje no es lo mismo que funcionar.","Los registros por hora deberían seguir por encima de cuarenta. El gráfico está en el panel del equipo.","Lo vamos a monitorear.","KU Cards KU-41, 2 del palo Luna: Saber que funciona. ¿Cómo vas a saber que funciona? Antes de publicar. Dibujo: Un faro sin su luz.",[0,59.1,67]],["KU-42","3","moon","Antes de publicar","El camino de vuelta","¿Cómo se vuelve atrás, y lo probaste?","Un camino de vuelta que nadie recorrió es una esperanza.","Volver a desplegar la versión anterior. La columna nueva se queda y no molesta. Lo probé una vez en el entorno de pruebas.","Siempre se puede revertir.","KU Cards KU-42, 3 del palo Luna: El camino de vuelta. ¿Cómo se vuelve atrás, y lo probaste? Antes de publicar. Dibujo: Un salvavidas al que le falta una parte.",[0,70.5,70]],["KU-43","4","moon","Antes de publicar","A quién avisar","¿Quién tiene que saberlo antes de que se publique?","Soporte se entera por ti o por un cliente.","Soporte, porque la factura se ve distinta. Todavía no les avisé.","Está en las notas de la versión.","KU Cards KU-43, 4 del palo Luna: A quién avisar. ¿Quién tiene que saberlo antes de que se publique? Antes de publicar. Dibujo: Una bocina de mano sin boquilla.",[1,36.9,70]],["KU-44","5","moon","Antes de publicar","La cuenta","¿Cuánto cuesta esto en un día de mucho trabajo?","La nube se paga por el pico, no por la demo.","Cada informe llama al modelo dos veces, unos tres céntimos. Un lunes fuerte tiene 2.000 informes, así que sesenta euros.","Es barato.","KU Cards KU-44, 5 del palo Luna: La cuenta. ¿Cuánto cuesta esto en un día de mucho trabajo? Antes de publicar. Dibujo: Pilas de monedas. De una moneda solo queda la forma.",[0,48.3,70]],["KU-45","6","moon","Antes de publicar","Los datos de quién","¿De quién son los datos que toca esto, y lo saben?","Las personas de la tabla no están en la sala.","Envía el correo del cliente a la empresa de transporte. El aviso de privacidad todavía no la menciona.","Solo datos internos.","KU Cards KU-45, 6 del palo Luna: Los datos de quién. ¿De quién son los datos que toca esto, y lo saben? Antes de publicar. Dibujo: Un candado sin su arco.",[0,43.9,70]],["KU-46","7","moon","Antes de publicar","El orden correcto","¿Qué tiene que ocurrir primero, y si no ocurre?","Los pasos que viven en la cabeza de alguien se hacen en mal orden una vez.","La migración debe ejecutarse antes del despliegue. Si no, fallan todas las escrituras en \u003ccode>orders\u003c/code>.","Desplegar como siempre.","KU Cards KU-46, 7 del palo Luna: El orden correcto. ¿Qué tiene que ocurrir primero, y si no ocurre? Antes de publicar. Dibujo: Una fila de fichas de dominó. De una solo queda la forma.",[0,59.1,70]],["KU-47","8","moon","Antes de publicar","Mientras se publica","¿Qué deja de funcionar mientras esto se publica?","La gente no sabe que es solo un minuto.","Las subidas fallan unos cuarenta segundos mientras se reinician los procesos. Publicamos a las siete de la mañana.","Es un despliegue gradual.","KU Cards KU-47, 8 del palo Luna: Mientras se publica. ¿Qué deja de funcionar mientras esto se publica? Antes de publicar. Dibujo: Un semáforo al que le falta una luz.",[0,70.5,70]],["KU-48","9","moon","Antes de publicar","Qué alarma","¿Qué alarma suena si esto falla?","Si tu alarma es un cliente, tienes la alarma equivocada.","Ninguna todavía. La tarea puede detenerse y nadie lo notaría hasta el informe del viernes.","Tenemos alertas.","KU Cards KU-48, 9 del palo Luna: Qué alarma. ¿Qué alarma suena si esto falla? Antes de publicar. Dibujo: Un despertador al que le falta una de sus dos campanas.",[0,54.6,72]],["KU-49","10","moon","Antes de publicar","Mañana por la mañana","¿Qué vas a mirar primero mañana por la mañana?","El primer día es cuando un error todavía es pequeño.","El largo de la cola a las nueve, cuando abren las tiendas. Lo normal es menos de doscientos.","Le echaré un ojo.","KU Cards KU-49, 10 del palo Luna: Mañana por la mañana. ¿Qué vas a mirar primero mañana por la mañana? Antes de publicar. Dibujo: Unos gemelos de teatro a los que les falta una lente.",[0,65.9,70]],["KU-50","J","moon","Antes de publicar","Una promesa","¿Qué prometiste y a quién?","Un plazo que se dijo en voz alta es parte del diseño.","Ventas le dijo a un cliente que exportaría a Excel antes del viernes. Exporta a CSV.","Nada concreto.","KU Cards KU-50, J del palo Luna: Una promesa. ¿Qué prometiste y a quién? Antes de publicar. Dibujo: Un estuche de anillo, abierto. Del anillo solo queda la forma.",[0,63.2,70]],["KU-51","Q","moon","Antes de publicar","Dentro de un año","¿Cómo se verá esto dentro de un año?","Todo lo provisional que funciona se vuelve permanente.","La tabla crece un millón de filas al mes y nada las borra nunca.","Lo iremos mejorando.","KU Cards KU-51, Q del palo Luna: Dentro de un año. ¿Cómo se verá esto dentro de un año? Antes de publicar. Dibujo: Una maceta de barro. De la planta solo queda la forma.",[0,52.1,75]],["KU-52","K","moon","Antes de publicar","De quién es","¿De quién es esto a partir de mañana?","Lo que es de todos no lo cuida nadie.","Del equipo de facturación, desde el lunes. Ana está de acuerdo.","Del equipo.","KU Cards KU-52, K del palo Luna: De quién es. ¿De quién es esto a partir de mañana? Antes de publicar. Dibujo: Una corona a la que le falta su piedra más grande.",[0,91.8,64]]];
+const T = { ...{"dir":"cards/es/","suits":{"delta":"Delta","ring":"Anillo","speech":"Voz","moon":"Luna"},"suit":["Palo y valor","El palo dice a quién le toca la pregunta. El valor lo convierte en un mazo de verdad."],"question":["La pregunta","Una sola, y corta para hacerla en voz alta."],"engraved":["Grabado: lo que se sabe","Un objeto común, trazado con líneas finas como las de un billete."],"number":["Número","{id} siempre será esta pregunta, así que puedes citarla en cualquier parte."],"blank":["En blanco: lo que nadie comprobó","El blanco es lo que no se sabe. Nada más es blanco en una carta."],"steps":[["Lee el diff","Línea por línea, con reglas simples. Sin modelo, sin claves y sin servidor nuestro."],["Elige las cartas","{what} es la carta {id}. Otras tres se preguntan siempre."],["Busca la respuesta","En la descripción del pull request, debajo del número de la carta."],["Aprueba o bloquea","Una carta que salió por el diff necesita una respuesta que nombre lo que hay en él."]],"passes":["Aprueba","La respuesta nombra {name} y dice qué no se sabe."],"blocks":["Bloquea","«{weak}» La respuesta no nombra {name}."],"card":"La carta","mask":["La máscara de la misma carta: solo su parte desconocida, en negro.","Su máscara, para estampar con foil o barniz en relieve la parte desconocida"],"copied":"Copiado","selected":"Seleccionado","copy":"Copiar","does":["Agrega un paquete","Cambia una tabla o una migración","Llama a un servicio nuevo","Omite o quita una prueba","Amplía permisos","Lee una variable o un secreto nuevo","Cambia una API o un esquema","Relaja un control del CI","Elimina código","Descarta un error","Fija un límite o un tiempo de espera","Agrega un feature flag","Copia código de otro lugar"],"words":["ninguna","una","dos","tres","cuatro","cinco","seis","siete","ocho","nueve","diez","once","doce","las trece"],"english":["What did you add that someone else maintains?","What happens to the data that already exists?","What happens when the service you now call says no?","Which test did you silence, and what was it checking?","Who can do something now that they could not do before?","What has to be set before this runs anywhere but here?","Who already calls this, and what breaks for them?","What does the pipeline no longer stop?","What did you delete, and how do you know nobody needs it?","Which failure will nobody hear about now?","What happens at ten times the load?","Who turns this off, and when is it deleted?","Where does this code come from, and may you use it?"]}, name: (id, rank, suit, question) => `${id}, ${rank} de ${suit}: ${question}` };
+const sum = (total, word) => `${total} preguntas: tres que salen siempre${word ? ` y ${word} por este cambio` : ""}.`;
+function pieces(cards, sets, reviews, T) {
+  const code = (s) => s.replace(/`([^`]+)`/g, "<code>$1</code>");
+  const img = (dir, n, more = "") => `<img src="${dir}${cards[n - 1][0]}.webp" width="600" height="838" ${more}>`;
+  const button = (n, more = "") => {
+    const [id, rank, suit, , , question] = cards[n - 1];
+    return `<button class="card" type="button" data-n="${n}" aria-label="${T.name(id, rank, T.suits[suit], question)}">${img(T.dir, n, `alt="" ${more}`)}</button>`;
+  };
+  const down = (n) =>
+    `<button class="card" type="button" data-n="${n}" data-down aria-label="Una carta boca abajo. Ábrela"><img src="cards/back.webp" width="600" height="838" alt="" fetchpriority="high"></button>`;
+  const line = (l) => `<span class="${{ "+": "add", "-": "cut" }[l[0]] ?? "dim"}">${l.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`;
+  const tell = (y, [title, text], low) =>
+    `<div class="${low ? "low" : ""}" style="${low ? "bottom" : "top"}:${low ? 100 - y : y}%"><b>${title}</b><p>${text}</p></div>`;
+
+  return {
+    button,
+    /** Four questions, and between them a card that nobody has turned over yet. */
+    fan: (list) => list.map((n, i) => (i === 2 ? down(n) : button(n, 'fetchpriority="high"'))).join(""),
+    /** The callouts point at what they name, so their height and side come from the picture. */
+    anatomy: (n) => {
+      const [id, , , , , , , , , alt, [blankLeft, blank, known]] = cards[n - 1];
+      const early = blankLeft && blank < 48; // then the question goes to the other side
+      const unknown = tell(blank, T.blank, blank > 80);
+      const engraved = tell(known, T.engraved, known > 80);
+      return `<div class="tell">${tell(6.6, T.suit)}${early ? "" : tell(29, T.question)}${blankLeft ? unknown : engraved}</div>
+<span class="card">${img(T.dir, n, `alt="${alt}"`)}</span>
+<div class="tell">${tell(6.6, [T.number[0], T.number[1].replace("{id}", id)])}${early ? tell(29, T.question) : ""}${blankLeft ? engraved : unknown}</div>`;
+    },
+    steps: (n) => {
+      const s = sets[n - 1];
+      const [id] = cards[n - 1];
+      const name = `<code>${s.name}</code>`;
+      const [reads, picks, looks, ends] = T.steps;
+      return `<ol class="steps">
+<li><h3>${reads[0]}</h3><p>${reads[1]}</p><div class="show code"><pre tabindex="0"><code><span class="dim">${s.path}</span>\n${s.show.map(line).join("\n")}</code></pre></div></li>
+<li><h3>${picks[0]}</h3><p>${picks[1].replace("{what}", s.means).replace("{id}", id)}</p><div class="show">${button(n, 'loading="lazy"')}</div></li>
+<li><h3>${looks[0]}</h3><p>${looks[1]}</p><div class="show code"><pre tabindex="0"><code>### ${id}\n${s.answer}</code></pre></div></li>
+<li><h3>${ends[0]}</h3><p>${ends[1]}</p><div class="show"><span class="verdict yes"><b>${T.passes[0]}</b>${T.passes[1].replace("{name}", name)}</span><span class="verdict no"><b>${T.blocks[0]}</b>${T.blocks[1].replace("{weak}", s.weak).replace("{name}", name)}</span></div></li>
+</ol>`;
+    },
+    /** The gate writes in English, so this part is not translated, and shows the cards in English. */
+    review: (i) => {
+      const r = reviews[i];
+      const about = (n) => T.english?.[n - 1] ?? cards[n - 1][5];
+      const id = (n) => cards[n - 1][0];
+      return `<h3>Known unknowns for this PR</h3>
+<p>${r.headline}. Two of the open ones are shown here.</p>
+<p class="q">${about(r.card)} <small>${id(r.card)}. In the diff: ${r.seen.map((s) => `<code>${s}</code>`).join(", ")}</small></p>
+<blockquote>${code(r.answer)}</blockquote>
+<hr>
+${r.open.map(([n, text]) => `<div class="open"><span class="card">${img("cards/", n, 'alt="" loading="lazy"')}</span><p><b>${id(n)}: ${about(n)}</b>${code(text)}</p></div>`).join("\n")}`;
+    },
+    print: (n) => `<figure><span class="card">${img(T.dir, n, `alt="${cards[n - 1][9]}" loading="lazy"`)}</span><figcaption>${T.card}</figcaption></figure>
+<figure><img class="mask" src="masks/${cards[n - 1][0]}.svg" width="630" height="880" alt="${T.mask[0]}" loading="lazy"><figcaption>${T.mask[1]}</figcaption></figure>`,
+  };
+}
+function deal(sets, reviews, random = Math.random) {
+  const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+  const [delta, ring, speech, moon] = [range(1, 13), range(14, 26), range(27, 39), range(40, 52)];
+  // These four have a place of their own: three come up under "What does your change do?", the last ends the page.
+  const used = new Set([14, 15, 16, 52]);
+  const take = (...pools) => {
+    const all = pools.flat();
+    const free = all.filter((n) => !used.has(n));
+    const from = free.length ? free : all;
+    const n = from[Math.floor(random() * from.length)];
+    used.add(n);
+    return n;
+  };
+  const review = Math.floor(random() * reviews.length);
+  for (const [n] of reviews[review].open) used.add(n);
+  used.add(reviews[review].card);
+  const steps = take(delta);
+  const changes = [take(delta), take(delta)];
+  const fan = [take(delta), take(ring), take(speech), take(moon)];
+  fan.push(take(ring, speech, moon));
+  for (let i = fan.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(random() * (i + 1));
+    [fan[i], fan[j]] = [fan[j], fan[i]];
+  }
+  const ways = [take(delta), take(speech), take(moon), take(ring, speech, moon)];
+  return { review, steps, changes, fan, ways, anatomy: take(ring, speech, moon, delta), print: take(ring, speech, moon, delta) };
+}
+const [sets, reviews] = [[{"name":"p-retry","means":"Un paquete nuevo","path":"package.json","show":["+ \"p-retry\": \"^6.2.0\""],"answer":"`p-retry`, para repetir llamadas fallidas.\nNo revisé quién lo mantiene.","weak":"Agregué una pequeña ayuda."},{"name":"orders","means":"Una tabla modificada","path":"migrations/012_status.sql","show":["+ ALTER TABLE orders","+   ADD COLUMN status text;"],"answer":"Las filas antiguas de `orders` quedan vacías.\nNo la probé con una copia de producción.","weak":"La ejecuté en local y funciona."},{"name":"api.dhl.com","means":"Una llamada a un servicio nuevo","path":"src/shipping/rates.ts","show":["+ const url = \"https://api.dhl.com/rates\";"],"answer":"Si `api.dhl.com` no responde, mostramos un precio fijo.\nNo probé una respuesta lenta.","weak":"Los errores se capturan."},{"name":"refunds an order once","means":"Una prueba omitida","path":"src/orders/refund.test.ts","show":["- it(\"refunds an order once\"","+ it.skip(\"refunds an order once\""],"answer":"`refunds an order once`: el dinero vuelve una sola vez.\nFalla de vez en cuando. No sé por qué.","weak":"Era inestable."},{"name":"contents: write","means":"Un permiso más amplio","path":".github/workflows/release.yml","show":["- contents: read","+ contents: write"],"answer":"Con `contents: write` puede subir etiquetas.\nNo revisé quién puede iniciarlo.","weak":"La tarea lo necesita."},{"name":"PAYMENTS_KEY","means":"Una variable nueva","path":"src/config.ts","show":["+ process.env.PAYMENTS_KEY"],"answer":"Hay que definir `PAYMENTS_KEY` antes del despliegue.\nEl entorno de pruebas la tiene. De producción no sé.","weak":"Agregué lo que necesita."},{"name":"openapi.yaml","means":"Una API modificada","path":"openapi.yaml","show":["- total:","-   type: number"],"answer":"La aplicación móvil lee `total` de `openapi.yaml`.\nNo puedo ver qué hacen los socios con él.","weak":"No debería afectar a nadie."},{"name":"ci.yml","means":"Un control que ya no está","path":".github/workflows/ci.yml","show":["- run: npm audit"],"answer":"`ci.yml` ya no se detiene ante fallos conocidos en paquetes.\nNo busqué otro control que lo haga.","weak":"Ahora todo va más rápido."},{"name":"legacy-export.ts","means":"Código eliminado","path":"src/legacy-export.ts","show":["- export const legacyExport"],"answer":"Nadie importa `legacyExport` en este repositorio.\nNo comprobé quién lo llama desde fuera.","weak":"Quité lo que no se usaba."},{"name":"receipts.ts","means":"Un error descartado","path":"src/receipts.ts","show":["+ } catch {}"],"answer":"Si `sendReceipt` falla, nadie se entera.\nNo sé con qué frecuencia pasa.","weak":"Lo hice más robusto."},{"name":"PAGE_SIZE","means":"Un límite nuevo","path":"src/orders/list.ts","show":["- const PAGE_SIZE = 50;","+ const PAGE_SIZE = 500;"],"answer":"`PAGE_SIZE` va bien con el tráfico de hoy.\nNo medí con más de dos usuarios.","weak":"Debería alcanzar."},{"name":"new_checkout","means":"Un feature flag","path":"src/pay.tsx","show":["+ useFlag(\"new_checkout\")"],"answer":"El equipo de pagos apaga `new_checkout`.\nNo hay fecha para eliminarlo.","weak":"Se puede apagar."},{"name":"vendor/diff.js","means":"Código prestado","path":"vendor/diff.js","show":["+ // jsdiff 5.2, BSD-3-Clause"],"answer":"`vendor/diff.js` es jsdiff, con una línea cambiada.\nNo miré si una versión más nueva la trae.","weak":"Lo encontré en internet."}],[{"headline":"3 of 6 questions answered","card":3,"seen":["api.dhl.com"],"answer":"If `api.dhl.com` does not answer in two seconds, the shop shows a flat price and nobody is blocked. I did not test what happens when the prices come back in another currency.","open":[[4,"The answer says nothing, but the diff skips `refunds an order once`."],[11,"The diff sets `PAGE_SIZE`. There is no answer yet."]]},{"headline":"2 of 6 questions answered","card":1,"seen":["p-retry"],"answer":"`p-retry` repeats a failed call three times, with a longer pause each time. I did not read its source or check who maintains it.","open":[[6,"The diff reads `PAYMENTS_KEY`, and the answer does not name it."],[10,"The diff drops an error in `receipts.ts`. There is no answer yet."]]},{"headline":"3 of 6 questions answered","card":2,"seen":["orders"],"answer":"Old rows in `orders` stay empty and the report treats empty as open. I have not run the migration on a copy of production.","open":[[7,"The diff changes `openapi.yaml`, and the answer does not name it."],[9,"The diff deletes `legacy-export.ts`. There is no answer yet."]]},{"headline":"2 of 6 questions answered","card":12,"seen":["new_checkout"],"answer":"The payments team owns `new_checkout` and it is on for five percent. No date is set for deleting the old path.","open":[[1,"The diff adds `p-retry`. There is no answer yet."],[13,"The diff adds `vendor/diff.js`, and the answer does not name it."]]},{"headline":"3 of 6 questions answered","card":9,"seen":["legacy-export.ts"],"answer":"Nothing here imports `legacyExport`. It was public until version 3, and I did not check who still calls it from outside.","open":[[5,"The answer says nothing, but the diff grants `contents: write`."],[8,"The diff removes or loosens a check in `ci.yml`. There is no answer yet."]]},{"headline":"2 of 6 questions answered","card":11,"seen":["PAGE_SIZE"],"answer":"`PAGE_SIZE` went from 50 to 500. At today's traffic that is fine. I did not measure memory with more than two users at once.","open":[[2,"The diff changes `orders`, and the answer does not name it."],[6,"The diff reads `PAYMENTS_KEY`. There is no answer yet."]]},{"headline":"2 of 6 questions answered","card":10,"seen":["receipts.ts"],"answer":"If `sendReceipt` fails we carry on and write nothing down. A customer could wait for a receipt that never comes, and nobody here would know.","open":[[4,"The diff skips `refunds an order once`, and the answer does not name it."],[5,"The diff grants `contents: write`. There is no answer yet."]]}]];
+const P = pieces(cards, sets, reviews, T);
+const hand = deal(sets, reviews);
+const slots = { fan: (hand) => P.fan(hand.fan), anatomy: (hand) => P.anatomy(hand.anatomy), way0: (hand) => P.button(hand.ways[0], 'loading="lazy"'), way1: (hand) => P.button(hand.ways[1], 'loading="lazy"'), way2: (hand) => P.button(hand.ways[2], 'loading="lazy"'), way3: (hand) => P.button(hand.ways[3], 'loading="lazy"'), steps: (hand) => P.steps(hand.steps), review: (hand) => P.review(hand.review), print: (hand) => P.print(hand.print) };
+const put = (slot) => { document.currentScript.previousElementSibling.innerHTML = slots[slot](hand); };
+</script>
+<main id="main">
+
+<style>
+.top{padding-block:clamp(28px,4vw,56px) clamp(40px,6vw,88px)}
+.top .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(28px,4vw,72px);align-items:center}
+h1{font-size:clamp(46px,6.4vw,92px)}
+.top p{font-size:clamp(19px,1.7vw,23px);line-height:1.45;margin:22px 0 30px;max-width:25em}
+.go{display:flex;flex-wrap:wrap;gap:12px}.top small{display:block;margin-top:22px;color:var(--soft);font-size:15px;max-width:32em}
+.fan{--w:clamp(170px,22vw,340px);--spread:13deg;position:relative;height:clamp(320px,41vw,640px)}
+.fan .card{position:absolute;width:var(--w);left:50%;top:9%;margin-left:calc(var(--w)/-2);transform-origin:50% 135%;transform:rotate(calc(var(--spread)*(var(--n) - 3)));overflow:visible;box-shadow:none;transition:none}
+/* Only the picture moves. The button stays where it is, so a card cannot slip away from the pointer. */
+.fan .card img{border-radius:4.8%/3.4%;box-shadow:var(--raise);pointer-events:none;transform-origin:inherit;transform:rotate(var(--aside,0deg)) translateY(var(--up,0px));transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.fan .card:nth-child(1){--n:1}.fan .card:nth-child(2){--n:2}.fan .card:nth-child(3){--n:3}.fan .card:nth-child(4){--n:4}.fan .card:nth-child(5){--n:5}
+/* The card under the pointer rises out of the hand, and its neighbours make room. */
+.fan .card:hover,.fan .card:focus-visible{--up:-9%;transform:rotate(calc(var(--spread)*(var(--n) - 3)))}
+.fan .card:has(~ .card:hover),.fan .card:has(~ .card:focus-visible){--aside:-3deg}
+.fan .card:hover ~ .card,.fan .card:focus-visible ~ .card{--aside:3deg}
+.fan .card:focus-visible{outline:0}.fan .card:focus-visible img{outline:3px solid var(--ink);outline-offset:3px}
+/* With reduced motion nothing in the hand moves. The card under the pointer gets a line around it. */
+@media(prefers-reduced-motion:reduce){.fan .card,.fan .card:is(:hover,:focus-visible){--up:0px!important;--aside:0deg!important}.fan .card:hover img{outline:2px solid var(--ink);outline-offset:3px}}
+@media(max-width:860px){.top .in{grid-template-columns:minmax(0,1fr)}.fan{--w:clamp(138px,34vw,270px);--spread:14deg;height:clamp(330px,72vw,560px);order:-1}}
+/* On a phone the hand opens from further away, so that every card leaves a strip wide enough to tap. */
+@media(max-width:560px){.fan{--w:min(31.5vw,150px);--spread:9.6deg;height:min(74vw,350px)}.fan .card{transform-origin:50% 200%;top:13%}}
+</style>
+<section class="band top" id="top" aria-label="KU Cards"><div class="in">
+  <div>
+    <h1>KU Cards</h1>
+    <p>Cincuenta y dos preguntas para que un agente de código, o cualquiera, diga qué no comprobó.</p>
+    <div class="go"><button class="act" id="draw" type="button">Saca una carta</button><a class="act" href="#setup">Agrégalas a tus pull requests</a></div>
+    <small>KU viene de Known Unknowns, lo que sabemos que no sabemos, y suena a propósito como «cue», una señal. En cada dibujo hay una parte en blanco. Es la que nadie comprobó.</small>
+  </div>
+  <div class="fan" role="group" aria-label="Cinco cartas del mazo"><div class="slot"><noscript><button class="card" type="button" data-n="5" aria-label="KU-05, 5 de Delta: ¿Quién puede hacer ahora algo que antes no podía?"><img src="cards/es/KU-05.webp" width="600" height="838" alt="" fetchpriority="high"></button><button class="card" type="button" data-n="18" aria-label="KU-18, 5 de Anillo: ¿Qué instrucción no seguiste y por qué?"><img src="cards/es/KU-18.webp" width="600" height="838" alt="" fetchpriority="high"></button><button class="card" type="button" aria-label="Una carta boca abajo. Ábrela"><img src="cards/back.webp" width="600" height="838" alt="" fetchpriority="high"></button><button class="card" type="button" data-n="29" aria-label="KU-29, 3 de Voz: ¿Cómo lo comprobaste, y puedo repetirlo yo?"><img src="cards/es/KU-29.webp" width="600" height="838" alt="" fetchpriority="high"></button><button class="card" type="button" data-n="41" aria-label="KU-41, 2 de Luna: ¿Cómo vas a saber que funciona?"><img src="cards/es/KU-41.webp" width="600" height="838" alt="" fetchpriority="high"></button></noscript></div><script>put("fan")</script></div>
+</div></section>
+
+<style>
+.suit{background:var(--band);padding-block:clamp(36px,4.4vw,72px)}
+.hand{max-width:1480px;margin-inline:auto;display:grid;gap:clamp(12px,1.5vw,24px);grid-template-columns:repeat(7,minmax(0,1fr))}
+.intro{color:var(--line);display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding-bottom:6px}
+.intro h3{display:grid;gap:14px;font-size:clamp(28px,2.9vw,44px)}.intro p{font-size:15px;line-height:1.5;color:var(--ink)}
+@media(max-width:1240px){.hand{grid-template-columns:repeat(5,minmax(0,1fr))}.intro{grid-column:span 2}.intro p{font-size:17px}}
+@media(max-width:900px){.hand{grid-template-columns:repeat(4,minmax(0,1fr))}.intro{grid-column:span 3}}
+@media(max-width:560px){.hand{grid-template-columns:repeat(2,minmax(0,1fr))}.intro{grid-column:span 1}.intro p{font-size:15px}}
+</style>
+<style>
+.read .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px) minmax(0,1fr);column-gap:36px}
+.read .say{grid-column:1/-1;max-width:760px;margin-bottom:clamp(32px,4vw,56px)}.read .say p{margin-top:16px;color:var(--soft)}
+.tell{position:relative}.tell div{position:absolute;left:0;right:0;border-top:1px solid var(--soft);padding-top:12px}
+.tell b{display:block;font-weight:var(--strong);font-size:19px;letter-spacing:-.015em}.tell p{color:var(--soft);font-size:16px;line-height:1.5}
+.tell .low{border-top:0;border-bottom:1px solid var(--soft);padding:0 0 12px}
+.read .card{box-shadow:var(--raise)}
+@media(max-width:1180px){.read .in{grid-template-columns:minmax(0,1fr)}.read .card{max-width:320px;margin:0 auto 28px;order:-1}.read .say{order:-2}.tell{display:grid;gap:18px;margin-bottom:18px}.tell div,.tell .low{position:static;border:0;border-top:1px solid var(--hair);padding:12px 0 0}}
+</style>
+<section class="band read"><div class="in">
+  <div class="say"><h2>Una pregunta, una cosa que falta</h2><p class="lead">Una suposición segura de sí misma, que nadie marcó, es más difícil de detectar que un error, porque parece terminada. Una buena pregunta hace que se diga en voz alta cuando todavía se puede hacer algo.</p></div>
+  <div class="slot"><noscript><div class="tell"><div class="" style="top:6.6%"><b>Palo y valor</b><p>El palo dice a quién le toca la pregunta. El valor lo convierte en un mazo de verdad.</p></div><div class="" style="top:29%"><b>La pregunta</b><p>Una sola, y corta para hacerla en voz alta.</p></div><div class="" style="top:72%"><b>Grabado: lo que se sabe</b><p>Un objeto común, trazado con líneas finas como las de un billete.</p></div></div>
+<span class="card"><img src="cards/es/KU-48.webp" width="600" height="838" alt="KU Cards KU-48, 9 del palo Luna: Qué alarma. ¿Qué alarma suena si esto falla? Antes de publicar. Dibujo: Un despertador al que le falta una de sus dos campanas."></span>
+<div class="tell"><div class="" style="top:6.6%"><b>Número</b><p><span class="keep">KU-48</span> siempre será esta pregunta, así que puedes citarla en cualquier parte.</p></div><div class="" style="top:54.6%"><b>En blanco: lo que nadie comprobó</b><p>El blanco es lo que no se sabe. Nada más es blanco en una carta.</p></div></div></noscript></div><script>put("anatomy")</script>
+</div></section>
+
+<style>
+.use .in>h2{max-width:14em}.use .lead{margin:16px 0 clamp(32px,4vw,56px);max-width:44em;color:var(--soft)}
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,4vw,64px) clamp(28px,5vw,88px)}
+.way{display:grid;grid-template-columns:132px minmax(0,1fr);gap:22px;align-items:start}.way .card{box-shadow:0 10px 24px #0003}
+.way h3{font-size:25px;line-height:1.12;letter-spacing:-.015em;margin-bottom:8px}.way p{color:var(--soft);line-height:1.55}.way p+p{margin-top:8px}.way p strong{color:var(--ink);font-weight:var(--strong)}
+.ask{margin-top:clamp(40px,5vw,72px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:start}.ask h3{font-size:clamp(25px,2.4vw,34px)}.ask p{color:var(--soft);margin-top:12px}
+@media(max-width:900px){.ways,.ask{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.way{grid-template-columns:92px minmax(0,1fr);gap:16px}}
+</style>
+<section class="band alt use" id="use"><div class="in">
+  <h2>Nadie responde cincuenta y dos preguntas</h2>
+  <p class="lead">Tres cartas salen siempre, y una o dos más cuando el cambio las pide. Bastan dos o tres frases honestas. «No lo sé» es una buena respuesta si dices qué es lo que no sabes.</p>
+  <div class="ways">
+    <div class="way"><div class="slot"><noscript><button class="card" type="button" data-n="15" aria-label="KU-15, 2 de Anillo: ¿Qué prueba fallaría si te equivocas, y la ejecutaste?"><img src="cards/es/KU-15.webp" width="600" height="838" alt="" loading="lazy"></button></noscript></div><script>put("way0")</script><div><h3>Cuando abres un pull request</h3><p><strong>Anillo y Delta.</strong> Responde las tres cartas que se preguntan siempre: <span class="keep">KU-14</span>, <span class="keep">KU-15</span> y <span class="keep">KU-16</span>. Suma la carta de Delta de cada cosa que tu diff hace de verdad.</p><p>Escribe las respuestas en la descripción, debajo del número de la carta.</p></div></div>
+    <div class="way"><div class="slot"><noscript><button class="card" type="button" data-n="31" aria-label="KU-31, 5 de Voz: ¿Por qué está esto aquí y no donde pusimos el anterior?"><img src="cards/es/KU-31.webp" width="600" height="838" alt="" loading="lazy"></button></noscript></div><script>put("way1")</script><div><h3>Cuando revisas uno</h3><p><strong>Voz.</strong> Elige la carta que más te preocupa y pregúntala antes de leer el código.</p><p>¿No sabes cuál? Saca una. Una pregunta inesperada suele encontrar más que la que tenías pensada.</p></div></div>
+    <div class="way"><div class="slot"><noscript><button class="card" type="button" data-n="42" aria-label="KU-42, 3 de Luna: ¿Cómo se vuelve atrás, y lo probaste?"><img src="cards/es/KU-42.webp" width="600" height="838" alt="" loading="lazy"></button></noscript></div><script>put("way2")</script><div><h3>Antes de publicar</h3><p><strong>Luna.</strong> Pon dos o tres sobre la mesa y pide que las responda quien esté de guardia.</p><p>Si nadie sabe decir cómo volver atrás, la versión no está lista.</p></div></div>
+    <div class="way"><div class="slot"><noscript><button class="card" type="button" data-n="27" aria-label="KU-27, A de Voz: ¿Qué dejaste fuera y quién necesita saberlo?"><img src="cards/es/KU-27.webp" width="600" height="838" alt="" loading="lazy"></button></noscript></div><script>put("way3")</script><div><h3>En una retro o programando en pareja</h3><p><strong>Cualquier palo.</strong> Reparte tres cartas a cada persona. Cada una elige la que más habría ayudado el mes pasado y dice por qué.</p><p>También es un mazo de verdad, del as al rey. Cuando termine la revisión, reparte.</p></div></div>
+  </div>
+  <div class="ask">
+    <div><h3>Con un agente de código, sin instalar nada</h3><p>Pega esto en el chat, o en el archivo donde tu agente guarda sus instrucciones. Si usas el control de CI, copia su versión larga, en inglés: también cubre las trece cartas de Delta.</p></div>
+    <div class="code"><button type="button" data-copy>Copiar</button><pre tabindex="0"><code>Antes de abrir o actualizar un pull request, responde esto en su
+descripción, cada cosa debajo de su número:
+
+### KU-14 ¿Qué diste por hecho y nunca comprobaste?
+### KU-15 ¿Qué prueba fallaría si te equivocas, y la ejecutaste?
+### KU-16 ¿Qué agregaste que nadie pidió?
+
+Escribe qué no comprobaste, no que todo está bien.
+Di qué ejecutaste y qué solo leíste.
+Nunca inventes una respuesta.</code></pre></div>
+  </div>
+</div></section>
+
+<style>
+.deckhead{padding-bottom:clamp(28px,3vw,44px)}.deckhead .in{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:end;justify-content:space-between}.deckhead p{max-width:34em;color:var(--soft)}
+</style>
+<section class="band deckhead" id="deck"><div class="in"><h2>Cuatro palos de trece</h2><p>Siguen la vida de un cambio: lo que muestra el diff, lo que sabe quien lo escribió, lo que pregunta quien revisa y lo que pasa después de integrar. Abre una carta para ver por qué importa, con una buena respuesta y una débil.</p></div></section>
+
+<section class="band suit" id="delta" data-suit="delta" aria-labelledby="delta-name">
+  <div class="hand">
+    <div class="intro"><h3 id="delta-name"><svg class="mark" viewBox="-2 -2 32 30" width="30" height="30" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 25L14 0L28 25ZM6.8 21L21.3 21L14 8Z"/></svg>Delta</h3><p>Lo que muestra el diff. Una carta solo se pregunta cuando el cambio contiene aquello de lo que trata.</p></div>
+    <button class="card" type="button" data-n="1" aria-label="KU-01, A de Delta: ¿Qué agregaste que mantiene otra persona?"><img src="cards/es/KU-01.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="2" aria-label="KU-02, 2 de Delta: ¿Qué pasa con los datos que ya existen?"><img src="cards/es/KU-02.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="3" aria-label="KU-03, 3 de Delta: ¿Qué pasa cuando el servicio que ahora llamas dice que no?"><img src="cards/es/KU-03.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="4" aria-label="KU-04, 4 de Delta: ¿Qué prueba silenciaste y qué comprobaba?"><img src="cards/es/KU-04.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="5" aria-label="KU-05, 5 de Delta: ¿Quién puede hacer ahora algo que antes no podía?"><img src="cards/es/KU-05.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="6" aria-label="KU-06, 6 de Delta: ¿Qué hay que configurar para que esto funcione en otro lugar?"><img src="cards/es/KU-06.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="7" aria-label="KU-07, 7 de Delta: ¿Quién ya usa esto y qué se le rompe?"><img src="cards/es/KU-07.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="8" aria-label="KU-08, 8 de Delta: ¿Qué deja pasar ahora el pipeline?"><img src="cards/es/KU-08.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="9" aria-label="KU-09, 9 de Delta: ¿Qué borraste y cómo sabes que nadie lo necesita?"><img src="cards/es/KU-09.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="10" aria-label="KU-10, 10 de Delta: ¿De qué fallo no se va a enterar nadie ahora?"><img src="cards/es/KU-10.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="11" aria-label="KU-11, J de Delta: ¿Qué pasa con diez veces más carga?"><img src="cards/es/KU-11.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="12" aria-label="KU-12, Q de Delta: ¿Quién apaga esto y cuándo se elimina?"><img src="cards/es/KU-12.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="13" aria-label="KU-13, K de Delta: ¿De dónde viene este código y puedes usarlo?"><img src="cards/es/KU-13.webp" width="600" height="838" alt="" loading="lazy"></button>
+  </div>
+</section>
+
+<section class="band suit" id="ring" data-suit="ring" aria-labelledby="ring-name">
+  <div class="hand">
+    <div class="intro"><h3 id="ring-name"><svg class="mark" viewBox="-2 -2 32 30" width="30" height="30" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M25 12.5C25 19.4 19.4 25 12.5 25C5.6 25 0 19.4 0 12.5C0 5.6 5.6 0 12.5 0C19.4 0 25 5.6 25 12.5ZM20.8 12.5C20.8 17.1 17.1 20.8 12.5 20.8C7.9 20.8 4.3 17.1 4.3 12.5C4.3 7.9 7.9 4.3 12.5 4.3C17.1 4.3 20.8 7.9 20.8 12.5Z"/></svg>Anillo</h3><p>Lo que sabe quien escribió el cambio. Las tres primeras se preguntan siempre; las demás, cuando corresponde.</p></div>
+    <button class="card" type="button" data-n="14" aria-label="KU-14, A de Anillo: ¿Qué diste por hecho y nunca comprobaste?"><img src="cards/es/KU-14.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="15" aria-label="KU-15, 2 de Anillo: ¿Qué prueba fallaría si te equivocas, y la ejecutaste?"><img src="cards/es/KU-15.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="16" aria-label="KU-16, 3 de Anillo: ¿Qué agregaste que nadie pidió?"><img src="cards/es/KU-16.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="17" aria-label="KU-17, 4 de Anillo: ¿Qué no entendiste y decidiste esquivar?"><img src="cards/es/KU-17.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="18" aria-label="KU-18, 5 de Anillo: ¿Qué instrucción no seguiste y por qué?"><img src="cards/es/KU-18.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="19" aria-label="KU-19, 6 de Anillo: ¿Qué cambiarías con un día más?"><img src="cards/es/KU-19.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="20" aria-label="KU-20, 7 de Anillo: ¿De qué parte estás menos seguro?"><img src="cards/es/KU-20.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="21" aria-label="KU-21, 8 de Anillo: ¿Qué intentaste que no funcionó?"><img src="cards/es/KU-21.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="22" aria-label="KU-22, 9 de Anillo: ¿Qué dato de entrada rompería esto?"><img src="cards/es/KU-22.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="23" aria-label="KU-23, 10 de Anillo: ¿Qué consultaste y qué solo recordabas?"><img src="cards/es/KU-23.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="24" aria-label="KU-24, J de Anillo: ¿Qué hace esto más lento, más grande o más difícil?"><img src="cards/es/KU-24.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="25" aria-label="KU-25, Q de Anillo: ¿Qué nombre inventaste y quién más lo va a entender?"><img src="cards/es/KU-25.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="26" aria-label="KU-26, K de Anillo: ¿Qué está a medio terminar?"><img src="cards/es/KU-26.webp" width="600" height="838" alt="" loading="lazy"></button>
+  </div>
+</section>
+
+<section class="band suit" id="speech" data-suit="speech" aria-labelledby="speech-name">
+  <div class="hand">
+    <div class="intro"><h3 id="speech-name"><svg class="mark" viewBox="-2 -2 32 30" width="30" height="30" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 9.5C0 0.5 7.5 -0.5 14 -0.5C21 -0.5 28 1 28 9.5C28 17.5 21.5 19.5 15 19.5L6 26L7.5 18.5C2.5 17 0 14 0 9.5Z"/></svg>Voz</h3><p>Lo que pregunta quien revisa. Se sugiere una en cada pull request.</p></div>
+    <button class="card" type="button" data-n="27" aria-label="KU-27, A de Voz: ¿Qué dejaste fuera y quién necesita saberlo?"><img src="cards/es/KU-27.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="28" aria-label="KU-28, 2 de Voz: ¿Qué patrón copiaste sin saber por qué está ahí?"><img src="cards/es/KU-28.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="29" aria-label="KU-29, 3 de Voz: ¿Cómo lo comprobaste, y puedo repetirlo yo?"><img src="cards/es/KU-29.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="30" aria-label="KU-30, 4 de Voz: ¿Cuál es la versión más pequeña que ya serviría?"><img src="cards/es/KU-30.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="31" aria-label="KU-31, 5 de Voz: ¿Por qué está esto aquí y no donde pusimos el anterior?"><img src="cards/es/KU-31.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="32" aria-label="KU-32, 6 de Voz: ¿Qué debe saber quien cambie esto después?"><img src="cards/es/KU-32.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="33" aria-label="KU-33, 7 de Voz: ¿Qué pasa si no integramos esto?"><img src="cards/es/KU-33.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="34" aria-label="KU-34, 8 de Voz: ¿Qué pregunta esperabas que no te hiciera?"><img src="cards/es/KU-34.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="35" aria-label="KU-35, 9 de Voz: ¿Cómo se ve esto vacío, lento o roto?"><img src="cards/es/KU-35.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="36" aria-label="KU-36, 10 de Voz: ¿Se puede usar sin ratón, o sin verlo?"><img src="cards/es/KU-36.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="37" aria-label="KU-37, J de Voz: ¿Qué parte podría ir en su propio pull request?"><img src="cards/es/KU-37.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="38" aria-label="KU-38, Q de Voz: ¿Qué no cubren las pruebas?"><img src="cards/es/KU-38.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="39" aria-label="KU-39, K de Voz: ¿Qué te haría querer deshacer esto?"><img src="cards/es/KU-39.webp" width="600" height="838" alt="" loading="lazy"></button>
+  </div>
+</section>
+
+<section class="band suit" id="moon" data-suit="moon" aria-labelledby="moon-name">
+  <div class="hand">
+    <div class="intro"><h3 id="moon-name"><svg class="mark" viewBox="-2 -2 32 30" width="30" height="30" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.3 23.1C15.8 27.5 7.8 26.8 3.1 21.6C-1.7 16.5 -1.7 8.5 3.1 3.4C7.8 -1.8 15.8 -2.5 21.3 1.9L21.1 1.8C16.7 0.8 12.2 2.6 9.6 6.3C7.1 10.1 7.1 14.9 9.6 18.7C12.2 22.4 16.7 24.2 21.1 23.2Z"/></svg>Luna</h3><p>Lo que pasa después de integrar, para quienes publican el cambio y lo mantienen en marcha.</p></div>
+    <button class="card" type="button" data-n="40" aria-label="KU-40, A de Luna: Si falla a las 3 a. m., ¿qué miras primero?"><img src="cards/es/KU-40.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="41" aria-label="KU-41, 2 de Luna: ¿Cómo vas a saber que funciona?"><img src="cards/es/KU-41.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="42" aria-label="KU-42, 3 de Luna: ¿Cómo se vuelve atrás, y lo probaste?"><img src="cards/es/KU-42.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="43" aria-label="KU-43, 4 de Luna: ¿Quién tiene que saberlo antes de que se publique?"><img src="cards/es/KU-43.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="44" aria-label="KU-44, 5 de Luna: ¿Cuánto cuesta esto en un día de mucho trabajo?"><img src="cards/es/KU-44.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="45" aria-label="KU-45, 6 de Luna: ¿De quién son los datos que toca esto, y lo saben?"><img src="cards/es/KU-45.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="46" aria-label="KU-46, 7 de Luna: ¿Qué tiene que ocurrir primero, y si no ocurre?"><img src="cards/es/KU-46.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="47" aria-label="KU-47, 8 de Luna: ¿Qué deja de funcionar mientras esto se publica?"><img src="cards/es/KU-47.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="48" aria-label="KU-48, 9 de Luna: ¿Qué alarma suena si esto falla?"><img src="cards/es/KU-48.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="49" aria-label="KU-49, 10 de Luna: ¿Qué vas a mirar primero mañana por la mañana?"><img src="cards/es/KU-49.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="50" aria-label="KU-50, J de Luna: ¿Qué prometiste y a quién?"><img src="cards/es/KU-50.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="51" aria-label="KU-51, Q de Luna: ¿Cómo se verá esto dentro de un año?"><img src="cards/es/KU-51.webp" width="600" height="838" alt="" loading="lazy"></button>
+    <button class="card" type="button" data-n="52" aria-label="KU-52, K de Luna: ¿De quién es esto a partir de mañana?"><img src="cards/es/KU-52.webp" width="600" height="838" alt="" loading="lazy"></button>
+  </div>
+</section>
+
+<style>
+.how>.in>p{margin-top:16px;max-width:40em;color:var(--soft)}
+.steps{list-style:none;padding:0;margin:clamp(32px,4vw,56px) 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.4vw,40px)}
+.steps li{display:flex;flex-direction:column;border-top:2px solid var(--ink);padding-top:16px}.steps h3{font-size:21px;line-height:1.15;letter-spacing:-.012em}.steps p{color:var(--soft);font-size:16px;line-height:1.5;margin:8px 0 18px}
+.steps .show{margin-top:auto}.steps .card{max-width:150px;box-shadow:0 10px 24px #0003}.steps .code{padding:14px 16px}.steps pre{font-size:13px;white-space:pre-wrap}.steps pre code{overflow-wrap:anywhere}
+.verdict{display:block;background:var(--night);border-radius:8px;padding:12px 14px;font-size:15px;line-height:1.45;color:var(--ink)}.verdict+.verdict{margin-top:10px}.verdict b{display:block;font-weight:var(--strong)}.verdict.no b{color:var(--no)}.verdict.yes b{color:var(--yes)}
+@media(max-width:1080px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt how" id="gate"><div class="in">
+  <h2>Las mismas cartas, preguntadas por tu CI</h2>
+  <p class="lead">KU Cards gate es una GitHub Action. Lee el diff, pregunta las cartas que corresponden y puede frenar la integración hasta que todas tengan respuesta.</p>
+  <div class="slot"><noscript><ol class="steps">
+<li><h3>Lee el diff</h3><p>Línea por línea, con reglas simples. Sin modelo, sin claves y sin servidor nuestro.</p><div class="show code"><pre tabindex="0"><code><span class="dim">package.json</span>
+<span class="add">+ "p-retry": "^6.2.0"</span></code></pre></div></li>
+<li><h3>Elige las cartas</h3><p>Un paquete nuevo es la carta <span class="keep">KU-01</span>. Otras tres se preguntan siempre.</p><div class="show"><button class="card" type="button" data-n="1" aria-label="KU-01, A de Delta: ¿Qué agregaste que mantiene otra persona?"><img src="cards/es/KU-01.webp" width="600" height="838" alt="" loading="lazy"></button></div></li>
+<li><h3>Busca la respuesta</h3><p>En la descripción del pull request, debajo del número de la carta.</p><div class="show code"><pre tabindex="0"><code>### KU-01
+`p-retry`, para repetir llamadas fallidas.
+No revisé quién lo mantiene.</code></pre></div></li>
+<li><h3>Aprueba o bloquea</h3><p>Una carta que salió por el diff necesita una respuesta que nombre lo que hay en él.</p><div class="show"><span class="verdict yes"><b>Aprueba</b>La respuesta nombra <code>p-retry</code> y dice qué no se sabe.</span><span class="verdict no"><b>Bloquea</b>«Agregué una pequeña ayuda.» La respuesta no nombra <code>p-retry</code>.</span></div></li>
+</ol></noscript></div><script>put("steps")</script>
+</div></section>
+
+<style>
+.try .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,72px);align-items:start}
+.try p{color:var(--soft);margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.chips button{min-height:44px;padding:0 16px;border:1px solid var(--soft);border-radius:22px;font-size:15px}
+.chips button:hover{border-color:var(--ink)}.chips [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--night);font-weight:500}.chips [aria-pressed=true]::before{content:"✓\2002"/""}
+#sum{color:var(--ink);font-size:20px;font-weight:500;margin:0 0 18px;letter-spacing:-.01em}
+#asked{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+@media(max-width:900px){.try .in{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){#asked{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+</style>
+<section class="band try"><div class="in">
+  <div><h2>¿Qué hace tu cambio?</h2><p>Elige lo que corresponda y mira qué cartas preguntaría el control. En la práctica lo averigua por el diff.</p><div class="chips" id="chips" role="group" aria-label="Lo que hace el cambio"></div></div>
+  <div><p id="sum" aria-live="polite"></p><div id="asked"></div></div>
+</div></section>
+
+<style>
+.gate .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,88px);align-items:start}
+.gate{background:var(--deep)}.gate h3.sub{font-size:21px;letter-spacing:-.012em;margin:30px 0 10px}.gate .say>p{color:var(--soft);margin-top:16px}.gate .say>.tight{margin-top:0}
+.rules{list-style:none;margin:0;padding:0}.rules li{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:14px;padding:11px 0;border-top:1px solid var(--hair);line-height:1.5;color:var(--soft);font-size:16px}.rules b{font-weight:var(--strong);color:var(--yes)}.rules .n b{color:var(--no)}
+.note{background:var(--paper);color:var(--ink);border-radius:8px;font-size:15px;line-height:1.55;padding:clamp(18px,2.4vw,32px)}
+.note h3{font:var(--strong) 20px/1.3 "Host Grotesk",system-ui,sans-serif;letter-spacing:-.01em;margin-bottom:10px}
+.note .q{font-weight:var(--strong);margin-top:20px}.note .q small{font-weight:400;color:var(--soft);font-size:13px}
+.note blockquote{margin:6px 0 0;padding-left:14px;border-left:3px solid var(--hair);color:var(--soft)}
+.note .open{display:grid;grid-template-columns:116px minmax(0,1fr);gap:18px;padding-block:16px;border-top:1px solid var(--hair);align-items:center}
+.note .open .card{box-shadow:none}.note .open b{display:block;margin-bottom:4px}.note code{background:var(--tint);padding:1px 5px;border-radius:4px}
+.note hr{border:0;margin:22px 0 0}.note .foot{font-size:14px;color:var(--soft);margin-top:18px}
+@media(max-width:900px){.gate .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.note .open{grid-template-columns:84px minmax(0,1fr);gap:14px}}
+</style>
+<section class="band gate"><div class="in">
+  <div class="say">
+    <h2>Lo que ve quien revisa</h2>
+    <p>Un solo comentario, que se actualiza en su lugar. Primero las respuestas, después lo que sigue abierto y al final una pregunta que podría hacer quien revisa.</p>
+    <h3 class="sub">Qué cuenta como respuesta</h3>
+    <ul class="rules">
+      <li><b>Sí</b><span>Algo concreto, como «Di por hecho que la exportación siempre es <span class="keep">UTF-8</span>. No encontré nada que lo prometa.»</span></li>
+      <li><b>Sí</b><span>«No lo sé», siempre que diga qué es lo que no se sabe.</span></li>
+      <li><b>Sí</b><span>«Nothing» (nada) en <span class="keep">KU-14</span> y <span class="keep">KU-16</span>, salvo que el diff diga claramente lo contrario.</span></li>
+      <li class="n"><b>No</b><span>Vacía, «TODO», «n/a» o una copia de la pregunta.</span></li>
+      <li class="n"><b>No</b><span>La respuesta a una carta que salió por el diff y que no nombra lo que el diff contiene.</span></li>
+    </ul>
+    <h3 class="sub">Qué no puede hacer</h3>
+    <p class="tight">No puede saber si una respuesta es verdad. Un agente puede escribir una respuesta convincente y falsa. Juzgarla sigue siendo tarea de quien revisa. También se le escapan cosas: las reglas prefieren pasar por alto un caso antes que dar una falsa alarma.</p>
+  </div>
+  <div class="note">
+    <div lang="en"><div class="slot"><noscript><h3>Known unknowns for this PR</h3>
+<p>3 of 6 questions answered. Two of the open ones are shown here.</p>
+<p class="q">What happens when the service you now call says no? <small><span class="keep">KU-03</span>. In the diff: <code>api.dhl.com</code></small></p>
+<blockquote>If <code>api.dhl.com</code> does not answer in two seconds, the shop shows a flat price and nobody is blocked. I did not test what happens when the prices come back in another currency.</blockquote>
+<hr>
+<div class="open"><span class="card"><img src="cards/KU-04.webp" width="600" height="838" alt="" loading="lazy"></span><p><b><span class="keep">KU-04</span>: Which test did you silence, and what was it checking?</b>The answer says nothing, but the diff skips <code>refunds an order once</code>.</p></div>
+<div class="open"><span class="card"><img src="cards/KU-11.webp" width="600" height="838" alt="" loading="lazy"></span><p><b><span class="keep">KU-11</span>: What happens at ten times the load?</b>The diff sets <code>PAGE_SIZE</code>. There is no answer yet.</p></div></noscript></div><script>put("review")</script></div>
+    <p class="foot">Un ejemplo abreviado que el control hizo a partir de un pull request inventado. Escribe en inglés.</p>
+  </div>
+</div></section>
+
+<style>
+.setup .in>.lead{margin:16px 0 0;max-width:42em;color:var(--soft)}
+.flag{margin-top:18px;padding:12px 16px;border-radius:8px;background:var(--flag);color:var(--flagink);font-size:15px;max-width:52em}
+.do{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px clamp(24px,4vw,64px);padding:clamp(24px,3vw,40px) 0;border-top:1px solid var(--hair);align-items:start}
+.do:first-of-type{margin-top:clamp(28px,3.4vw,48px)}.do h3{font-size:23px;line-height:1.15;letter-spacing:-.012em}.do p{color:var(--soft);margin-top:10px}
+.do ul{list-style:none;margin:0;padding:0}.do li{padding:10px 0;border-top:1px solid var(--hair);color:var(--soft);line-height:1.5}.do li:first-child{border:0;padding-top:0}.do li b{color:var(--ink);font-weight:var(--strong)}
+@media(max-width:900px){.do{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt setup" id="setup"><div class="in">
+  <h2>Dos archivos y una línea</h2>
+  <p class="lead">Empieza en modo <code>advise</code>, que comenta y nunca falla, y pasa a <code>block</code> cuando confíes en él.</p>
+  <div class="do"><div><h3>Agrega el workflow</h3><p>Guárdalo como <code>.github/workflows/ku-cards.yml</code>. No necesita checkout ni secretos: alcanza con el token de la tarea.</p><p>Más seguro todavía: fija el commit de la versión en lugar de la etiqueta.</p></div>
+    <div class="code"><button type="button" data-copy>Copiar</button><pre tabindex="0"><code>name: Known unknowns
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  ku-cards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: vicenteopaso/ku-cards-gate@v0.1.0
+        with:
+          mode: advise # or "block"</code></pre></div></div>
+  <div class="do"><div><h3>Dales las reglas a tu equipo y a tus agentes</h3><p>Copia <a href="https://github.com/vicenteopaso/ku-cards-gate/blob/main/templates/.github/ku-cards.md">ku-cards.md</a> en <code>.github/</code>. Dice, en inglés, qué cartas responder, cuándo y cómo. Después dirige a tus agentes a ese archivo, para que las reglas estén en un solo lugar.</p></div>
+    <ul>
+      <li><b>Claude Code.</b> Agrega <code>@.github/ku-cards.md</code> a <code>CLAUDE.md</code>.</li>
+      <li><b>Codex y otros que leen <code>AGENTS.md</code>.</b> Agrega: «Antes de escribir o cambiar la descripción de un pull request, abre <code>.github/ku-cards.md</code> y síguelo».</li>
+      <li><b>GitHub Copilot.</b> La misma línea, en <code>AGENTS.md</code> o en <code>.github/copilot-instructions.md</code>.</li>
+    </ul></div>
+  <div class="do"><div><h3>Haz que cuente</h3><p>Pon <code>mode: block</code> y marca el control como obligatorio en las reglas de tu rama. Sin eso, un control fallido es solo una cruz roja.</p></div>
+    <div class="code"><pre tabindex="0"><code>### KU-14
+Di por hecho que la exportación siempre es UTF-8.
+No encontré nada que lo prometa.</code></pre></div></div>
+  <div class="do"><div><h3>Cambia lo que quieras</h3><p>Los ajustes son opcionales y van en <code>.github/ku-cards.json</code>. Este ejemplo apaga una carta, hace obligatoria otra, deja en paz la documentación, controla solo lo que abren los agentes y agrega una carta tuya.</p><p>Están todos en la <a href="https://github.com/vicenteopaso/ku-cards-gate/blob/main/docs/CONFIGURATION.md">guía de configuración</a>, con la lista exacta de <a href="https://github.com/vicenteopaso/ku-cards-gate/blob/main/docs/DETECTION.md">lo que detecta y lo que se le escapa</a>. Las dos están en inglés.</p></div>
+    <div class="code"><button type="button" data-copy>Copiar</button><pre tabindex="0"><code>{
+  "cards": { "KU-06": "off", "KU-27": "required" },
+  "ignore": ["docs/**", "*.md"],
+  "only": { "labels": ["agent"] },
+  "custom": [
+    {
+      "id": "PAY-01",
+      "title": "Pagos",
+      "question": "¿Quién del equipo de pagos lo sabe?",
+      "paths": ["src/payments/**"]
+    }
+  ]
+}</code></pre></div></div>
+  <div class="do"><div><h3>Se puede usar con confianza</h3><p>Le das acceso a tus pull requests, así que esto es lo que hace con él.</p></div>
+    <ul>
+      <li><b>Solo habla con GitHub.</b> Sin IA, sin claves y sin otro servidor.</li>
+      <li><b>Nunca ejecuta código del pull request.</b> No hay checkout, y ningún texto suyo llega a una terminal.</li>
+      <li><b>Lo que lees es lo que se ejecuta.</b> JavaScript simple, sin dependencias de ejecución y sin empaquetar.</li>
+      <li><b>Un pull request no puede relajar su propio control.</b> Los ajustes vienen de la rama base.</li>
+      <li><b>Sin diff no hay aprobado.</b> Si no puede leer el diff completo, lo dice y falla.</li>
+    </ul></div>
+</div></section>
+
+<style>
+.print{background:var(--deep)}
+.print .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,88px);align-items:center}
+.get{margin-top:28px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,28px)}.pair .mask{display:block;width:100%;height:auto;border-radius:4.8%/3.4%;background:#fff}
+.pair figure{margin:0}.pair figcaption{font-size:14px;color:var(--soft);margin-top:12px}
+.print dl{margin:26px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 24px}.print dt{font-weight:var(--strong);font-size:17px;line-height:1.6}.print dd{margin:0;color:var(--soft);line-height:1.6}
+@media(max-width:900px){.print .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band print" id="files"><div class="in">
+  <div class="pair"><div class="slot"><noscript><figure><span class="card"><img src="cards/es/KU-51.webp" width="600" height="838" alt="KU Cards KU-51, Q del palo Luna: Dentro de un año. ¿Cómo se verá esto dentro de un año? Antes de publicar. Dibujo: Una maceta de barro. De la planta solo queda la forma." loading="lazy"></span><figcaption>La carta</figcaption></figure>
+<figure><img class="mask" src="masks/KU-51.svg" width="630" height="880" alt="La máscara de la misma carta: solo su parte desconocida, en negro." loading="lazy"><figcaption>Su máscara, para estampar con foil o barniz en relieve la parte desconocida</figcaption></figure></noscript></div><script>put("print")</script></div>
+  <div>
+    <h2>Listas para imprimir</h2>
+    <dl>
+      <dt>Tamaño</dt><dd>63 × 88 mm, el de una carta de póker, con 3 mm de sangrado</dd>
+      <dt>Imprenta</dt><dd>Un archivo con los cincuenta y dos frentes y el dorso, y su máscara</dd>
+      <dt>En casa</dt><dd>A4 y carta, nueve por hoja con líneas de corte y dorsos que coinciden</dd>
+      <dt>Ajustes</dt><dd>Imprime a tamaño real, a doble cara y con giro por el lado largo. Pide antes una prueba a la imprenta</dd>
+      <dt>Idioma</dt><dd>Los archivos para imprimir están, por ahora, solo en inglés</dd>
+    </dl>
+    <p class="get"><a class="act" href="https://github.com/vicenteopaso/ku-cards/tree/main/dist/print">Ver los archivos para imprimir</a></p>
+  </div>
+</div></section>
+
+<style>
+.wait .in{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,88px);align-items:start}
+.wait .lead{margin-top:16px;max-width:32em;color:var(--soft)}.wait .fine{margin-top:16px;max-width:36em;color:var(--soft);font-size:15px}
+.wait form{display:grid;gap:18px}.wait label{display:block}.wait .email label{font-weight:var(--strong);margin-bottom:8px}
+.wait input[type=email]{width:100%;min-height:52px;padding:0 16px;border:1px solid var(--soft);border-radius:4px;background:var(--paper);color:var(--ink);font:inherit}
+.wait .agree{display:grid;grid-template-columns:24px minmax(0,1fr);gap:4px 14px;align-items:start}.wait .agree input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--ink)}
+.wait .bad{color:var(--no);font-size:15px;margin-top:6px}.wait .bad:empty{display:none}.wait .agree .bad{grid-column:2;margin:0}.wait [aria-invalid=true]{border-color:var(--no)}
+.wait button.act{justify-self:start}.wait button[aria-disabled=true]{opacity:.6;cursor:progress}.wait .trap{position:absolute;left:-9999px}
+.wait .said h3{font-size:25px;margin-bottom:8px}.wait .said:focus{outline:0}.wait .said p{color:var(--soft)}
+@media(max-width:900px){.wait .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band wait" id="printed" aria-labelledby="printed-title"><div class="in">
+  <div>
+    <h2 id="printed-title">¿Te gustaría un mazo impreso?</h2>
+    <p class="lead">Todavía no hay un mazo impreso a la venta. Si te gustaría tener uno, deja tu correo. Ayuda a saber si hay suficientes personas interesadas.</p>
+    <p class="fine">Es una lista de personas interesadas y nada más. No es un pedido, no se paga ni se aparta nada, y no es una promesa de que el mazo se vaya a fabricar. Si llega a poder pedirse, la idea es escribirte una vez con los detalles, y entonces decides.</p>
+  </div>
+  <div>
+    <form id="printed-form" method="post" novalidate>
+      <div class="email"><label for="email">Correo electrónico</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="email-bad"><p class="bad" id="email-bad"></p></div>
+      <div class="agree"><input id="agree" name="agree" type="checkbox" required aria-describedby="agree-bad"><label for="agree">Acepto recibir mensajes sobre las KU Cards impresas, y sobre nada más.</label><p class="bad" id="agree-bad"></p></div>
+      <div class="trap" aria-hidden="true"><label for="website">Deja este campo vacío</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <button class="act" type="submit">Unirme a la lista</button>
+    </form>
+    <div class="said" id="printed-said" role="status" tabindex="-1"></div>
+    <p class="fine">Tu correo se usa solo para esto. Para salir de la lista, escribe a <a href="mailto:vicente@opa.so">vicente@opa.so</a>. La <a href="privacy.es.html#printed">política de privacidad</a> tiene los detalles.</p>
+    <noscript><p class="fine">El formulario necesita JavaScript.</p></noscript>
+  </div>
+</div></section>
+<script src="list.js" defer></script>
+
+<style>
+.repos .in>.lead{margin:16px 0 0;max-width:42em;color:var(--soft)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(28px,3.4vw,48px)}
+.repo{border-radius:14px;padding:clamp(22px,2.6vw,40px);display:flex;flex-direction:column;background:#4C1026;color:#FBC4CB}.repo.b{background:#07363F;color:#AEE3E4}
+.repo h3{font-size:clamp(28px,3vw,42px)}.repo p{margin-top:12px;color:#E3E6F2}.repo ul{list-style:none;margin:20px 0 28px;padding:0}.repo li{border-top:1px solid #ffffff2e;padding:4px 0}.repo li a{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:44px;text-decoration:none;color:#E3E6F2}.repo li a:hover{text-decoration:underline}.repo li span{color:inherit;font-size:15px;text-align:right}
+.repo .act{margin-top:auto;align-self:flex-start;border-color:currentColor;color:inherit}.repo .act:hover{background:#fff1;color:#fff}
+.lic .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px)}.lic{padding-top:0}.lic p{color:var(--soft)}
+.lic dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(24px,3vw,48px)}.lic dt{font-weight:var(--strong);font-size:18px;margin-bottom:6px}.lic dd{margin:0;color:var(--soft)}
+@media(max-width:900px){.two,.lic .in{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.lic dl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band repos" id="repos"><div class="in">
+  <h2>Dos repositorios</h2>
+  <p class="lead">Uno guarda las cartas y el otro las pregunta. Puedes usar cualquiera sin el otro. Los dos están en inglés.</p>
+  <div class="two">
+    <div class="repo"><h3>ku-cards</h3><p>El mazo: preguntas, grabados y todo lo que se construye con ellos. Usa las imágenes, imprímelas o lee los datos desde tus propias herramientas.</p>
+      <ul><li><a href="https://github.com/vicenteopaso/ku-cards/tree/main/cards">Preguntas <span>un archivo de texto cada una</span></a></li><li><a href="https://github.com/vicenteopaso/ku-cards/tree/main/dist">Imágenes <span>PNG y SVG</span></a></li><li><a href="https://github.com/vicenteopaso/ku-cards/tree/main/dist/print">Para imprimir <span>A4, carta y tamaño póker</span></a></li><li><a href="https://github.com/vicenteopaso/ku-cards/blob/main/dist/cards.json">cards.json <span>todo el texto, con descripciones</span></a></li></ul>
+      <a class="act" href="https://github.com/vicenteopaso/ku-cards">Abrir ku-cards en GitHub</a></div>
+    <div class="repo b"><h3>ku-cards-gate</h3><p>La GitHub Action que elige las cartas de cada pull request y compara las respuestas con el diff.</p>
+      <ul><li><a href="https://github.com/vicenteopaso/ku-cards-gate/tree/main/templates">Plantillas <span>los archivos para copiar</span></a></li><li><a href="https://github.com/vicenteopaso/ku-cards-gate/blob/main/docs/CONFIGURATION.md">Configuración <span>todos los ajustes</span></a></li><li><a href="https://github.com/vicenteopaso/ku-cards-gate/blob/main/docs/DETECTION.md">Detección <span>qué encuentra y qué no</span></a></li><li><a href="https://github.com/vicenteopaso/ku-cards-gate/tree/main/examples">Ejemplos <span>un comentario aprobado y uno bloqueado</span></a></li></ul>
+      <a class="act" href="https://github.com/vicenteopaso/ku-cards-gate">Abrir ku-cards-gate en GitHub</a></div>
+  </div>
+</div></section>
+<section class="band lic" id="licence"><div class="in">
+  <h2>Gratis para usar, no para vender</h2>
+  <dl>
+    <div><dt>Puedes</dt><dd>Usar las cartas en el trabajo, en tus repositorios, en el CI y en pull requests, e imprimirlas para tu propio equipo. También si eres una empresa.</dd></div>
+    <div><dt>No puedes</dt><dd>Vender las cartas, ni productos hechos con ellas, sin permiso escrito de Vicente Opaso.</dd></div>
+    <div><dt>Las cartas</dt><dd>CC BY-NC 4.0, con un permiso adicional para usarlas en el trabajo. Cita su origen cuando las compartas.</dd></div>
+    <div><dt>El control de CI</dt><dd>Código abierto con licencia MIT. Las cartas que incluye conservan su propia licencia.</dd></div>
+  </dl>
+</div></section>
+</main>
+<style>
+/* A picture that arrives after its place is on the screen settles in instead of popping up. */
+.card:has(>.late){background:var(--tint)}.suit .card:has(>.late){background:color-mix(in srgb,var(--line) 10%,var(--band))}
+.card img{transition:opacity .6s ease-out,transform .7s cubic-bezier(.2,.8,.2,1)}.card img.late{opacity:0;transform:translateY(10px)}
+</style>
+<script>
+{
+  const settle = (e) => e.target.classList?.remove("late");
+  for (const img of document.querySelectorAll('.card img[loading="lazy"]')) if (!img.complete) img.classList.add("late");
+  document.addEventListener("load", settle, true);
+  document.addEventListener("error", settle, true);
+}
+</script>
+<footer class="end"><div class="in">
+<div class="end-say"><p class="end-id"><svg class="mark" viewBox="-2 -2 32 30" width="22" height="22" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.3 23.1C15.8 27.5 7.8 26.8 3.1 21.6C-1.7 16.5 -1.7 8.5 3.1 3.4C7.8 -1.8 15.8 -2.5 21.3 1.9L21.1 1.8C16.7 0.8 12.2 2.6 9.6 6.3C7.1 10.1 7.1 14.9 9.6 18.7C12.2 22.4 16.7 24.2 21.1 23.2Z"/></svg><span>K</span><span><span class="keep">KU-52</span></span></p>
+<p class="end-question">¿De quién es esto a partir de mañana?</p>
+<p class="end-answer">De <a href="https://opa.so/">Vicente Opaso</a>. La idea surgió de un comentario en una de sus publicaciones de LinkedIn.</p></div>
+<nav aria-label="Pie de página">
+<div><h2>Las cartas</h2><ul><li><a href="#use">Cómo se usan</a></li><li><a href="#deck">El mazo</a></li><li><a href="#files">Impresión y archivos</a></li><li><a href="#printed">Mazo impreso</a></li><li><a href="#licence">Licencia</a></li></ul></div>
+<div><h2>El control de CI</h2><ul><li><a href="#gate">Qué hace</a></li><li><a href="#setup">Instalación</a></li></ul></div>
+<div><h2>En GitHub</h2><ul><li><a href="https://github.com/vicenteopaso/ku-cards">ku-cards</a></li><li><a href="https://github.com/vicenteopaso/ku-cards-gate">ku-cards-gate</a></li></ul></div>
+<div><h2>Legal</h2><ul><li><a href="legal-notice.es.html">Aviso legal</a></li><li><a href="privacy.es.html">Política de privacidad</a></li><li><a href="cookies.es.html">Política de cookies</a></li><li><a href="accessibility.es.html">Accesibilidad</a></li></ul></div>
+</nav></div>
+<img src="crown.webp" width="1500" height="1442" alt="" loading="lazy"></footer>
+
+<style>
+dialog{border:0;padding:0;margin:auto;color:var(--ink);background:var(--band,var(--night));width:min(1080px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border-radius:10px;overflow:auto;box-shadow:0 40px 120px #000}
+dialog::backdrop{background:#08060Be0}
+.sheet{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,3.4vw,52px);padding:clamp(18px,3vw,44px);align-items:center}
+.turn{position:relative;perspective:1600px}.turn div{position:relative;transform-style:preserve-3d;aspect-ratio:630/880;transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+.turn .card{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}.turn .card+.card{transform:rotateY(180deg)}
+.turn.over div{transform:rotateY(180deg)}.turn.still div{transition:none}
+/* The whole card is the button. It lies over the pictures, so that it does not turn away with them. */
+.flip{position:absolute;inset:0;width:100%;border-radius:4.8%/3.4%}
+/* A card that is dealt face down keeps its words to itself until it turns. */
+.txt{transition:opacity .5s .35s,visibility 0s .35s}.dealt .txt{opacity:0;visibility:hidden;transition:none}
+.sheet h2{font-size:clamp(26px,2.8vw,38px);color:var(--line)}
+.sheet .kind{color:var(--line);font-weight:500;font-size:15px;margin-bottom:12px}
+.sheet h3{font:var(--strong) 15px/1.4 "Host Grotesk",system-ui,sans-serif;margin:20px 0 4px;color:var(--line)}
+.sheet .txt p{font-size:16px}.nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.nav .act{padding:0 18px;min-height:44px;border-color:var(--line);font-size:15px}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;z-index:2;font-size:26px;line-height:1;color:var(--line)}
+.nav .act:hover{background:var(--line);color:var(--band)}
+@media(max-width:720px){.sheet{grid-template-columns:minmax(0,1fr)}.turn{width:min(64vw,280px);margin-inline:auto}}
+</style>
+<dialog id="look" aria-labelledby="lq"><button class="x" id="shut" type="button" aria-label="Cerrar">×</button><div class="sheet">
+  <div class="turn" id="turn"><div><span class="card"><img id="lp" src="cards/back.webp" width="600" height="838" alt="" loading="lazy"></span><span class="card"><img src="cards/back.webp" width="600" height="838" alt=""></span></div><button class="flip" id="flip" type="button" aria-label="Dale la vuelta a la carta"></button></div>
+  <div class="txt" aria-live="polite">
+    <p class="kind" id="lk"></p><h2 id="lq"></h2>
+    <h3>Por qué importa</h3><p id="lw"></p>
+    <h3>Una buena respuesta</h3><p id="lg"></p>
+    <h3>Una respuesta débil</h3><p id="lb"></p>
+    <div class="nav"><button class="act" id="prev" type="button">Anterior</button><button class="act" id="next" type="button">Siguiente</button><button class="act" id="again" type="button">Saca otra</button></div>
+  </div>
+</div></dialog>
+
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const look = $("look");
+  const turn = $("turn");
+  const GLANCE = 2400; // how long the back is shown before the card turns by itself
+  let at = 0;
+  let timer = 0;
+  const face = () => {
+    clearTimeout(timer);
+    turn.classList.remove("over");
+    look.classList.remove("dealt");
+  };
+  const back = () => {
+    clearTimeout(timer);
+    turn.classList.add("over");
+    timer = setTimeout(face, GLANCE);
+  };
+  /** Puts a card on the table: "face" up, "down" for a while, or "drawn", which turns over at once. */
+  const show = (i, how = "face") => {
+    at = (i + cards.length) % cards.length;
+    const [id, rank, suit, when, title, question, why, good, weak, alt] = cards[at];
+    look.dataset.suit = suit;
+    $("lp").src = `${T.dir}${id}.webp`;
+    $("lp").alt = alt;
+    $("lk").textContent = `${T.suits[suit]} ${rank}. ${title}. ${when}.`;
+    $("lq").textContent = question;
+    $("lw").innerHTML = why;
+    $("lg").innerHTML = good;
+    $("lb").innerHTML = weak;
+    // The card is put down without a movement. Only turning it is one.
+    turn.classList.add("still");
+    face();
+    if (how !== "face") turn.classList.add("over");
+    look.classList.toggle("dealt", how === "down");
+    if (!look.open) look.showModal();
+    look.scrollTop = 0;
+    void turn.offsetWidth;
+    turn.classList.remove("still");
+    if (how === "drawn") face();
+    if (how === "down") back();
+  };
+  // Draws without repeats until the whole deck has been seen.
+  let pile = [];
+  const draw = () => {
+    if (!pile.length) pile = cards.map((_, i) => i).sort(() => Math.random() - 0.5);
+    show(pile.pop(), "drawn");
+  };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-n]");
+    if (b) show(Number(b.dataset.n) - 1, "down" in b.dataset ? "down" : "face");
+  });
+  // Which card each kind of change brings up. The three of Ring are asked every time.
+  const on = new Set(hand.changes.map((n) => n - 1));
+  const ask = () => {
+    const list = [...[...on].sort((a, b) => a - b), 13, 14, 15];
+    $("sum").textContent = sum(list.length, on.size && T.words[on.size]);
+    $("asked").innerHTML = list.map((i) => P.button(i + 1)).join("");
+  };
+  $("chips").innerHTML = T.does.map((t, i) => `<button type="button" data-i="${i}" aria-pressed="${on.has(i)}">${t}</button>`).join("");
+  $("chips").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    const i = Number(b.dataset.i);
+    if (!on.delete(i)) on.add(i);
+    b.setAttribute("aria-pressed", on.has(i));
+    ask();
+  });
+  ask();
+  document.querySelectorAll("[data-copy]").forEach((b) => {
+    b.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(b.parentNode.querySelector("code").textContent);
+        b.textContent = T.copied;
+      } catch {
+        const r = document.createRange();
+        r.selectNodeContents(b.parentNode.querySelector("code"));
+        getSelection().removeAllRanges();
+        getSelection().addRange(r);
+        b.textContent = T.selected;
+      }
+      setTimeout(() => (b.textContent = T.copy), 2000);
+    };
+  });
+  $("draw").onclick = draw;
+  $("again").onclick = draw;
+  $("prev").onclick = () => show(at - 1);
+  $("next").onclick = () => show(at + 1);
+  $("flip").onclick = () => (turn.classList.contains("over") ? face() : back());
+  $("shut").onclick = () => look.close();
+  look.addEventListener("close", () => clearTimeout(timer));
+  look.addEventListener("click", (e) => { if (e.target === look) look.close(); });
+  look.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") show(at - 1);
+    if (e.key === "ArrowRight") show(at + 1);
+  });
+}
+</script>
+</body>
+</html>

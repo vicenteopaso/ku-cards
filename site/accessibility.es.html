@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Accesibilidad, KU Cards</title>
+<meta name="claude:search" content="Qué tan accesibles son el sitio de KU Cards y las cartas, qué se probó y qué no.">
+<meta name="description" content="Qué tan accesibles son el sitio de KU Cards y las cartas, qué se probó y qué no.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="alternate" hreflang="en" href="accessibility.html">
+<link rel="alternate" hreflang="es" href="accessibility.es.html">
+<link rel="alternate" hreflang="x-default" href="accessibility.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<script src="lang.js"></script>
+<script src="theme.js"></script>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="bar"><div><a class="home" href="index.es.html">KU Cards</a>
+<nav aria-label="Principal"><a href="index.es.html#use">Cómo se usan</a><a href="index.es.html#deck">El mazo</a><a href="index.es.html#gate">En tu CI</a><a href="index.es.html#setup">Instalación</a><a href="index.es.html#files">Impresión</a><a href="index.es.html#repos">Repositorios</a><a href="index.es.html#licence">Licencia</a></nav>
+<div class="langs" role="group" aria-label="Idioma"><a href="accessibility.html" hreflang="en" lang="en" data-lang="en" aria-label="EN, English">EN</a><a href="accessibility.es.html" hreflang="es" lang="es" data-lang="es" aria-label="ES, Español" aria-current="true">ES</a></div>
+<fieldset class="theme"><legend>Tema</legend><label title="Sistema"><input type="radio" name="theme" value="system" autocomplete="off" checked><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.6"/><path d="M10 3.4a6.6 6.6 0 0 1 0 13.2z" fill="currentColor"/></svg><span>Sistema</span></label><label title="Claro"><input type="radio" name="theme" value="light" autocomplete="off"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.5"/><path d="M16.2 10L18.3 10M14.38 14.38L15.87 15.87M10 16.2L10 18.3M5.62 14.38L4.13 15.87M3.8 10L1.7 10M5.62 5.62L4.13 4.13M10 3.8L10 1.7M14.38 5.62L15.87 4.13"/></svg><span>Claro</span></label><label title="Oscuro"><input type="radio" name="theme" value="dark" autocomplete="off"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.4 11.9A6.8 6.8 0 1 1 8.1 3.6a5.4 5.4 0 0 0 8.3 8.3z"/></svg><span>Oscuro</span></label></fieldset></div></header>
+<main class="legal" id="main">
+<h1>Accesibilidad</h1>
+<p class="lead">Este sitio busca cumplir las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.2 en el nivel AA.</p>
+<h2>Las cartas</h2>
+<ul>
+<li>La pregunta de cada carta tiene un contraste de al menos 7 a 1.</li>
+<li>Los palos se distinguen por su símbolo y no solo por su color.</li>
+<li>Cada carta tiene una descripción en palabras: qué pregunta, cuándo y qué muestra el dibujo. Está en <code>cards.json</code> y dentro de cada archivo SVG, en inglés.</li>
+</ul>
+<h2>Qué se probó en este sitio</h2>
+<ul>
+<li>Pruebas automáticas con axe-core en todas las páginas, en inglés y en español, con el tema claro y el oscuro, en pantallas anchas y angostas, también con una carta abierta</li>
+<li>Se puede llegar a todo y usarlo solo con el teclado, y se ve dónde está el foco</li>
+<li>Anchos desde 320 píxeles sin tener que desplazar la página hacia los lados, que es también lo que se obtiene con un zoom del 400%</li>
+<li>Más espacio entre letras, palabras y líneas, sin que se corte el texto</li>
+<li>Con el movimiento reducido en los ajustes del sistema, nada se mueve solo</li>
+</ul>
+<h2>Qué no se probó</h2>
+<ul>
+<li>Lectores de pantalla como VoiceOver, NVDA o TalkBack, usados por una persona</li>
+<li>Teléfonos y tabletas reales. Solo se simularon</li>
+<li>El sitio con personas con discapacidad</li>
+</ul>
+<p>Es decir, esto es una autoevaluación, y puede haber fallos que nadie encontró todavía.</p>
+<h2>Límites conocidos</h2>
+<ul>
+<li>Las cartas son imágenes de texto. Sus preguntas se repiten como texto cuando abres una.</li>
+<li>Los archivos para imprimir no tienen etiquetas para lectores de pantalla. Usa <code>cards.json</code> en su lugar.</li>
+</ul>
+<h2>Si algo no te funciona</h2>
+<p>Escribe a <a href="mailto:vicente@opa.so">vicente@opa.so</a> y cuenta qué querías hacer.</p>
+<p style="margin-top:44px">Último cambio: 25 de diciembre de 2026.</p>
+</main>
+<footer class="end"><div class="in">
+<div class="end-say"><p class="end-id"><svg class="mark" viewBox="-2 -2 32 30" width="22" height="22" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.3 23.1C15.8 27.5 7.8 26.8 3.1 21.6C-1.7 16.5 -1.7 8.5 3.1 3.4C7.8 -1.8 15.8 -2.5 21.3 1.9L21.1 1.8C16.7 0.8 12.2 2.6 9.6 6.3C7.1 10.1 7.1 14.9 9.6 18.7C12.2 22.4 16.7 24.2 21.1 23.2Z"/></svg><span>K</span><span><span class="keep">KU-52</span></span></p>
+<p class="end-question">¿De quién es esto a partir de mañana?</p>
+<p class="end-answer">De <a href="https://opa.so/">Vicente Opaso</a>. La idea surgió de un comentario en una de sus publicaciones de LinkedIn.</p></div>
+<nav aria-label="Pie de página">
+<div><h2>Las cartas</h2><ul><li><a href="index.es.html#use">Cómo se usan</a></li><li><a href="index.es.html#deck">El mazo</a></li><li><a href="index.es.html#files">Impresión y archivos</a></li><li><a href="index.es.html#licence">Licencia</a></li></ul></div>
+<div><h2>El control de CI</h2><ul><li><a href="index.es.html#gate">Qué hace</a></li><li><a href="index.es.html#setup">Instalación</a></li></ul></div>
+<div><h2>En GitHub</h2><ul><li><a href="https://github.com/vicenteopaso/ku-cards">ku-cards</a></li><li><a href="https://github.com/vicenteopaso/ku-cards-gate">ku-cards-gate</a></li></ul></div>
+<div><h2>Legal</h2><ul><li><a href="legal-notice.es.html">Aviso legal</a></li><li><a href="privacy.es.html">Política de privacidad</a></li><li><a href="cookies.es.html">Política de cookies</a></li><li><a href="accessibility.es.html">Accesibilidad</a></li></ul></div>
+</nav></div>
+<img src="crown.webp" width="1500" height="1442" alt="" loading="lazy"></footer>
+</body>
+</html>

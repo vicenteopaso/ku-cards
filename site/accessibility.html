@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Accessibility, KU Cards</title>
+<meta name="claude:search" content="How accessible the KU Cards site and the cards are, what has been tested and what has not.">
+<meta name="description" content="How accessible the KU Cards site and the cards are, what has been tested and what has not.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="alternate" hreflang="en" href="accessibility.html">
+<link rel="alternate" hreflang="es" href="accessibility.es.html">
+<link rel="alternate" hreflang="x-default" href="accessibility.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<script src="lang.js"></script>
+<script src="theme.js"></script>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="bar"><div><a class="home" href="index.html">KU Cards</a>
+<nav aria-label="Main"><a href="index.html#use">How to use them</a><a href="index.html#deck">The deck</a><a href="index.html#gate">In CI</a><a href="index.html#setup">Set it up</a><a href="index.html#files">Print and files</a><a href="index.html#repos">Repositories</a><a href="index.html#licence">Licence</a></nav>
+<div class="langs" role="group" aria-label="Language"><a href="accessibility.html" hreflang="en" lang="en" data-lang="en" aria-label="EN, English" aria-current="true">EN</a><a href="accessibility.es.html" hreflang="es" lang="es" data-lang="es" aria-label="ES, Español">ES</a></div>
+<fieldset class="theme"><legend>Theme</legend><label title="System"><input type="radio" name="theme" value="system" autocomplete="off" checked><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.6"/><path d="M10 3.4a6.6 6.6 0 0 1 0 13.2z" fill="currentColor"/></svg><span>System</span></label><label title="Light"><input type="radio" name="theme" value="light" autocomplete="off"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.5"/><path d="M16.2 10L18.3 10M14.38 14.38L15.87 15.87M10 16.2L10 18.3M5.62 14.38L4.13 15.87M3.8 10L1.7 10M5.62 5.62L4.13 4.13M10 3.8L10 1.7M14.38 5.62L15.87 4.13"/></svg><span>Light</span></label><label title="Dark"><input type="radio" name="theme" value="dark" autocomplete="off"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.4 11.9A6.8 6.8 0 1 1 8.1 3.6a5.4 5.4 0 0 0 8.3 8.3z"/></svg><span>Dark</span></label></fieldset></div></header>
+<main class="legal" id="main">
+<h1>Accessibility</h1>
+<p class="lead">This site aims to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.</p>
+<h2>The cards</h2>
+<ul>
+<li>The question on every card has a contrast of at least 7 to 1.</li>
+<li>Suits differ in their symbol and not only in their colour.</li>
+<li>Every card has a description in words: what it asks, when, and what the picture shows. It is in <code>cards.json</code> and inside each SVG file, in English.</li>
+</ul>
+<h2>What has been tested on this site</h2>
+<ul>
+<li>Automatic checks with axe-core on every page, in English and in Spanish, in the light and the dark theme, on a wide and a narrow screen, also with a card open</li>
+<li>Everything can be reached and used with a keyboard alone, and the focus is visible</li>
+<li>Widths from 320 pixels without sideways scrolling of the page, which is also what you get at 400% zoom</li>
+<li>Larger spacing between letters, words and lines, without text being cut off</li>
+<li>With motion reduced in the system settings, nothing moves by itself</li>
+</ul>
+<h2>What has not been tested</h2>
+<ul>
+<li>Screen readers such as VoiceOver, NVDA or TalkBack, by a person</li>
+<li>Real phones and tablets. They have only been simulated</li>
+<li>The site with people who have disabilities</li>
+</ul>
+<p>So this is a self-assessment, and there may be faults that nobody has found yet.</p>
+<h2>Known limits</h2>
+<ul>
+<li>The cards themselves are pictures of text. Their questions are repeated as text when you open one.</li>
+<li>The print files are not tagged for screen readers. Use <code>cards.json</code> instead.</li>
+</ul>
+<h2>If something does not work for you</h2>
+<p>Write to <a href="mailto:vicente@opa.so">vicente@opa.so</a> and say what you were trying to do.</p>
+<p style="margin-top:44px">Last changed on 25 December 2026.</p>
+</main>
+<footer class="end"><div class="in">
+<div class="end-say"><p class="end-id"><svg class="mark" viewBox="-2 -2 32 30" width="22" height="22" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M21.3 23.1C15.8 27.5 7.8 26.8 3.1 21.6C-1.7 16.5 -1.7 8.5 3.1 3.4C7.8 -1.8 15.8 -2.5 21.3 1.9L21.1 1.8C16.7 0.8 12.2 2.6 9.6 6.3C7.1 10.1 7.1 14.9 9.6 18.7C12.2 22.4 16.7 24.2 21.1 23.2Z"/></svg><span>K</span><span><span class="keep">KU-52</span></span></p>
+<p class="end-question">Who owns this after today?</p>
+<p class="end-answer"><a href="https://opa.so/">Vicente Opaso</a> does. The idea grew out of a comment on one of his LinkedIn posts.</p></div>
+<nav aria-label="Footer">
+<div><h2>The cards</h2><ul><li><a href="index.html#use">How to use them</a></li><li><a href="index.html#deck">The deck</a></li><li><a href="index.html#files">Print and files</a></li><li><a href="index.html#licence">Licence</a></li></ul></div>
+<div><h2>The CI check</h2><ul><li><a href="index.html#gate">What it does</a></li><li><a href="index.html#setup">Set it up</a></li></ul></div>
+<div><h2>On GitHub</h2><ul><li><a href="https://github.com/vicenteopaso/ku-cards">ku-cards</a></li><li><a href="https://github.com/vicenteopaso/ku-cards-gate">ku-cards-gate</a></li></ul></div>
+<div><h2>Legal</h2><ul><li><a href="legal-notice.html">Legal notice</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="cookies.html">Cookie policy</a></li><li><a href="accessibility.html">Accessibility</a></li></ul></div>
+</nav></div>
+<img src="crown.webp" width="1500" height="1442" alt="" loading="lazy"></footer>
+</body>
+</html>
