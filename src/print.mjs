@@ -87,7 +87,8 @@ export const homePdf = (deck, fronts, back, size, name) => {
     const group = drawings.slice(i, i + 9);
     const rows = Math.ceil(group.length / 3);
     pdf.page(size, group.map((d, j) => place(d, j, group.length)), { shapes: cutLines(size, at, rows) });
-    pdf.page(size, group.map((_, j) => place(backDrawing, j, group.length)));
+    // Always a full sheet of backs: turned over, the first place lies behind the last.
+    pdf.page(size, Array.from({ length: 9 }, (_, j) => place(backDrawing, j, 9)));
   }
   return pdf.bytes();
 };
