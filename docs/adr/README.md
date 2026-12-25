@@ -1,0 +1,12 @@
+# Architecture decision records
+
+Short notes on choices that someone may otherwise undo by accident. To change a decision, add a new record that replaces the old one.
+
+| ADR | Title | Status |
+| --- | --- | --- |
+| [0001](./0001-one-file-per-card.md) | One text file per card, and numbers that never change meaning | Accepted |
+| [0002](./0002-commit-the-built-files.md) | Commit the built files and check them byte for byte | Accepted |
+| [0003](./0003-licence.md) | Free to use, not to sell | Accepted |
+| [0004](./0004-white-means-unknown.md) | White means unknown | Accepted |
+| [0005](./0005-engrave-from-models.md) | Engrave the pictures from models | Accepted |
+| [0006](./0006-a-full-deck.md) | A full deck of fifty-two | Accepted |

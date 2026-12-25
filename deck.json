@@ -1,0 +1,81 @@
+{
+  "name": "KU Cards",
+  "longName": "Known Unknowns Cards",
+  "prefix": "KU",
+  "version": "0.1.0",
+  "author": "Vicente Opaso",
+  "repository": "https://github.com/vicenteopaso/ku-cards",
+  "tagPrefix": "v",
+  "licence": {
+    "id": "CC-BY-NC-4.0",
+    "name": "CC BY-NC 4.0",
+    "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "additionalPermission": "ADDITIONAL-PERMISSION.md",
+    "summary": "Free to use, not to sell."
+  },
+  "suits": {
+    "delta": {
+      "name": "Delta",
+      "about": "What the diff shows."
+    },
+    "ring": {
+      "name": "Ring",
+      "about": "What the author knows."
+    },
+    "speech": {
+      "name": "Speech",
+      "about": "What the reviewer asks."
+    },
+    "moon": {
+      "name": "Moon",
+      "about": "What happens after the merge."
+    }
+  },
+  "ranks": [
+    "A",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "J",
+    "Q",
+    "K"
+  ],
+  "kinds": {
+    "triggered": {
+      "suit": "delta",
+      "label": "If the diff shows it",
+      "meaning": "Asked only when the change contains the thing the card is about."
+    },
+    "always": {
+      "suit": "ring",
+      "label": "Every time",
+      "meaning": "Asked on every change."
+    },
+    "author": {
+      "suit": "ring",
+      "label": "When it applies",
+      "meaning": "For the author to answer when it fits the change. Never required."
+    },
+    "reviewer": {
+      "suit": "speech",
+      "label": "For the reviewer to ask",
+      "meaning": "Suggested to the person reviewing. Never required."
+    },
+    "release": {
+      "suit": "moon",
+      "label": "Before it ships",
+      "meaning": "For the people who release the change and run it. Never required."
+    }
+  },
+  "back": {
+    "title": "KU Cards",
+    "line": "Known Unknowns Cards",
+    "picture": "A rosette of fifty-two engraved petals on near-black, one for each card, in four rings, one for each suit. One petal is blank."
+  }
+}

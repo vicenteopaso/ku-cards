@@ -1,0 +1,24 @@
+{
+  "name": "ku-cards",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Known Unknowns Cards: fifty-two questions that get an AI coding agent, or anyone else, to say what they did not check. Free to use, not to sell.",
+  "author": "Vicente Opaso",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "repository": "github:vicenteopaso/ku-cards",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "engrave": "node engrave/run.mjs",
+    "build": "node src/build.mjs && node src/readme.mjs",
+    "check": "node src/check.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "verify": "npm test && npm run check"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "opentype.js": "1.3.4"
+  }
+}
