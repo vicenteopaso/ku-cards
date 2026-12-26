@@ -696,8 +696,8 @@ I found nothing that promises it.</code></pre></div></div>
 }</code></pre></div></div>
   <div class="do"><div><h3>Safe to run</h3><p>You are giving it access to your pull requests, so here is what it does with that.</p></div>
     <ul>
-      <li><b>It talks to GitHub only.</b> No AI, no keys, no other server.</li>
-      <li><b>It never runs code from the pull request.</b> There is no checkout, and no text from it reaches a shell.</li>
+      <li><b>Your code goes nowhere new.</b> The check reads it where it already is and sends it to nobody else. No AI, no keys.</li>
+      <li><b>It never runs code from the pull request.</b> It only reads the changes, and no text from them reaches a shell.</li>
       <li><b>What you read is what runs.</b> Plain JavaScript, no runtime dependencies, no bundle.</li>
       <li><b>A pull request cannot loosen its own check.</b> Settings come from the base branch.</li>
       <li><b>No diff, no pass.</b> If it cannot read the whole diff, it says so and fails.</li>
