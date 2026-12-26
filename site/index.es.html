@@ -675,7 +675,7 @@ node "$gate/src/cli.mjs" --number 41 --base main \
 Di por hecho que la exportación siempre es UTF-8.
 No encontré nada que lo prometa.</code></pre></div></div>
   </div>
-  <div class="do"><div><h3>Cambia lo que quieras</h3><p>Los ajustes son opcionales y van en <code>.github/ku-cards.json</code>, o en <code>.ku-cards.json</code> fuera de GitHub. Este ejemplo apaga una carta, hace obligatoria otra, deja en paz la documentación, controla solo lo que abren los agentes y agrega una carta tuya.</p><p>Están todos en la <a href="https://github.com/vicenteopaso/ku-cards-gate/blob/main/docs/CONFIGURATION.md">guía de configuración</a>, con la lista exacta de <a href="https://github.com/vicenteopaso/ku-cards-gate/blob/main/docs/DETECTION.md">lo que detecta y lo que se le escapa</a>. Las dos están en inglés.</p></div>
+  <div class="do"><div><h3>Cambia lo que quieras</h3><p>Los ajustes son opcionales. Van junto a las reglas que copiaste, en un archivo con el mismo nombre que termina en <code>.json</code>. Este ejemplo apaga una carta, hace obligatoria otra, deja en paz la documentación, controla solo lo que abren los agentes y agrega una carta tuya.</p><p>Están todos en la <a href="https://github.com/vicenteopaso/ku-cards-gate/blob/main/docs/CONFIGURATION.md">guía de configuración</a>, con la lista exacta de <a href="https://github.com/vicenteopaso/ku-cards-gate/blob/main/docs/DETECTION.md">lo que detecta y lo que se le escapa</a>. Las dos están en inglés.</p></div>
     <div class="code"><button type="button" data-copy>Copiar</button><pre tabindex="0"><code>{
   "cards": { "KU-06": "off", "KU-27": "required" },
   "ignore": ["docs/**", "*.md"],
@@ -689,7 +689,7 @@ No encontré nada que lo prometa.</code></pre></div></div>
     }
   ]
 }</code></pre></div></div>
-  <div class="do"><div><h3>Lleva un registro y baraja</h3><p><b>El registro</b> guarda cada respuesta en <code>known-unknowns/</code>, en tu rama principal. El archivo lo agrega quien hace el cambio, así que el control no necesita permiso para escribir. Fuera de GitHub está siempre activo.</p><p><b>Al barajar</b>, el control pregunta una carta fija, la que tú elijas, y saca otras dos para cada pull request. Si una recibe «nothing» o «n/a», reparte otra, una sola vez.</p></div>
+  <div class="do"><div><h3>Lleva un registro y baraja</h3><p><b>El registro</b> guarda cada respuesta en <code>known-unknowns/</code>, en tu rama principal. El archivo lo agrega quien hace el cambio, así que el control no necesita permiso para escribir.</p><p><b>Al barajar</b>, el control pregunta una carta fija, la que tú elijas, y saca otras dos para cada pull request. Si una recibe «nothing» o «n/a», reparte otra, una sola vez.</p></div>
     <div class="code"><button type="button" data-copy>Copiar</button><pre tabindex="0"><code>{
   "ledger": true,
   "shuffle": { "fixed": "KU-14" }
@@ -704,8 +704,8 @@ No encontré nada que lo prometa.</code></pre></div></div>
     </ul></div>
   <div class="do" id="feedback"><div><h3>Cuéntanos qué no funciona</h3><p>El control es de código abierto y es joven. Si pregunta lo que no debe, se le escapa algo o no se instala, avisarnos es la ayuda más útil.</p></div>
     <ul>
-      <li><b>Algo falló o no se entiende.</b> <a href="https://github.com/vicenteopaso/ku-cards-gate/issues/new/choose">Cuéntalo en GitHub</a>. Bastan unas líneas. No incluyas secretos ni código privado.</li>
-      <li><b>No usas GitHub.</b> Probamos el comando, pero no dentro de cada herramienta. <a href="https://github.com/vicenteopaso/ku-cards-gate/issues/new/choose">Cuéntanos cómo te fue</a> con GitLab, Jenkins o la tuya, también si funcionó.</li>
+      <li><b>Algo falló o no se entiende.</b> <a href="https://github.com/vicenteopaso/ku-cards-gate/issues/new/choose">Cuéntalo en nuestro repositorio</a>. Bastan unas líneas. No incluyas secretos ni código privado.</li>
+      <li><b>Lo probaste en tu pipeline.</b> Probamos el comando, pero no dentro de cada herramienta. <a href="https://github.com/vicenteopaso/ku-cards-gate/issues/new/choose">Cuéntanos cómo te fue</a> con GitLab, Jenkins o la tuya, también si funcionó.</li>
       <li><b>Quieres cambiarlo tú.</b> Los pull requests son bienvenidos, de personas y de agentes. Empieza por la <a href="https://github.com/vicenteopaso/ku-cards-gate/blob/main/CONTRIBUTING.md">guía para colaborar</a>.</li>
     </ul></div>
 </div></section>

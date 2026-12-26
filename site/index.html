@@ -675,7 +675,7 @@ node "$gate/src/cli.mjs" --number 41 --base main \
 I assumed the export is always UTF-8.
 I found nothing that promises it.</code></pre></div></div>
   </div>
-  <div class="do"><div><h3>Change what you like</h3><p>Settings are optional, in <code>.github/ku-cards.json</code>, or in <code>.ku-cards.json</code> outside GitHub. This turns one card off, makes another required, leaves documentation alone, checks only what agents open, and adds a card of your own.</p><p>All of them are in the <a href="https://github.com/vicenteopaso/ku-cards-gate/blob/main/docs/CONFIGURATION.md">configuration guide</a>, with the exact list of <a href="https://github.com/vicenteopaso/ku-cards-gate/blob/main/docs/DETECTION.md">what is detected and what is missed</a>.</p></div>
+  <div class="do"><div><h3>Change what you like</h3><p>Settings are optional. They go next to the rules you copied, in a file with the same name that ends in <code>.json</code>. This example turns one card off, makes another required, leaves documentation alone, checks only what agents open, and adds a card of your own.</p><p>All of them are in the <a href="https://github.com/vicenteopaso/ku-cards-gate/blob/main/docs/CONFIGURATION.md">configuration guide</a>, with the exact list of <a href="https://github.com/vicenteopaso/ku-cards-gate/blob/main/docs/DETECTION.md">what is detected and what is missed</a>.</p></div>
     <div class="code"><button type="button" data-copy>Copy</button><pre tabindex="0"><code>{
   "cards": { "KU-06": "off", "KU-27": "required" },
   "ignore": ["docs/**", "*.md"],
@@ -689,7 +689,7 @@ I found nothing that promises it.</code></pre></div></div>
     }
   ]
 }</code></pre></div></div>
-  <div class="do"><div><h3>Keep a ledger, and shuffle</h3><p><b>The ledger</b> keeps every answer in <code>known-unknowns/</code>, on your default branch. The author adds the file, so the check needs no permission to write. Outside GitHub it is always on.</p><p><b>The shuffle</b> asks one fixed card, the one you choose, and draws two others for each pull request. When one gets “nothing” or “n/a”, it deals another, once.</p></div>
+  <div class="do"><div><h3>Keep a ledger, and shuffle</h3><p><b>The ledger</b> keeps every answer in <code>known-unknowns/</code>, on your default branch. The author adds the file, so the check needs no permission to write.</p><p><b>The shuffle</b> asks one fixed card, the one you choose, and draws two others for each pull request. When one gets “nothing” or “n/a”, it deals another, once.</p></div>
     <div class="code"><button type="button" data-copy>Copy</button><pre tabindex="0"><code>{
   "ledger": true,
   "shuffle": { "fixed": "KU-14" }
@@ -704,8 +704,8 @@ I found nothing that promises it.</code></pre></div></div>
     </ul></div>
   <div class="do" id="feedback"><div><h3>Tell us what does not work</h3><p>The check is open source and young. If it asks the wrong thing, misses something or does not install, that report is the most useful help there is.</p></div>
     <ul>
-      <li><b>Something went wrong, or is unclear.</b> <a href="https://github.com/vicenteopaso/ku-cards-gate/issues/new/choose">Report it on GitHub</a>. A few lines are enough. Leave out secrets and private code.</li>
-      <li><b>You are not on GitHub.</b> We tested the command, but not inside every tool. <a href="https://github.com/vicenteopaso/ku-cards-gate/issues/new/choose">Tell us how it went</a> with GitLab, Jenkins or yours, also when it worked.</li>
+      <li><b>Something went wrong, or is unclear.</b> <a href="https://github.com/vicenteopaso/ku-cards-gate/issues/new/choose">Report it in our repository</a>. A few lines are enough. Leave out secrets and private code.</li>
+      <li><b>You tried it in your pipeline.</b> We tested the command, but not inside every tool. <a href="https://github.com/vicenteopaso/ku-cards-gate/issues/new/choose">Tell us how it went</a> with GitLab, Jenkins or yours, also when it worked.</li>
       <li><b>You want to change it yourself.</b> Pull requests are welcome, from people and from agents. Start with the <a href="https://github.com/vicenteopaso/ku-cards-gate/blob/main/CONTRIBUTING.md">guide for contributors</a>.</li>
     </ul></div>
 </div></section>
