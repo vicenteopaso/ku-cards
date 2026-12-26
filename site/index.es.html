@@ -466,7 +466,7 @@ No encontré nada que lo prometa.</code></pre></div></div>
 <style>
 .print{background:var(--deep)}
 .print .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,88px);align-items:center}
-.get{margin-top:28px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,28px)}.pair .mask{display:block;width:100%;height:auto;border-radius:4.8%/3.4%;background:#fff}
+.get{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,28px)}.pair .mask{display:block;width:100%;height:auto;border-radius:4.8%/3.4%;background:#fff}
 .pair figure{margin:0}.pair figcaption{font-size:14px;color:var(--soft);margin-top:12px}
 .print dl{margin:26px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 24px}.print dt{font-weight:var(--strong);font-size:17px;line-height:1.6}.print dd{margin:0;color:var(--soft);line-height:1.6}
 @media(max-width:900px){.print .in{grid-template-columns:minmax(0,1fr)}}
@@ -479,11 +479,12 @@ No encontré nada que lo prometa.</code></pre></div></div>
     <dl>
       <dt>Tamaño</dt><dd>63 × 88 mm, el de una carta de póker, con 3 mm de sangrado</dd>
       <dt>Imprenta</dt><dd>Un archivo con los cincuenta y dos frentes y el dorso, y su máscara</dd>
+      <dt>En línea</dt><dd>Una imagen grande de cada carta, 1650 × 2250 píxeles con sangrado, para servicios que imprimen una sola baraja</dd>
       <dt>En casa</dt><dd>A4 y carta, nueve por hoja con líneas de corte y dorsos que coinciden</dd>
       <dt>Ajustes</dt><dd>Imprime a tamaño real, a doble cara y con giro por el lado largo. Pide antes una prueba a la imprenta</dd>
       <dt>Idioma</dt><dd>Los archivos para imprimir están, por ahora, solo en inglés</dd>
     </dl>
-    <p class="get"><a class="act" href="https://github.com/vicenteopaso/ku-cards/tree/main/dist/print">Ver los archivos para imprimir</a></p>
+    <p class="get"><a class="act" href="https://github.com/vicenteopaso/ku-cards/tree/main/dist/print">Elegir los archivos</a> <a href="https://github.com/vicenteopaso/ku-cards/archive/refs/heads/main.zip">Descargar todo</a></p>
   </div>
 </div></section>
 
@@ -522,7 +523,7 @@ No encontré nada que lo prometa.</code></pre></div></div>
 .repos .in>.lead{margin:16px 0 0;max-width:42em;color:var(--soft)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(28px,3.4vw,48px)}
 .repo{border-radius:14px;padding:clamp(22px,2.6vw,40px);display:flex;flex-direction:column;background:#4C1026;color:#FBC4CB}.repo.b{background:#07363F;color:#AEE3E4}
-.repo h3{font-size:clamp(28px,3vw,42px)}.repo p{margin-top:12px;color:#E3E6F2}.repo ul{list-style:none;margin:20px 0 28px;padding:0}.repo li{border-top:1px solid #ffffff2e;padding:4px 0}.repo li a{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:44px;text-decoration:none;color:#E3E6F2}.repo li a:hover{text-decoration:underline}.repo li span{color:inherit;font-size:15px;text-align:right}
+.repo h3{font-size:clamp(28px,3vw,42px)}.repo p{margin-top:12px;color:#E3E6F2}.repo ul{list-style:none;margin:20px 0 28px;padding:0}.repo li{border-top:1px solid #ffffff2e;padding:4px 0}.repo li a{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:44px;color:#E3E6F2}.repo b{font-weight:inherit}.repo li span{color:inherit;font-size:15px;text-align:right}
 .repo .act{margin-top:auto;align-self:flex-start;border-color:currentColor;color:inherit}.repo .act:hover{background:#fff1;color:#fff}
 .lic .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px)}.lic{padding-top:0}.lic p{color:var(--soft)}
 .lic dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(24px,3vw,48px)}.lic dt{font-weight:var(--strong);font-size:18px;margin-bottom:6px}.lic dd{margin:0;color:var(--soft)}
@@ -533,10 +534,10 @@ No encontré nada que lo prometa.</code></pre></div></div>
   <p class="lead">Uno guarda las cartas y el otro las pregunta. Puedes usar cualquiera sin el otro. Los dos están en inglés.</p>
   <div class="two">
     <div class="repo"><h3>ku-cards</h3><p>El mazo: preguntas, grabados y todo lo que se construye con ellos. Usa las imágenes, imprímelas o lee los datos desde tus propias herramientas.</p>
-      <ul><li><a href="https://github.com/vicenteopaso/ku-cards/tree/main/cards">Preguntas <span>un archivo de texto cada una</span></a></li><li><a href="https://github.com/vicenteopaso/ku-cards/tree/main/dist">Imágenes <span>PNG y SVG</span></a></li><li><a href="https://github.com/vicenteopaso/ku-cards/tree/main/dist/print">Para imprimir <span>A4, carta y tamaño póker</span></a></li><li><a href="https://github.com/vicenteopaso/ku-cards/blob/main/dist/cards.json">cards.json <span>todo el texto, con descripciones</span></a></li></ul>
+      <ul><li><a href="https://github.com/vicenteopaso/ku-cards/tree/main/cards"><b>Preguntas </b><span>un archivo de texto cada una</span></a></li><li><a href="https://github.com/vicenteopaso/ku-cards/tree/main/dist"><b>Imágenes </b><span>PNG y SVG</span></a></li><li><a href="https://github.com/vicenteopaso/ku-cards/tree/main/dist/print"><b>Para imprimir </b><span>A4, carta y tamaño póker</span></a></li><li><a href="https://github.com/vicenteopaso/ku-cards/blob/main/dist/cards.json"><b>cards.json </b><span>todo el texto, con descripciones</span></a></li></ul>
       <a class="act" href="https://github.com/vicenteopaso/ku-cards">Abrir ku-cards en GitHub</a></div>
     <div class="repo b"><h3>ku-cards-gate</h3><p>La GitHub Action que elige las cartas de cada pull request y compara las respuestas con el diff.</p>
-      <ul><li><a href="https://github.com/vicenteopaso/ku-cards-gate/tree/main/templates">Plantillas <span>los archivos para copiar</span></a></li><li><a href="https://github.com/vicenteopaso/ku-cards-gate/blob/main/docs/CONFIGURATION.md">Configuración <span>todos los ajustes</span></a></li><li><a href="https://github.com/vicenteopaso/ku-cards-gate/blob/main/docs/DETECTION.md">Detección <span>qué encuentra y qué no</span></a></li><li><a href="https://github.com/vicenteopaso/ku-cards-gate/tree/main/examples">Ejemplos <span>un comentario aprobado y uno bloqueado</span></a></li></ul>
+      <ul><li><a href="https://github.com/vicenteopaso/ku-cards-gate/tree/main/templates"><b>Plantillas </b><span>los archivos para copiar</span></a></li><li><a href="https://github.com/vicenteopaso/ku-cards-gate/blob/main/docs/CONFIGURATION.md"><b>Configuración </b><span>todos los ajustes</span></a></li><li><a href="https://github.com/vicenteopaso/ku-cards-gate/blob/main/docs/DETECTION.md"><b>Detección </b><span>qué encuentra y qué no</span></a></li><li><a href="https://github.com/vicenteopaso/ku-cards-gate/tree/main/examples"><b>Ejemplos </b><span>un comentario aprobado y uno bloqueado</span></a></li></ul>
       <a class="act" href="https://github.com/vicenteopaso/ku-cards-gate">Abrir ku-cards-gate en GitHub</a></div>
   </div>
 </div></section>

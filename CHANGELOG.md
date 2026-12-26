@@ -16,6 +16,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Added
 
 - A small server for the site and its list, and a setup that runs it behind a Cloudflare Tunnel without opening a port, in `server/` and `deploy/`.
+- A large picture of each front and of the back, with bleed, for online card printers: `dist/print/png/`.
 - The site, in English and Spanish, in `site/`, with a list for people who would like a printed deck.
 - Governance after web-app-sdd-template, in a small form: constitution, `sdd.yaml`, specs, checks and instructions for agents.
 
