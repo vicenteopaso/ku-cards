@@ -3,10 +3,14 @@ import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test, { after } from "node:test";
-import { build, PNG } from "../src/build.mjs";
+import { Resvg } from "@resvg/resvg-js";
+import { build, PNG, PRINT_PNG } from "../src/build.mjs";
 import { compare, filesIn } from "../src/check.mjs";
 import { contentOf } from "../src/pdf.mjs";
+import { backShapes, cardShapes } from "../src/card.mjs";
+import { loadDeck } from "../src/deck.mjs";
 import { layout, SHEETS } from "../src/print.mjs";
+import { printSvg } from "../src/svg.mjs";
 
 const [one, two] = [0, 1].map(() => mkdtempSync(join(tmpdir(), "ku-cards-test-")));
 const json = build(one);
@@ -63,6 +67,27 @@ test("print shop file: 53 pages, 63 x 88 mm trim, 3 mm bleed on each side", () =
     near(trim[i][2] - trim[i][0], pt(63));
     near(trim[i][3] - trim[i][1], pt(88));
   });
+});
+
+test("pictures for online printers: every front and the back, at the promised size", () => {
+  const names = [...json.cards.map((c) => c.id), "back"].map((n) => `print/png/${n}.png`).sort();
+  assert.deepEqual(filesIn(one).filter((f) => f.startsWith("print/png/")), names);
+  for (const name of names) {
+    const b = readFileSync(join(one, name));
+    assert.deepEqual([b.readUInt32BE(16), b.readUInt32BE(20)], PRINT_PNG, name);
+  }
+});
+
+test("pictures for online printers: solid colour in all four corners, past the cut", () => {
+  const deck = loadDeck();
+  for (const shapes of [...deck.cards.map((c) => cardShapes(deck, c)), backShapes(deck)]) {
+    const { pixels, width, height } = new Resvg(printSvg([165, 225], shapes)).render();
+    for (const [x, y] of [[0, 0], [width - 1, 0], [0, height - 1], [width - 1, height - 1]]) {
+      assert.equal(pixels[(y * width + x) * 4 + 3], 255);
+    }
+    const ground = [1, 3, 5].map((i) => parseInt(shapes[0].fill.slice(i, i + 2), 16));
+    assert.deepEqual([...pixels.subarray(0, 3)], ground);
+  }
 });
 
 test("home sheets: every sheet has nine backs, also the last one, so no card has a blank back", () => {

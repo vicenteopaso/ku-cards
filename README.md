@@ -118,10 +118,13 @@ A card gets you an answer. It cannot tell you whether the answer is true. Neithe
 | A picture at any size | [`dist/svg/`](./dist/svg) |
 | To print at home | [A4](./dist/print/ku-cards-home-a4.pdf) or [US Letter](./dist/print/ku-cards-home-letter.pdf), nine to a sheet with cut lines, twelve sheets with backs |
 | To send to a print shop | [Poker size, 63 x 88 mm](./dist/print/ku-cards-poker-63x88-bleed-3mm.pdf) with 3 mm bleed, fifty-two fronts and then the back |
+| To order one deck online | [`dist/print/png/`](./dist/print/png), a picture of each front and of the back, 1650 x 2250 pixels, with bleed |
 | Foil or raised varnish on the unknown part | [The spot mask](./dist/print/ku-cards-poker-63x88-spot-mask.pdf), page for page with the print shop file |
 | The text | [`dist/cards.json`](./dist/cards.json) |
 
 Printing at home: choose **actual size**, not "fit to page". For backs, print on both sides and flip on the **long edge**. The colours are sRGB. If your print shop wants CMYK, ask them to convert the file and to show you a proof.
+
+Ordering online: services that print a single deck usually take one picture per card. These are for a card of 2.5 x 3.5 inches at 600 dpi. If a service asks for 825 x 1125 pixels, make them half the size. We have not ordered a deck from any of them yet, so look at their preview before you pay. To take all the files at once, [download the repository](https://github.com/vicenteopaso/ku-cards/archive/refs/heads/main.zip).
 
 To link to a picture from elsewhere, use a tag so that it never changes under you:
 

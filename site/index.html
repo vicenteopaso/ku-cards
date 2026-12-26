@@ -466,7 +466,7 @@ I found nothing that promises it.</code></pre></div></div>
 <style>
 .print{background:var(--deep)}
 .print .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,88px);align-items:center}
-.get{margin-top:28px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,28px)}.pair .mask{display:block;width:100%;height:auto;border-radius:4.8%/3.4%;background:#fff}
+.get{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,28px)}.pair .mask{display:block;width:100%;height:auto;border-radius:4.8%/3.4%;background:#fff}
 .pair figure{margin:0}.pair figcaption{font-size:14px;color:var(--soft);margin-top:12px}
 .print dl{margin:26px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 24px}.print dt{font-weight:var(--strong);font-size:17px;line-height:1.6}.print dd{margin:0;color:var(--soft);line-height:1.6}
 @media(max-width:900px){.print .in{grid-template-columns:minmax(0,1fr)}}
@@ -479,10 +479,11 @@ I found nothing that promises it.</code></pre></div></div>
     <dl>
       <dt>Size</dt><dd>63 × 88 mm, the size of a poker card, with 3 mm of bleed</dd>
       <dt>Print shop</dt><dd>One file with fifty-two fronts and the back, and a matching mask</dd>
+      <dt>Online</dt><dd>A large picture of each card, 1650 × 2250 pixels with bleed, for services that print a single deck</dd>
       <dt>At home</dt><dd>A4 and US Letter, nine to a sheet with cut lines, and backs that line up</dd>
       <dt>Settings</dt><dd>Print at actual size, on both sides, flipped on the long edge. Ask a print shop for a proof first</dd>
     </dl>
-    <p class="get"><a class="act" href="https://github.com/vicenteopaso/ku-cards/tree/main/dist/print">Get the print files</a></p>
+    <p class="get"><a class="act" href="https://github.com/vicenteopaso/ku-cards/tree/main/dist/print">Pick the files you need</a> <a href="https://github.com/vicenteopaso/ku-cards/archive/refs/heads/main.zip">Download everything</a></p>
   </div>
 </div></section>
 
@@ -521,7 +522,7 @@ I found nothing that promises it.</code></pre></div></div>
 .repos .in>.lead{margin:16px 0 0;max-width:42em;color:var(--soft)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(28px,3.4vw,48px)}
 .repo{border-radius:14px;padding:clamp(22px,2.6vw,40px);display:flex;flex-direction:column;background:#4C1026;color:#FBC4CB}.repo.b{background:#07363F;color:#AEE3E4}
-.repo h3{font-size:clamp(28px,3vw,42px)}.repo p{margin-top:12px;color:#E3E6F2}.repo ul{list-style:none;margin:20px 0 28px;padding:0}.repo li{border-top:1px solid #ffffff2e;padding:4px 0}.repo li a{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:44px;text-decoration:none;color:#E3E6F2}.repo li a:hover{text-decoration:underline}.repo li span{color:inherit;font-size:15px;text-align:right}
+.repo h3{font-size:clamp(28px,3vw,42px)}.repo p{margin-top:12px;color:#E3E6F2}.repo ul{list-style:none;margin:20px 0 28px;padding:0}.repo li{border-top:1px solid #ffffff2e;padding:4px 0}.repo li a{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:44px;color:#E3E6F2}.repo b{font-weight:inherit}.repo li span{color:inherit;font-size:15px;text-align:right}
 .repo .act{margin-top:auto;align-self:flex-start;border-color:currentColor;color:inherit}.repo .act:hover{background:#fff1;color:#fff}
 .lic .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px)}.lic{padding-top:0}.lic p{color:var(--soft)}
 .lic dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(24px,3vw,48px)}.lic dt{font-weight:var(--strong);font-size:18px;margin-bottom:6px}.lic dd{margin:0;color:var(--soft)}
@@ -532,10 +533,10 @@ I found nothing that promises it.</code></pre></div></div>
   <p class="lead">One holds the cards, the other asks them. You can use either without the other.</p>
   <div class="two">
     <div class="repo"><h3>ku-cards</h3><p>The deck: questions, engravings and everything built from them. Take the pictures, print them, or read the data from your own tools.</p>
-      <ul><li><a href="https://github.com/vicenteopaso/ku-cards/tree/main/cards">Questions <span>one small text file each</span></a></li><li><a href="https://github.com/vicenteopaso/ku-cards/tree/main/dist">Pictures <span>PNG and SVG</span></a></li><li><a href="https://github.com/vicenteopaso/ku-cards/tree/main/dist/print">Print files <span>A4, US Letter, poker size</span></a></li><li><a href="https://github.com/vicenteopaso/ku-cards/blob/main/dist/cards.json">cards.json <span>all text, with alt text</span></a></li></ul>
+      <ul><li><a href="https://github.com/vicenteopaso/ku-cards/tree/main/cards"><b>Questions </b><span>one small text file each</span></a></li><li><a href="https://github.com/vicenteopaso/ku-cards/tree/main/dist"><b>Pictures </b><span>PNG and SVG</span></a></li><li><a href="https://github.com/vicenteopaso/ku-cards/tree/main/dist/print"><b>Print files </b><span>A4, US Letter, poker size</span></a></li><li><a href="https://github.com/vicenteopaso/ku-cards/blob/main/dist/cards.json"><b>cards.json </b><span>all text, with alt text</span></a></li></ul>
       <a class="act" href="https://github.com/vicenteopaso/ku-cards">Open ku-cards on GitHub</a></div>
     <div class="repo b"><h3>ku-cards-gate</h3><p>The GitHub Action that picks the cards for each pull request and checks the answers against the diff.</p>
-      <ul><li><a href="https://github.com/vicenteopaso/ku-cards-gate/tree/main/templates">Templates <span>the files to copy</span></a></li><li><a href="https://github.com/vicenteopaso/ku-cards-gate/blob/main/docs/CONFIGURATION.md">Configuration <span>every setting</span></a></li><li><a href="https://github.com/vicenteopaso/ku-cards-gate/blob/main/docs/DETECTION.md">Detection <span>what it finds and misses</span></a></li><li><a href="https://github.com/vicenteopaso/ku-cards-gate/tree/main/examples">Examples <span>a passing and a blocked comment</span></a></li></ul>
+      <ul><li><a href="https://github.com/vicenteopaso/ku-cards-gate/tree/main/templates"><b>Templates </b><span>the files to copy</span></a></li><li><a href="https://github.com/vicenteopaso/ku-cards-gate/blob/main/docs/CONFIGURATION.md"><b>Configuration </b><span>every setting</span></a></li><li><a href="https://github.com/vicenteopaso/ku-cards-gate/blob/main/docs/DETECTION.md"><b>Detection </b><span>what it finds and misses</span></a></li><li><a href="https://github.com/vicenteopaso/ku-cards-gate/tree/main/examples"><b>Examples </b><span>a passing and a blocked comment</span></a></li></ul>
       <a class="act" href="https://github.com/vicenteopaso/ku-cards-gate">Open ku-cards-gate on GitHub</a></div>
   </div>
 </div></section>

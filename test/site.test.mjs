@@ -118,3 +118,14 @@ test("site: the ledger is explained, and its sample is said to be invented", () 
     assert.match(read(page), /"ledger": true/, page);
   }
 });
+
+test("site: every link has the same underline, and buttons change softly", () => {
+  const css = read("site.css");
+  assert.match(css, /^a,\.repo b\{--at:100%;--rest:color-mix\([^}]*transition:background-size \.35s/m);
+  assert.match(css, /^\.act,\.chips button,\.code button,\.x\{transition:background-color/m);
+  assert.match(css, /@media\(prefers-reduced-motion:reduce\)\{[^@]*\*::after\{animation:none!important;transition:none!important\}/);
+  // the browser's own underline comes back only where backgrounds are not drawn
+  for (const name of ["site.css", ...pages.filter((p) => p.endsWith(".html"))]) {
+    assert.ok((read(name).match(/text-decoration(?!:none)/g) ?? []).length <= (name === "site.css" ? 1 : 0), name);
+  }
+});
