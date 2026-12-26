@@ -28,6 +28,8 @@ People should be able to see the deck, learn how to use it and find the files wi
 - REQ-0004-05: The middle card of the hand at the top MUST lie face down, and turn over by itself after it is opened.
 - REQ-0004-06: The list for a printed deck MUST say, in both languages, that it is not an order and not a promise. It MUST ask for consent with a box that nobody has ticked, and the privacy policy MUST name the last day on which the list is deleted.
 - REQ-0004-07: With reduced motion, the hand MUST stay still under the pointer.
+- REQ-0004-08: The four cards of the hand that lie face up MUST be one of each colour.
+- REQ-0004-09: The buttons under a card MUST stay in the same place on the screen from card to card, however long its words are.
 
 ## 4. How each one is checked
 
@@ -42,6 +44,8 @@ The names are those of the tests. `test/specs.test.mjs` fails if a requirement h
 | REQ-0004-05 | site: the middle card of the hand is face down and turns by itself |
 | REQ-0004-06 | site: the list for a printed deck is not an order, asks for consent and has an end |
 | REQ-0004-07 | site: the hand stays still when motion is reduced |
+| REQ-0004-08 | site: the hand shows one card of each colour |
+| REQ-0004-09 | site: the buttons under a card do not move with its words |
 
 These tests read the files. How the site looks and behaves in a browser is checked by hand.
 
