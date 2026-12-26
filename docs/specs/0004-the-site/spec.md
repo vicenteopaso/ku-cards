@@ -34,6 +34,7 @@ People should be able to see the deck, learn how to use it and find the files wi
 - REQ-0004-11: Every link MUST have the same underline, which draws itself, and buttons MUST change colour softly. Links inside a text MUST be underlined at rest, and nothing moves with reduced motion.
 - REQ-0004-12: A button MUST copy the prompt that installs the check, the same in both languages, and the visitor MUST be able to read it first.
 - REQ-0004-13: The site MUST say where to report what does not work and how to contribute to the check.
+- REQ-0004-14: The setup MUST have three choices, GitHub, GitLab and any other pipeline, that work with a keyboard, and all of them MUST be on the page without the script.
 
 ## 4. How each one is checked
 
@@ -54,6 +55,7 @@ The names are those of the tests. `test/specs.test.mjs` fails if a requirement h
 | REQ-0004-11 | site: every link has the same underline, and buttons change softly |
 | REQ-0004-12 | site: the install prompt is whole, the same in both languages, and can be read |
 | REQ-0004-13 | site: it says where to report a problem and how to contribute |
+| REQ-0004-14 | site: the setup has three choices, the same in both languages |
 
 These tests read the files. How the site looks and behaves in a browser is checked by hand.
 

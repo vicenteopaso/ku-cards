@@ -5,7 +5,7 @@
 <title>KU Cards</title>
 <meta name="claude:search" content="Sitio de un mazo de cincuenta y dos cartas con preguntas, en cuatro palos y con grandes grabados, para pull requests y revisiones de código. Permite ver el mazo, sacar una carta, aprender a usarlas a mano o con un agente, elegir qué hace un cambio para ver qué cartas le tocan e instalar la GitHub Action que las pregunta.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Cincuenta y dos preguntas para que un agente de código, o cualquiera, diga qué no comprobó. Un mazo de cartas y una GitHub Action que las pregunta.">
+<meta name="description" content="Cincuenta y dos preguntas para que un agente de código, o cualquiera, diga qué no comprobó. Un mazo de cartas y un control para tu pipeline que las pregunta.">
 <link rel="preload" href="fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="alternate" hreflang="en" href="index.html">
 <link rel="alternate" hreflang="es" href="index.es.html">
@@ -297,7 +297,7 @@ Nunca inventes una respuesta.</code></pre></div>
 </style>
 <section class="band alt how" id="gate"><div class="in">
   <h2>Las mismas cartas, preguntadas por tu CI</h2>
-  <p class="lead">KU Cards gate es una GitHub Action. Lee el diff, pregunta las cartas que corresponden y puede frenar la integración hasta que todas tengan respuesta.</p>
+  <p class="lead">KU Cards gate es un control para GitHub, GitLab o cualquier otro pipeline. Lee el diff, pregunta las cartas que corresponden y puede frenar la integración hasta que todas tengan respuesta.</p>
   <div class="slot"><noscript><ol class="steps">
 <li><h3>Lee el diff</h3><p>Línea por línea, con reglas simples. Sin modelo, sin claves y sin servidor nuestro.</p><div class="show code"><pre tabindex="0"><code><span class="dim">package.json</span>
 <span class="add">+ "p-retry": "^6.2.0"</span></code></pre></div></li>
@@ -401,18 +401,25 @@ No revisé quién lo mantiene.</code></pre></div></li>
 .do{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px clamp(24px,4vw,64px);padding:clamp(24px,3vw,40px) 0;border-top:1px solid var(--hair);align-items:start}
 .do:first-of-type{margin-top:clamp(28px,3.4vw,48px)}.do h3{font-size:23px;line-height:1.15;letter-spacing:-.012em}.do p{color:var(--soft);margin-top:10px}
 .do ul{list-style:none;margin:0;padding:0}.do li{padding:10px 0;border-top:1px solid var(--hair);color:var(--soft);line-height:1.5}.do li:first-child{border:0;padding-top:0}.do li b{color:var(--ink);font-weight:var(--strong)}
-.agent .act{justify-content:center}.agent details{margin-top:18px}.agent summary{width:fit-content;min-height:44px;line-height:44px;cursor:pointer}.agent summary::marker{color:var(--soft)}
+.agent .act{justify-content:center}.tabs{display:flex;gap:clamp(20px,3vw,40px);border-top:1px solid var(--hair);padding-top:clamp(20px,2.4vw,32px)}.tabs[hidden]{display:none}
+.tabs button{min-height:44px;padding:6px 0;border:0;border-bottom:2px solid transparent;background:none;color:var(--soft);font:inherit;font-size:19px;cursor:pointer;transition:color .3s,border-color .3s}
+.tabs button:hover{color:var(--ink)}.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:currentColor;font-weight:var(--strong)}
+.panel .where{font-weight:var(--strong);font-size:19px;padding:24px 0 16px}.tabs:not([hidden])~.panel .where{display:none}.panel .do:first-of-type{margin-top:0;border-top:0}
+.ready{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:8px!important}.do .ready li{border:0;padding:8px 0}
+.agent details{margin-top:18px}.agent summary{width:fit-content;min-height:44px;line-height:44px;cursor:pointer}.agent summary::marker{color:var(--soft)}
 .agent .code pre{max-height:min(480px,70vh);overflow:auto;white-space:pre-wrap}.agent .code code{overflow-wrap:anywhere}
 @media(max-width:900px){.do{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band alt setup" id="setup"><div class="in">
   <h2>Dos archivos y una línea</h2>
-  <p class="lead">Empieza en modo <code>advise</code>, que comenta y nunca falla, y pasa a <code>block</code> cuando confíes en él.</p>
+  <p class="lead">Empieza en modo <code>advise</code>, que pregunta y nunca falla, y pasa a <code>block</code> cuando confíes en él.</p>
   <div class="do agent"><div><h3>Deja que tu agente lo instale</h3><p>Un solo prompt se ocupa de todo. Tu agente mira el repositorio, te pregunta cinco cosas, agrega los archivos, revisa su trabajo y abre un pull request para que lo revises. No fusiona nada.</p><p>¿Prefieres hacerlo a mano? Los pasos están más abajo.</p></div>
     <div><button class="act" type="button" data-copy="prompt">Copiar el prompt para tu agente de IA</button><p>Pégalo en Claude Code, Codex, Copilot u otro agente, en el repositorio donde quieres el control. Está en inglés, y tu agente te responderá en tu idioma.</p>
     <details><summary>Leerlo antes</summary><div class="code"><pre tabindex="0"><code id="prompt" lang="en">Install the KU Cards gate in this repository, from the first look to an open pull request.
 
-KU Cards are short questions about what the author of a change does not know. The gate is a GitHub Action, https://github.com/vicenteopaso/ku-cards-gate. It reads each pull request, asks the questions that the diff calls for, and shows the answers to the reviewer. It makes no AI calls and talks only to the GitHub API.
+KU Cards are short questions about what the author of a change does not know. The gate, https://github.com/vicenteopaso/ku-cards-gate, is a check for your pipeline. It reads each pull request, asks the questions that the diff calls for, and shows the answers to the reviewer. It makes no AI calls. On GitHub it is an Action that talks only to the GitHub API. In every other pipeline it is one command that reads the repository with Git and talks to no server.
+
+I say "pull request" for what GitLab calls a merge request.
 
 Work through the steps in order. Talk to me in the language I use with you.
 
@@ -428,11 +435,20 @@ Work through the steps in order. Talk to me in the language I use with you.
 
 Find out, and tell me in a few lines:
 
-- Is this repository on GitHub, and may GitHub Actions run in it? The gate works nowhere else yet. If it cannot run here, stop, and offer to report which tool this repository uses, as in step 9. Do its settings allow actions from other owners? You may not be able to see that. If so, say it.
+- Which of the three setups fits? Look at the remote of the repository and at its pipeline files:
+
+  | Setup | When | Template in the gate |
+  | --- | --- | --- |
+  | **GitHub** | The code is on GitHub and GitHub Actions may run, also when Jenkins or CircleCI builds it | `templates/.github/workflows/ku-cards.yml` |
+  | **GitLab** | There is a `.gitlab-ci.yml`, or the code is on GitLab | `templates/pipelines/gitlab-ci.yml` |
+  | **Any other** | Jenkins, CircleCI, Azure DevOps, Bitbucket, or a tool that can run a command | the file for that tool in `templates/pipelines/` |
+
+- On GitHub: do the settings of the repository allow actions from other owners? You may not be able to see that. If so, say it.
+- On GitLab: do the other jobs run in merge request pipelines? Look for `workflow` and `rules`. It matters in step 4.
 - Which branch is the default one?
-- Is the gate here already? Look for `ku-cards-gate` in `.github/workflows/`. If it is, do not install it twice: compare it with these steps and suggest an update.
-- Which of these files exist: `AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`, a pull request template, `.github/ku-cards.json`? Does `CLAUDE.md` already import `AGENTS.md`?
-- Is there a merge queue? Look for `merge_group` in the workflows.
+- Is the gate here already? Look for `ku-cards-gate` in the pipeline files. If it is, do not install it twice: compare it with these steps and suggest an update.
+- Which of these files exist: `AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`, a pull request template, `.github/ku-cards.json` or `.ku-cards.json`? Does `CLAUDE.md` already import `AGENTS.md`?
+- On GitHub: is there a merge queue? Look for `merge_group` in the workflows.
 - Is the repository public?
 - Which rules does the repository have for branches, commits and pull requests? Follow them.
 
@@ -440,10 +456,10 @@ Find out, and tell me in a few lines:
 
 Give me your recommendation for each. If I say "go", or if you cannot ask me, use the defaults.
 
-1. **Should it block?** Default: no. `advise` comments and never fails the check. `block` fails it while a question is open. Start with the first and change later.
-2. **Keep the answers in a ledger?** Default: yes. Each pull request then adds a small file with its answers to `known-unknowns/`, and that file stays on the default branch. Tell me plainly that everyone who can read the repository can read those answers, for good. In a public repository that is the whole world.
+1. **Should it block?** Default: no. `advise` shows the questions and never fails the check. `block` fails it while a question is open. Start with the first and change later.
+2. **Keep the answers in a ledger?** Default: yes. Each pull request then adds a small file with its answers to `known-unknowns/`, and that file stays on the default branch. Tell me plainly that everyone who can read the repository can read those answers, for good. In a public repository that is the whole world. Only GitHub offers a choice here: elsewhere the gate cannot read descriptions, so the ledger is always on. Say so instead of asking.
 3. **Shuffle the questions?** Default: yes. One question comes every time, KU-14, "What did you assume and never check?". Two others are drawn for each pull request, which are known only once it is open. Without the shuffle, the same three come every time.
-4. **Whose pull requests?** Default: everybody's, except Dependabot's and Renovate's. The other choice is only those with a label such as `agent`.
+4. **Whose pull requests?** Default: everybody's, except Dependabot's and Renovate's. The other choice is only those with a label such as `agent`. Outside GitHub the gate does not know the author, and only GitLab tells it the labels. Elsewhere it is everybody's.
 5. **What should it leave alone?** Suggest paths after looking at the repository, such as `docs/**`. Default: nothing.
 
 ## 3. Get the files of the gate
@@ -458,9 +474,13 @@ git -C "$gate" rev-parse HEAD
 
 Keep the commit that the last command prints. You need it in the next step. If the release or the repository cannot be found, stop and tell me.
 
-## 4. Add the workflow
+## 4. Add it to the pipeline
 
-Create a branch such as `add-ku-cards`. Copy `$gate/templates/.github/workflows/ku-cards.yml` to `.github/workflows/ku-cards.yml`, then change only this:
+Create a branch such as `add-ku-cards`.
+
+### On GitHub
+
+Copy `$gate/templates/.github/workflows/ku-cards.yml` to `.github/workflows/ku-cards.yml`, then change only this:
 
 - Pin the action to the commit, and keep the version beside it: `uses: vicenteopaso/ku-cards-gate@&lt;the commit&gt; # v0.1.0`. A tag can move, a commit cannot.
 - Set `mode` to `advise` or `block`, as I chose.
@@ -468,9 +488,23 @@ Create a branch such as `add-ku-cards`. Copy `$gate/templates/.github/workflows/
 
 Keep both permissions as they are, and add no others: `contents: read` for the settings, and `pull-requests: write` for the comment. It needs no checkout and no secret.
 
+### On GitLab
+
+Add the job from `$gate/templates/pipelines/gitlab-ci.yml` to `.gitlab-ci.yml`, or create that file. Then:
+
+- Set `KU_CARDS_GATE` to the commit from step 3, with `# v0.1.0` beside it, and `--mode` to `advise` or `block`.
+- If the file has its own `stages`, give the job one of them.
+- This job starts a merge request pipeline. If the other jobs run only in branch pipelines, GitLab may look at this small pipeline alone when it decides whether to merge, and a failed test would no longer stop it. Tell me, and suggest the `include` from the comment in the template. It changes when all jobs run, so add it only if I say yes.
+
+### In any other pipeline
+
+Use the file for the tool: `Jenkinsfile`, `circleci-config.yml`, `azure-pipelines.yml` or `bitbucket-pipelines.yml` in `$gate/templates/pipelines/`. Merge it into what is there and change nothing else. Read the comment at its top, because some tools need a setting that only I can change. Set `KU_CARDS_GATE` and `--mode` as for GitLab.
+
+For a tool without a file, write a job that runs for pull requests, has Git and Node.js 24, and brings the whole history and the branch that the change goes into. It runs the same command and passes what the tool knows: `node "$gate/src/cli.mjs" --number 41 --base main --mode advise --report test-results`. The report is JUnit, so publish it if the tool can show test results.
+
 ## 5. Add the settings
 
-Write `.github/ku-cards.json` with what I chose. With all the defaults it is:
+Write `.github/ku-cards.json` with what I chose. Outside GitHub the file is `.ku-cards.json`. With all the defaults it is:
 
 ```json
 {
@@ -488,7 +522,7 @@ Every setting is explained in `$gate/docs/CONFIGURATION.md`. Do not add one that
 
 ## 6. Tell people and agents how to answer
 
-- Copy `$gate/templates/.github/ku-cards.md` to `.github/ku-cards.md`. It says which questions to answer, when and how.
+- Copy `$gate/templates/.github/ku-cards.md` to `.github/ku-cards.md`. It says which questions to answer, when and how. Outside GitHub, copy `$gate/templates/pipelines/ku-cards.md` to `.ku-cards.md` instead, and use that name in the lines below.
 - With the ledger, copy `$gate/templates/known-unknowns/README.md` to `known-unknowns/README.md`.
 - Point the agents to it, in the files they already read. Add to what is there and rewrite nothing:
   - `AGENTS.md` gets the text of `$gate/templates/AGENTS.md`, without its comment. Create the file if the repository has none of these files.
@@ -500,8 +534,8 @@ Every setting is explained in `$gate/docs/CONFIGURATION.md`. Do not add one that
 
 ## 7. Check your work
 
-- The workflow is valid YAML, has exactly those two permissions and names a full commit of 40 characters.
-- The gate accepts the settings. With Node.js 20 or newer, this prints `ok` or says what is wrong:
+- The pipeline file is valid and names a full commit of 40 characters. On GitHub the workflow has exactly those two permissions.
+- The gate accepts the settings. With Node.js 20 or newer, this prints `ok` or says what is wrong. Outside GitHub, end it with `.ku-cards.json`:
 
 ```bash
 node --input-type=module -e '
@@ -517,19 +551,24 @@ node --input-type=module -e '
 - `git status` lists only the files from steps 4 to 6.
 - The formatters and linters of this repository pass on the new files.
 
+- Outside GitHub, try it once before you push. After your commit, this shows the questions in the terminal, with any number and the name of the default branch: `node "$gate/src/cli.mjs" --number 1 --base main --mode advise`.
+
 Then delete the temporary folder.
 
 ## 8. Open the pull request
 
 Commit, push the branch and open a pull request. Say in it what the gate does, what I chose, and which permissions it gets and why.
 
-**Answer the questions in the description this once, also with the ledger.** The gate takes its settings from the default branch, and there are none yet. It will ask KU-14, KU-15 and KU-16, KU-01 because you add an action from another owner, and KU-05 because the workflow may write to pull requests. Use the headings from `.github/ku-cards.md`, and name `vicenteopaso/ku-cards-gate` and `pull-requests: write` in the answers. What you did not check belongs in there, for example that you did not read the source of the gate.
+**On GitHub, answer the questions in the description this once, also with the ledger.** The gate takes its settings from the default branch, and there are none yet. It will ask KU-14, KU-15 and KU-16, KU-01 because you add an action from another owner, and KU-05 because the workflow may write to pull requests. Use the headings from `.github/ku-cards.md`, and name `vicenteopaso/ku-cards-gate` and `pull-requests: write` in the answers. What you did not check belongs in there, for example that you did not read the source of the gate.
 
-Wait for the check called `ku-cards` and read its comment:
+**Everywhere else, answer them in a new file in `known-unknowns/` from the start.** It will ask KU-14, KU-15 and KU-16 too. Run the command from step 7 to see whether your change calls for more.
+
+Wait for the check and read what it says. On GitHub it is called `ku-cards` and writes a comment. Elsewhere it is in the log of the job:
 
 - **A question is open:** correct your answer. The check runs again by itself.
-- **No check at all:** GitHub Actions is off, or the settings do not allow actions from other owners. Tell me which setting to change.
-- **No comment, but a result:** the token may not write, as in a pull request from a fork. The same text is in the summary of the job.
+- **No check at all:** on GitHub, Actions is off, or the settings do not allow actions from other owners. Elsewhere, the tool does not start a pipeline for pull requests yet. Tell me which setting to change.
+- **On GitHub no comment, but a result:** the token may not write, as in a pull request from a fork. The same text is in the summary of the job.
+- **"Could not start":** outside GitHub, the history or the target branch is missing in the clone. The message says which.
 - **"Not checked":** read the reason in the log and tell me.
 
 ## 9. Tell me how it went
@@ -541,10 +580,18 @@ Finish with a short report:
 - What is left for me, in this order:
   1. Review and merge the pull request. The settings count from then on.
   2. Watch it for some pull requests. Those that are already open need an answer as well, in a new file if I chose the ledger.
-  3. When I trust it, set `mode: block` and make the check `ku-cards` required in the branch rules. Without that, a failed check is only a red cross. Offer to prepare the change, and touch the branch rules only if I say so.
-- How to remove it: delete the workflow, `.github/ku-cards.json`, `.github/ku-cards.md` and the lines that point to it. The entries in `known-unknowns/` can stay.
+  3. When I trust it, set the mode to `block` and let the check stop a merge: on GitHub a required check in the branch rules, on GitLab "Pipelines must succeed", elsewhere what the tool calls it. Without that, a failed check is only a red cross. Offer to prepare the change, and touch the branch rules only if I say so.
+- Outside GitHub: whoever can edit the pipeline file can also take the check out in the same pull request. The reviewer has to notice that.
+- How to remove it: delete the workflow or the job, the settings file, the copy of `ku-cards.md` and the lines that point to it. The entries in `known-unknowns/` can stay.
 
 If one of these steps was wrong, unclear or did not work, its makers want to know. Write a short report: the step, what you ran, what came back, and which agent you are. Leave out code, names, paths and everything else that is private in this repository. Show it to me with this link, and send it only if I say yes: https://github.com/vicenteopaso/ku-cards-gate/issues/new/choose</code></pre></div></details></div></div>
+  <div class="tabs" role="tablist" aria-label="Dónde corre tu pipeline" hidden>
+    <button type="button" role="tab" id="tab-github" aria-controls="on-github">GitHub</button>
+    <button type="button" role="tab" id="tab-gitlab" aria-controls="on-gitlab">GitLab</button>
+    <button type="button" role="tab" id="tab-other" aria-controls="on-other">Cualquier otro</button>
+  </div>
+  <div class="panel" id="on-github">
+  <p class="where">GitHub</p>
   <div class="do"><div><h3>Agrega el workflow</h3><p>Guárdalo como <code>.github/workflows/ku-cards.yml</code>. No necesita checkout ni secretos: alcanza con el token de la tarea.</p><p>Más seguro todavía: fija el commit de la versión en lugar de la etiqueta.</p></div>
     <div class="code"><button type="button" data-copy>Copiar</button><pre tabindex="0"><code>name: Known unknowns
 
@@ -573,7 +620,62 @@ jobs:
     <div class="code"><pre tabindex="0"><code>### KU-14
 Di por hecho que la exportación siempre es UTF-8.
 No encontré nada que lo prometa.</code></pre></div></div>
-  <div class="do"><div><h3>Cambia lo que quieras</h3><p>Los ajustes son opcionales y van en <code>.github/ku-cards.json</code>. Este ejemplo apaga una carta, hace obligatoria otra, deja en paz la documentación, controla solo lo que abren los agentes y agrega una carta tuya.</p><p>Están todos en la <a href="https://github.com/vicenteopaso/ku-cards-gate/blob/main/docs/CONFIGURATION.md">guía de configuración</a>, con la lista exacta de <a href="https://github.com/vicenteopaso/ku-cards-gate/blob/main/docs/DETECTION.md">lo que detecta y lo que se le escapa</a>. Las dos están en inglés.</p></div>
+  </div>
+  <div class="panel" id="on-gitlab">
+  <p class="where">GitLab</p>
+  <div class="do"><div><h3>Agrega la tarea</h3><p>Ponla en <code>.gitlab-ci.yml</code>. Las preguntas aparecen en el registro de la tarea y en el informe de pruebas del merge request. No necesita ningún token.</p><p>¿Tus otras tareas también corren en los pipelines de merge request? Si no, lee antes el <a href="https://github.com/vicenteopaso/ku-cards-gate/blob/main/templates/pipelines/gitlab-ci.yml">comentario de la plantilla</a>, en inglés. De lo contrario, GitLab puede mirar solo esta pequeña tarea al decidir si integra.</p></div>
+    <div class="code"><button type="button" data-copy>Copiar</button><pre tabindex="0"><code>ku-cards:
+  image: node:24
+  needs: []
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+  variables:
+    GIT_DEPTH: "0" # the whole history
+    KU_CARDS_GATE: v0.1.0 # better: the commit of the release
+  script:
+    - base="$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
+    - git fetch --quiet origin "+refs/heads/$base:refs/remotes/origin/$base"
+    - gate="$(mktemp -d)/gate"
+    - git clone --quiet https://github.com/vicenteopaso/ku-cards-gate "$gate"
+    - git -C "$gate" checkout --quiet "$KU_CARDS_GATE"
+    - node "$gate/src/cli.mjs" --mode advise --report test-results # "block" fails the job
+  artifacts:
+    when: always
+    paths:
+      - test-results/ku-cards.md
+    reports:
+      junit: test-results/ku-cards.xml</code></pre></div></div>
+  <div class="do"><div><h3>Dales las reglas a tu equipo y a tus agentes</h3><p>Copia <a href="https://github.com/vicenteopaso/ku-cards-gate/blob/main/templates/pipelines/ku-cards.md">ku-cards.md</a> como <code>.ku-cards.md</code>. Dice, en inglés, qué cartas responder, cuándo y cómo. Después dirige a tus agentes a ese archivo.</p></div>
+    <ul>
+      <li><b>Claude Code.</b> Agrega <code>@.ku-cards.md</code> a <code>CLAUDE.md</code>.</li>
+      <li><b>Codex, Copilot y otros que leen <code>AGENTS.md</code>.</b> Agrega: «Antes de abrir o actualizar un pull request, abre <code>.ku-cards.md</code> y síguelo».</li>
+      <li><b>Las respuestas</b> son siempre archivos en <code>known-unknowns/</code>, porque el control no puede ver la descripción.</li>
+    </ul></div>
+  <div class="do"><div><h3>Haz que cuente</h3><p>Pon <code>--mode block</code> y activa «Pipelines must succeed» en los ajustes de merge requests. Quien puede editar el archivo del pipeline también puede quitar el control, así que quien revisa tiene que estar atento.</p></div>
+    <div class="code"><pre tabindex="0"><code>### KU-14
+Di por hecho que la exportación siempre es UTF-8.
+No encontré nada que lo prometa.</code></pre></div></div>
+  </div>
+  <div class="panel" id="on-other">
+  <p class="where">Cualquier otro</p>
+  <div class="do"><div><h3>Ejecuta un comando</h3><p>Funciona en cualquier pipeline con Git y Node.js 24, en un clon con todo el historial. Las preguntas aparecen en el registro y en un informe de pruebas que casi todas las herramientas saben mostrar. No necesita ningún token.</p><p>Casi todas las herramientas dan solas el número y la rama. Estas cuatro tienen una configuración lista para copiar:</p><ul class="ready"><li><a href="https://github.com/vicenteopaso/ku-cards-gate/blob/main/templates/pipelines/Jenkinsfile">Jenkins</a></li><li><a href="https://github.com/vicenteopaso/ku-cards-gate/blob/main/templates/pipelines/circleci-config.yml">CircleCI</a></li><li><a href="https://github.com/vicenteopaso/ku-cards-gate/blob/main/templates/pipelines/azure-pipelines.yml">Azure DevOps</a></li><li><a href="https://github.com/vicenteopaso/ku-cards-gate/blob/main/templates/pipelines/bitbucket-pipelines.yml">Bitbucket</a></li></ul></div>
+    <div class="code"><button type="button" data-copy>Copiar</button><pre tabindex="0"><code>gate="$(mktemp -d)/gate"
+git clone --quiet https://github.com/vicenteopaso/ku-cards-gate "$gate"
+git -C "$gate" checkout --quiet v0.1.0
+node "$gate/src/cli.mjs" --number 41 --base main \
+  --mode advise --report test-results</code></pre></div></div>
+  <div class="do"><div><h3>Dales las reglas a tu equipo y a tus agentes</h3><p>Copia <a href="https://github.com/vicenteopaso/ku-cards-gate/blob/main/templates/pipelines/ku-cards.md">ku-cards.md</a> como <code>.ku-cards.md</code>. Dice, en inglés, qué cartas responder, cuándo y cómo. Después dirige a tus agentes a ese archivo.</p></div>
+    <ul>
+      <li><b>Claude Code.</b> Agrega <code>@.ku-cards.md</code> a <code>CLAUDE.md</code>.</li>
+      <li><b>Codex, Copilot y otros que leen <code>AGENTS.md</code>.</b> Agrega: «Antes de abrir o actualizar un pull request, abre <code>.ku-cards.md</code> y síguelo».</li>
+      <li><b>Las respuestas</b> son siempre archivos en <code>known-unknowns/</code>, porque el control no puede ver la descripción.</li>
+    </ul></div>
+  <div class="do"><div><h3>Haz que cuente</h3><p>Pon <code>--mode block</code> y haz obligatoria la tarea, como lo permita tu herramienta o el sitio donde está tu código. Quien puede editar el archivo del pipeline también puede quitar el control, así que quien revisa tiene que estar atento.</p></div>
+    <div class="code"><pre tabindex="0"><code>### KU-14
+Di por hecho que la exportación siempre es UTF-8.
+No encontré nada que lo prometa.</code></pre></div></div>
+  </div>
+  <div class="do"><div><h3>Cambia lo que quieras</h3><p>Los ajustes son opcionales y van en <code>.github/ku-cards.json</code>, o en <code>.ku-cards.json</code> fuera de GitHub. Este ejemplo apaga una carta, hace obligatoria otra, deja en paz la documentación, controla solo lo que abren los agentes y agrega una carta tuya.</p><p>Están todos en la <a href="https://github.com/vicenteopaso/ku-cards-gate/blob/main/docs/CONFIGURATION.md">guía de configuración</a>, con la lista exacta de <a href="https://github.com/vicenteopaso/ku-cards-gate/blob/main/docs/DETECTION.md">lo que detecta y lo que se le escapa</a>. Las dos están en inglés.</p></div>
     <div class="code"><button type="button" data-copy>Copiar</button><pre tabindex="0"><code>{
   "cards": { "KU-06": "off", "KU-27": "required" },
   "ignore": ["docs/**", "*.md"],
@@ -587,7 +689,7 @@ No encontré nada que lo prometa.</code></pre></div></div>
     }
   ]
 }</code></pre></div></div>
-  <div class="do"><div><h3>Lleva un registro y baraja</h3><p><b>El registro</b> guarda cada respuesta en <code>known-unknowns/</code>, en tu rama principal. El archivo lo agrega quien hace el cambio, así que el control no necesita permiso para escribir.</p><p><b>Al barajar</b>, el control pregunta una carta fija, la que tú elijas, y saca otras dos para cada pull request. Si una recibe «nothing» o «n/a», reparte otra, una sola vez.</p></div>
+  <div class="do"><div><h3>Lleva un registro y baraja</h3><p><b>El registro</b> guarda cada respuesta en <code>known-unknowns/</code>, en tu rama principal. El archivo lo agrega quien hace el cambio, así que el control no necesita permiso para escribir. Fuera de GitHub está siempre activo.</p><p><b>Al barajar</b>, el control pregunta una carta fija, la que tú elijas, y saca otras dos para cada pull request. Si una recibe «nothing» o «n/a», reparte otra, una sola vez.</p></div>
     <div class="code"><button type="button" data-copy>Copiar</button><pre tabindex="0"><code>{
   "ledger": true,
   "shuffle": { "fixed": "KU-14" }
@@ -603,7 +705,7 @@ No encontré nada que lo prometa.</code></pre></div></div>
   <div class="do" id="feedback"><div><h3>Cuéntanos qué no funciona</h3><p>El control es de código abierto y es joven. Si pregunta lo que no debe, se le escapa algo o no se instala, avisarnos es la ayuda más útil.</p></div>
     <ul>
       <li><b>Algo falló o no se entiende.</b> <a href="https://github.com/vicenteopaso/ku-cards-gate/issues/new/choose">Cuéntalo en GitHub</a>. Bastan unas líneas. No incluyas secretos ni código privado.</li>
-      <li><b>Usas otro pipeline.</b> Hoy funciona solo con GitHub Actions. <a href="https://github.com/vicenteopaso/ku-cards-gate/issues/new/choose">Dinos cuál usas</a>, para saber qué construir después.</li>
+      <li><b>No usas GitHub.</b> Probamos el comando, pero no dentro de cada herramienta. <a href="https://github.com/vicenteopaso/ku-cards-gate/issues/new/choose">Cuéntanos cómo te fue</a> con GitLab, Jenkins o la tuya, también si funcionó.</li>
       <li><b>Quieres cambiarlo tú.</b> Los pull requests son bienvenidos, de personas y de agentes. Empieza por la <a href="https://github.com/vicenteopaso/ku-cards-gate/blob/main/CONTRIBUTING.md">guía para colaborar</a>.</li>
     </ul></div>
 </div></section>
@@ -681,7 +783,7 @@ No encontré nada que lo prometa.</code></pre></div></div>
     <div class="repo"><h3>ku-cards</h3><p>El mazo: preguntas, grabados y todo lo que se construye con ellos. Usa las imágenes, imprímelas o lee los datos desde tus propias herramientas.</p>
       <ul><li><a href="https://github.com/vicenteopaso/ku-cards/tree/main/cards"><b>Preguntas </b><span>un archivo de texto cada una</span></a></li><li><a href="https://github.com/vicenteopaso/ku-cards/tree/main/dist"><b>Imágenes </b><span>PNG y SVG</span></a></li><li><a href="https://github.com/vicenteopaso/ku-cards/tree/main/dist/print"><b>Para imprimir </b><span>A4, carta y tamaño póker</span></a></li><li><a href="https://github.com/vicenteopaso/ku-cards/blob/main/dist/cards.json"><b>cards.json </b><span>todo el texto, con descripciones</span></a></li></ul>
       <a class="act" href="https://github.com/vicenteopaso/ku-cards">Abrir ku-cards en GitHub</a></div>
-    <div class="repo b"><h3>ku-cards-gate</h3><p>La GitHub Action que elige las cartas de cada pull request y compara las respuestas con el diff.</p>
+    <div class="repo b"><h3>ku-cards-gate</h3><p>El control que elige las cartas de cada pull request y compara las respuestas con el diff.</p>
       <ul><li><a href="https://github.com/vicenteopaso/ku-cards-gate/tree/main/templates"><b>Plantillas </b><span>los archivos para copiar</span></a></li><li><a href="https://github.com/vicenteopaso/ku-cards-gate/blob/main/docs/CONFIGURATION.md"><b>Configuración </b><span>todos los ajustes</span></a></li><li><a href="https://github.com/vicenteopaso/ku-cards-gate/blob/main/docs/DETECTION.md"><b>Detección </b><span>qué encuentra y qué no</span></a></li><li><a href="https://github.com/vicenteopaso/ku-cards-gate/tree/main/examples"><b>Ejemplos </b><span>un comentario aprobado y uno bloqueado</span></a></li></ul>
       <a class="act" href="https://github.com/vicenteopaso/ku-cards-gate">Abrir ku-cards-gate en GitHub</a></div>
   </div>
@@ -834,6 +936,33 @@ dialog::backdrop{background:#08060Be0}
     ask();
   });
   ask();
+  // One setup at a time. Without this script, all three are on the page, one after the other
+  const tabs = [...document.querySelectorAll(".tabs [role=tab]")];
+  const pick = (tab) => {
+    for (const t of tabs) {
+      const on = t === tab;
+      t.setAttribute("aria-selected", on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    }
+  };
+  tabs.forEach((t, i) => {
+    const panel = document.getElementById(t.getAttribute("aria-controls"));
+    panel.setAttribute("role", "tabpanel");
+    panel.setAttribute("aria-labelledby", t.id);
+    t.onclick = () => pick(t);
+    t.onkeydown = (e) => {
+      const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      const next = tabs[(to + tabs.length) % tabs.length];
+      pick(next);
+      next.focus();
+    };
+  });
+  tabs[0].parentNode.hidden = false;
+  pick(tabs[0]);
+
   document.querySelectorAll("[data-copy]").forEach((b) => {
     const [label, from] = [b.textContent, b.dataset.copy];
     const code = from ? document.getElementById(from) : b.parentNode.querySelector("code");

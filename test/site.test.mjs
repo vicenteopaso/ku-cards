@@ -151,3 +151,21 @@ test("site: it says where to report a problem and how to contribute", () => {
     assert.ok(part.includes(`"${gate}/blob/main/CONTRIBUTING.md"`), page);
   }
 });
+
+test("site: the setup has three choices, the same in both languages", () => {
+  const codes = ["index.html", "index.es.html"].map((page) => {
+    const html = read(page);
+    const tabs = [...html.matchAll(/role="tab" id="[\w-]+" aria-controls="([\w-]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(tabs, ["on-github", "on-gitlab", "on-other"], page);
+    // hidden only by the script, so that all three are there without it
+    assert.match(html, /<div class="tabs" role="tablist" aria-label="[^"]+" hidden>/, page);
+    return tabs.map((id) => {
+      const panel = html.split(`<div class="panel" id="${id}">`)[1];
+      assert.ok(panel, `${page}: ${id}`);
+      const code = panel.match(/<code>([^<]*ku-cards-gate[^<]*)<\/code><\/pre>/)[1];
+      assert.match(code, /v0\.1\.0/, `${page}: ${id}`);
+      return code;
+    });
+  });
+  assert.deepEqual(codes[0], codes[1]);
+});
