@@ -53,6 +53,5 @@ These tests read the files. How the site looks and behaves in a browser is check
 
 ## 6. Open questions
 
-- Where the public site will live. The privacy policy leaves a place for the name of the host.
-- What will take the entries of the list there. Until something does, the form says that nothing was saved.
+- The name of the host, which the privacy policy leaves a place for. Where the site runs and what takes the entries is in [SPEC-0005](../0005-the-server/spec.md).
 - `LICENSE.md` does not name `site/`. The owner has to decide.

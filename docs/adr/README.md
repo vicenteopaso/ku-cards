@@ -13,3 +13,4 @@ Short notes on choices that someone may otherwise undo by accident. To change a 
 | [0007](./0007-adopt-the-sdd-template.md) | Adopt the SDD template, in a small form | Proposed |
 | [0008](./0008-close-up-cards.md) | Close-up cards in one modern typeface | Accepted |
 | [0009](./0009-keep-the-site-here.md) | Keep the site in this repository, as plain files | Proposed |
+| [0010](./0010-a-small-server-behind-a-tunnel.md) | Run the site from here, behind a Cloudflare Tunnel | Proposed |

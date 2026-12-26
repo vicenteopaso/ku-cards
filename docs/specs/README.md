@@ -16,5 +16,6 @@ To start one, copy [`_template/`](./_template/spec.md) to `NNNN-short-name/`, ta
 | 0002 | [The pictures](./0002-the-pictures/spec.md) | draft |
 | 0003 | [The published files](./0003-the-files/spec.md) | draft |
 | 0004 | [The site](./0004-the-site/spec.md) | draft |
+| 0005 | [The server and its list](./0005-the-server/spec.md) | draft |
 
 `draft`, `approved` (ready to build), `implemented`, or `superseded` by a later one. These four describe what exists already and stay `draft` until the owner has reviewed them.

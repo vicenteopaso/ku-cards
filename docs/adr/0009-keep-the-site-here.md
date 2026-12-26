@@ -11,7 +11,7 @@ The site shows the deck, its masks and its text in two languages. It was made as
 - The site lives in `site/`, as HTML, CSS, a few small scripts and pictures. There is no build step and no new dependency.
 - The pictures are WebP files, 680 px wide, made from the same shapes as `dist/`. They are committed, because nothing in the build can write WebP.
 - `test/site.test.mjs` compares the English text, the masks and the list of files with the deck, so a changed card makes a stale site fail.
-- `dist/` stays what it was. The site is not part of the published files, and it is not deployed from here.
+- `dist/` stays what it was. The site is not part of the published files, and it is not deployed from here ([ADR-0010](./0010-a-small-server-behind-a-tunnel.md) changes that).
 
 ## Alternatives
 

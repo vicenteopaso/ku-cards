@@ -1,0 +1,5 @@
+# What the tunnel leads to: the site, and nothing else on the server.
+# Which domain uses the tunnel is a DNS record at Cloudflare.
+credentials-file: /run/secrets/tunnel
+ingress:
+  - service: http://site:3000

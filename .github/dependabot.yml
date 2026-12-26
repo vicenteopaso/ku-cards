@@ -11,3 +11,12 @@ updates:
     commit-message: { prefix: ci }
     groups:
       actions: { patterns: ["*"] }
+  # Node and cloudflared, for the server in deploy/.
+  - package-ecosystem: docker
+    directory: /deploy
+    schedule: { interval: weekly }
+    commit-message: { prefix: chore }
+  - package-ecosystem: docker-compose
+    directory: /deploy
+    schedule: { interval: weekly }
+    commit-message: { prefix: chore }

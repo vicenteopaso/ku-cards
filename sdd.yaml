@@ -78,6 +78,10 @@ standards:
         paths: ["site"]
         may-import: []
         rules: "Plain files, no build step. test/site.test.mjs compares them with the deck (ADR-0009)."
+      server:
+        paths: ["server", "deploy"]
+        may-import: []
+        rules: "Shows site/ and keeps the list. Only what comes with Node (ADR-0010)."
     prohibited:
       - editing dist/ or plates/ by hand
       - naming a card by its number in code

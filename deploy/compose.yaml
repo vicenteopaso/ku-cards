@@ -1,0 +1,83 @@
+# The site and its tunnel. No port of the server is opened: cloudflared connects
+# out to Cloudflare, and visitors only ever reach Cloudflare (ADR-0010).
+#
+#   docker compose -f deploy/compose.yaml up -d --build
+#
+# The values come from deploy/.env, which is never committed. Follow
+# deploy/README.md the first time, and run deploy/check.sh after every change.
+name: kucards
+
+x-locked: &locked
+  restart: unless-stopped
+  runtime: ${CONTAINER_RUNTIME:-runc} # runsc puts gVisor between the site and the kernel
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ['no-new-privileges:true']
+  pids_limit: 64
+  cpus: 0.5
+  logging: { driver: local, options: { max-size: 5m, max-file: '3' } }
+
+services:
+  site:
+    <<: *locked
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    environment:
+      BEHIND_CLOUDFLARE: '1' # the tunnel is the only way in
+      HOSTING_PROVIDER: ${HOSTING_PROVIDER:?}
+    volumes: ['list:/data']
+    tmpfs: ['/tmp:size=40m,mode=1777,noexec,nosuid,nodev'] # a backup passes through it
+    mem_limit: 256m
+    memswap_limit: 256m
+    networks:
+      inside: { ipv4_address: 10.171.8.2 }
+
+  tunnel:
+    <<: *locked
+    image: cloudflare/cloudflared:2026.12.2@sha256:1984c699f48667554b8249e4f4953bf3d217ec20a9f6974a3770fb79712087e4
+    user: 65532:65532
+    depends_on:
+      site: { condition: service_healthy }
+    command:
+      - tunnel
+      - --no-autoupdate
+      - --metrics=127.0.0.1:20241
+      - --config=/etc/cloudflared/tunnel.yaml
+      - run
+      - ${TUNNEL_ID:?}
+    volumes:
+      - ./tunnel.yaml:/etc/cloudflared/tunnel.yaml:ro
+      # Docker's own name server does not answer inside gVisor, so this names
+      # Cloudflare's, the only one that deploy/firewall.sh allows.
+      - ./resolv.conf:/etc/resolv.conf:ro
+    extra_hosts: ['site:10.171.8.2']
+    secrets: [tunnel]
+    healthcheck:
+      test: [CMD, cloudflared, tunnel, '--metrics=127.0.0.1:20241', ready]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+    mem_limit: 128m
+    memswap_limit: 128m
+    networks: [inside, outside]
+
+networks:
+  # The site is only here. There is no way out of it, not even to the server itself.
+  inside:
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+    ipam: { config: [{ subnet: 10.171.8.0/29 }] }
+  # Only the tunnel is here. deploy/firewall.sh lets it reach Cloudflare and nothing else.
+  outside:
+    driver_opts:
+      com.docker.network.bridge.name: br-kucards-out
+
+volumes:
+  list:
+
+secrets:
+  # Lets its holder run this one tunnel. It cannot change DNS or the account.
+  tunnel:
+    file: ${TUNNEL_CREDENTIALS:-/etc/ku-cards/tunnel.json}

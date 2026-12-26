@@ -1,0 +1,14 @@
+# Sets the rules before Docker starts the containers. See deploy/README.md.
+[Unit]
+Description=KU Cards, what the tunnel may reach
+After=ufw.service firewalld.service
+Before=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/ku-cards-firewall
+ExecStop=/usr/local/sbin/ku-cards-firewall remove
+
+[Install]
+WantedBy=multi-user.target docker.service

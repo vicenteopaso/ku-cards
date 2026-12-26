@@ -1,10 +1,10 @@
 // The list of people who would like a printed deck.
 //
-// Nothing takes the entries on a public site yet. In the private page on claude.ai they go to
-// the page's own database, which only its owner can read. Anywhere else the form says that
-// nothing was saved.
+// The server in server/ takes the entries. In the private page on claude.ai they go to the
+// page's own database, which only its owner can read. Where there is neither, the form says
+// that nothing was saved.
 {
-  const VERSION = "2026-12-25"; // of the text beside the box. Change it when that text changes
+  const VERSION = "2026-12-26"; // of the text beside the box. Change it when that text changes
   const WAIT = 10_000;
   const lang = document.documentElement.lang === "es" ? "es" : "en";
   const T = {
@@ -46,9 +46,26 @@
     return Array.from(new Uint8Array(bytes), (b) => b.toString(16).padStart(2, "0")).join("").slice(0, 40);
   };
 
+  /** To the server that sent the page. A plain host of files has nothing at this address. */
+  const send = async (address) => {
+    try {
+      const answer = await inTime(
+        fetch("api/printed", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: address, lang, agree: true, version: VERSION }),
+        }),
+      );
+      if ([404, 405, 501].includes(answer.status)) return "none";
+      return answer.ok && (await answer.json()).ok === true ? "yes" : "no";
+    } catch {
+      return "no";
+    }
+  };
+
   const save = async (address) => {
     const db = await open;
-    if (!db) return "none";
+    if (!db) return send(address);
     try {
       const entry = db.doc(`printed/${await place(address)}`);
       if (!(await inTime(entry.get())).exists)
