@@ -8,10 +8,16 @@ import { Resvg } from "@resvg/resvg-js";
 import { backShapes, cardShapes } from "./card.mjs";
 import { loadDeck } from "./deck.mjs";
 import { homePdf, SHEETS, shopPdf, spotPdf } from "./print.mjs";
-import { cardSvg } from "./svg.mjs";
+import { cardSvg, printSvg } from "./svg.mjs";
 import { CARD } from "./theme.mjs";
 
 export const PNG = 600; // shown at 300 px on a sharp screen
+
+/**
+ * Online card printers take one picture per card. This is 2.75 x 3.75 inches at 600 dpi:
+ * a card of 2.5 x 3.5 inches with an eighth of an inch of bleed on each side.
+ */
+export const PRINT_PNG = [1650, 2250];
 
 const png = (svg, width) =>
   new Resvg(svg, { fitTo: { mode: "width", value: width }, font: { loadSystemFonts: false } }).render().asPng();
@@ -69,7 +75,7 @@ const overviewSvg = (pictures) => {
 export const build = (out) => {
   const deck = loadDeck();
   rmSync(out, { recursive: true, force: true });
-  for (const d of ["svg", "png", "print"]) mkdirSync(join(out, d), { recursive: true });
+  for (const d of ["svg", "png", "print/png"]) mkdirSync(join(out, d), { recursive: true });
   const write = (name, data) => writeFileSync(join(out, name), data);
 
   const fronts = deck.cards.map((card) => ({ card, shapes: cardShapes(deck, card) }));
@@ -89,6 +95,9 @@ export const build = (out) => {
   write("overview.png", png(overviewSvg(pictures.slice(0, -1)), 2600));
 
   const shapes = fronts.map((f) => f.shapes);
+  [...fronts, { card: { id: "back" }, shapes: back }].forEach(({ card, shapes }) =>
+    write(`print/png/${card.id}.png`, png(printSvg(PRINT_PNG, shapes), PRINT_PNG[0])),
+  );
   const slug = deck.name.toLowerCase().replace(/ /g, "-");
   write(`print/${slug}-poker-63x88-bleed-3mm.pdf`, shopPdf(deck, shapes, back));
   write(`print/${slug}-poker-63x88-spot-mask.pdf`, spotPdf(deck, shapes, back));
