@@ -100,11 +100,12 @@ function deal(sets, reviews, random = Math.random) {
   const steps = take(delta);
   const changes = [take(delta), take(delta)];
   const fan = [take(delta), take(ring), take(speech), take(moon)];
-  fan.push(take(ring, speech, moon));
   for (let i = fan.length - 1; i > 0; i -= 1) {
     const j = Math.floor(random() * (i + 1));
     [fan[i], fan[j]] = [fan[j], fan[i]];
   }
+  // The middle card lies face down. The four that show are one of each colour.
+  fan.splice(2, 0, take(ring, speech, moon));
   const ways = [take(delta), take(speech), take(moon), take(ring, speech, moon)];
   return { review, steps, changes, fan, ways, anatomy: take(ring, speech, moon, delta), print: take(ring, speech, moon, delta) };
 }
@@ -541,29 +542,40 @@ No encontré nada que lo prometa.</code></pre></div></div>
 <style>
 dialog{border:0;padding:0;margin:auto;color:var(--ink);background:var(--band,var(--night));width:min(1080px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border-radius:10px;overflow:auto;box-shadow:0 40px 120px #000}
 dialog::backdrop{background:#08060Be0}
-.sheet{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,3.4vw,52px);padding:clamp(18px,3vw,44px);align-items:center}
-.turn{position:relative;perspective:1600px}.turn div{position:relative;transform-style:preserve-3d;aspect-ratio:630/880;transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+/* Previous, Next and Draw another stay where they are, whatever the card says: the picture alone
+   sets the height, the text scrolls in what is left, and the buttons sit on the bottom line. */
+#look{--pad:clamp(18px,3vw,44px)}
+.txt{display:flex;flex-direction:column;height:0;min-height:100%}.say{flex:1;min-height:0;overflow:auto}
+.sheet{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,3.4vw,52px);padding:var(--pad);align-items:center}
+.turn{position:relative;perspective:1600px;width:min(100%,calc((100dvh - 24px - 2*var(--pad))*630/880));margin-inline:auto}.turn div{position:relative;transform-style:preserve-3d;aspect-ratio:630/880;transition:transform .9s cubic-bezier(.3,.7,.2,1)}
 .turn .card{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}.turn .card+.card{transform:rotateY(180deg)}
 .turn.over div{transform:rotateY(180deg)}.turn.still div{transition:none}
 /* The whole card is the button. It lies over the pictures, so that it does not turn away with them. */
 .flip{position:absolute;inset:0;width:100%;border-radius:4.8%/3.4%}
 /* A card that is dealt face down keeps its words to itself until it turns. */
-.txt{transition:opacity .5s .35s,visibility 0s .35s}.dealt .txt{opacity:0;visibility:hidden;transition:none}
+.say{transition:opacity .5s .35s,visibility 0s .35s}.dealt .say{opacity:0;visibility:hidden;transition:none}
 .sheet h2{font-size:clamp(26px,2.8vw,38px);color:var(--line)}
 .sheet .kind{color:var(--line);font-weight:500;font-size:15px;margin-bottom:12px}
 .sheet h3{font:var(--strong) 15px/1.4 "Host Grotesk",system-ui,sans-serif;margin:20px 0 4px;color:var(--line)}
-.sheet .txt p{font-size:16px}.nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.nav .act{padding:0 18px;min-height:44px;border-color:var(--line);font-size:15px}
+.sheet .txt p{font-size:16px}.nav{display:flex;gap:10px;padding-top:20px}.nav .act{padding:0 18px;min-height:44px;border-color:var(--line);font-size:15px}
 .x{position:absolute;top:10px;right:10px;width:44px;height:44px;z-index:2;font-size:26px;line-height:1;color:var(--line)}
 .nav .act:hover{background:var(--line);color:var(--band)}
-@media(max-width:720px){.sheet{grid-template-columns:minmax(0,1fr)}.turn{width:min(64vw,280px);margin-inline:auto}}
+@media(max-width:720px),(max-width:900px) and (orientation:portrait){
+#look{height:min(860px,calc(100dvh - 24px))}
+.sheet{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;align-items:stretch;min-height:100%;padding-bottom:0}.turn{width:min(64vw,280px)}
+.txt{height:auto;min-height:0}.say{overflow:visible}
+.nav{position:sticky;bottom:0;padding:14px 0 var(--pad);background:var(--band,var(--night))}.nav .act{flex:1 1 auto;justify-content:center;text-align:center;padding:0 8px}
+}
 </style>
 <dialog id="look" aria-labelledby="lq"><button class="x" id="shut" type="button" aria-label="Cerrar">×</button><div class="sheet">
   <div class="turn" id="turn"><div><span class="card"><img id="lp" src="cards/back.webp" width="600" height="838" alt="" loading="lazy"></span><span class="card"><img src="cards/back.webp" width="600" height="838" alt=""></span></div><button class="flip" id="flip" type="button" aria-label="Dale la vuelta a la carta"></button></div>
-  <div class="txt" aria-live="polite">
+  <div class="txt">
+    <div class="say" id="say" aria-live="polite">
     <p class="kind" id="lk"></p><h2 id="lq"></h2>
     <h3>Por qué importa</h3><p id="lw"></p>
     <h3>Una buena respuesta</h3><p id="lg"></p>
     <h3>Una respuesta débil</h3><p id="lb"></p>
+    </div>
     <div class="nav"><button class="act" id="prev" type="button">Anterior</button><button class="act" id="next" type="button">Siguiente</button><button class="act" id="again" type="button">Saca otra</button></div>
   </div>
 </div></dialog>
@@ -605,6 +617,9 @@ dialog::backdrop{background:#08060Be0}
     look.classList.toggle("dealt", how === "down");
     if (!look.open) look.showModal();
     look.scrollTop = 0;
+    $("say").scrollTop = 0;
+    // Where the words need scrolling, the keyboard has to reach them.
+    $("say").tabIndex = $("say").scrollHeight > $("say").clientHeight ? 0 : -1;
     void turn.offsetWidth;
     turn.classList.remove("still");
     if (how === "drawn") face();

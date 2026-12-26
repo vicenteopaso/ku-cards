@@ -81,3 +81,29 @@ test("site: the hand stays still when motion is reduced", () => {
   for (const page of ["index.html", "index.es.html"])
     assert.match(read(page), /@media\(prefers-reduced-motion:reduce\)\{\.fan \.card,[^}]*--up:0px!important;--aside:0deg!important/, page);
 });
+
+test("site: the hand shows one card of each colour", () => {
+  for (const page of ["index.html", "index.es.html"]) {
+    const text = read(page);
+    const source = text.match(/^function deal\([\s\S]*?^\}$/m)[0];
+    const [, reviews] = JSON.parse(text.match(/^const \[sets, reviews\] = (\[.*\]);$/m)[1]);
+    const deal = new Function(`return ${source}`)();
+    const suit = new Map(cardsOf(page).map(([id, , name]) => [Number(id.slice(3)), name]));
+    for (let i = 0; i < 500; i += 1) {
+      const { fan } = deal([], reviews);
+      assert.equal(new Set(fan).size, 5, page);
+      const shown = fan.filter((_, at) => at !== 2).map((n) => suit.get(n));
+      assert.deepEqual(shown.sort(), ["delta", "moon", "ring", "speech"], page);
+    }
+  }
+});
+
+test("site: the buttons under a card do not move with its words", () => {
+  for (const page of ["index.html", "index.es.html"]) {
+    const text = read(page);
+    // the words scroll inside a part of their own, and the buttons come after it
+    assert.match(text, /<div class="say" id="say"[^>]*>(?:(?!<div)[\s\S])*?<\/div>\s*<div class="nav">/, page);
+    assert.match(text, /\.txt\{[^}]*height:0;min-height:100%\}\.say\{flex:1;min-height:0;overflow:auto\}/, page);
+    assert.match(text, /\.nav\{position:sticky;bottom:0;/, page);
+  }
+});
