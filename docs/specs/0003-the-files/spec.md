@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | draft: built and tested, waiting for the owner's review |
+| Status | implemented |
 | Owner | @vicenteopaso |
 | Created | 2026-12-25 |
 | Related | ADR-0002 |

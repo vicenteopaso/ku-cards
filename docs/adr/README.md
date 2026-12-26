@@ -1,6 +1,6 @@
 # Architecture decision records
 
-Short notes on choices that someone may otherwise undo by accident. To change a decision, add a new record that replaces the old one.
+Short notes on choices that someone may otherwise undo by accident. To change a decision, add a new record that replaces the old one. Start from the [template](./0000-adr-template.md) and take the next free number. What each status means is in the [SDD guide](../SDD_GUIDE.md#decision-records).
 
 | ADR | Title | Status |
 | --- | --- | --- |
@@ -10,5 +10,7 @@ Short notes on choices that someone may otherwise undo by accident. To change a 
 | [0004](./0004-white-means-unknown.md) | White means unknown | Accepted |
 | [0005](./0005-engrave-from-models.md) | Engrave the pictures from models | Accepted |
 | [0006](./0006-a-full-deck.md) | A full deck of fifty-two | Accepted |
-| [0007](./0007-adopt-the-sdd-template.md) | Adopt the SDD template, in a small form | Proposed |
+| [0007](./0007-adopt-the-sdd-template.md) | Adopt the SDD template, in a small form | Superseded by 0009 |
 | [0008](./0008-close-up-cards.md) | Close-up cards in one modern typeface | Accepted |
+| [0009](./0009-adopt-the-rest-of-the-template.md) | Adopt the rest of the template, where it fits | Accepted |
+| [0010](./0010-three-repositories.md) | Three repositories: the cards, the check and the site | Accepted |

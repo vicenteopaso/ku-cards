@@ -22,14 +22,14 @@ constitution:
     CONSTITUTION-01: [review, ci:pr-template-check]
     CONSTITUTION-02: [review, ci:pr-template-check]
     CONSTITUTION-03: [ci:sdd-check, script:check-sdd-refs]
-    CONSTITUTION-04: [ci:verify, review]
+    CONSTITUTION-04: [ci:verify, review] # verify runs the linter
     CONSTITUTION-07: [codeowners, review]
     CONSTITUTION-08: [codeowners, review]
     CONSTITUTION-09: [hook, ci:audit-secrets]
     CONSTITUTION-10: [ci:verify]
     CONSTITUTION-11: [ci:verify, review]
     CONSTITUTION-12: [ci:verify, review]
-    CONSTITUTION-13: [ci:verify, review]
+    CONSTITUTION-13: [ci:verify, ci:test-coverage-check, review]
     CONSTITUTION-14: [codeowners, review]
     CONSTITUTION-16: [ci:sdd-check, ci:verify, review]
     CONSTITUTION-17: [codeowners, review]
@@ -46,7 +46,7 @@ stack:
   package-manager: npm
   framework: none
   language: javascript-esm
-  dependencies: ["@resvg/resvg-js", "opentype.js"] # pinned, used by the build only
+  dependencies: ["@resvg/resvg-js", "opentype.js"] # pinned, used by the build only. The others are for checks
   testing: node-test
   distribution: git-tag # files are linked and downloaded at a tag
   reference-platform: linux-x64 # dist/ is compared byte for byte there (ADR-0002)
@@ -54,7 +54,7 @@ stack:
 standards:
   coding:
     languages: [js]
-    linting: none # ADR-0007: a small build, covered by tests and by comparing its output
+    linting: eslint # eslint.config.mjs. It also keeps the layers apart (ADR-0009)
   architecture:
     patterns:
       - one-text-file-per-card
@@ -67,7 +67,7 @@ standards:
         rules: "Text only. One key: value per line."
       engrave:
         paths: ["engrave"]
-        may-import: [build] # only the size of the picture, from src/layout.mjs
+        may-import: []
         rules: "Turns models of objects into plates/. Slow, and run by hand after a model changes."
       build:
         paths: ["src"]
@@ -83,7 +83,8 @@ accessibility:
   targets: [wcag-2.1-aa, contrast-7-to-1-on-cards]
   checks:
     manual: [read-the-alt-text-without-the-picture, look-at-the-card-at-300-px]
-    automated: ["npm test (contrast, alt text, suits that differ in shape and not only in colour)"]
+    automated:
+      - "npm test (contrast, alt text, suits that differ in shape and not only in colour)"
 
 security:
   secrets-management:
@@ -95,17 +96,24 @@ devex:
   commands:
     build: npm run build
     engrave: npm run engrave
+    lint: npm run lint
     test: npm test
+    coverage: npm run coverage
     check-generated: npm run check
     check-docs: npm run check:docs
     verify: npm run verify
   ci:
     # Names of the jobs in .github/workflows. Make them required in the branch rules.
     required-checks:
-      - verify # tests, and dist/ compared with a fresh build
+      - verify # lint, tests with coverage, and dist/ compared with a fresh build
+      - test-coverage-check # changed code comes with a changed test
       - sdd-check # sdd.yaml, traceability, links, versions
       - audit-secrets
       - pr-template-check # title, sections, ADR link when required
+    coverage-thresholds: # package.json, script "coverage"
+      lines: 90
+      functions: 90
+      branches: 85
   pr:
     template: .github/PULL_REQUEST_TEMPLATE.md
     title-format: "type: summary  (feat|fix|chore|docs|refactor|test|perf|ci)"
@@ -120,6 +128,7 @@ specs:
 adr:
   directory: docs/adr
   statuses: [proposed, accepted, deprecated, superseded]
+  template: docs/adr/0000-adr-template.md
 
 ai-governance:
   entry-points: [AGENTS.md, CLAUDE.md, .github/copilot-instructions.md]
@@ -128,6 +137,7 @@ ai-governance:
     - ./sdd.yaml
     - ./docs/specs/README.md
     - ./docs/adr/README.md
+    - ./docs/README.md
     - ./CONTRIBUTING.md
   autonomy:
     autonomous:

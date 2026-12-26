@@ -14,7 +14,7 @@ npm run verify
 
 ## How a change starts
 
-Typos and sharper wording: open a pull request. A different question, a new picture or a new file starts with a [spec](./docs/specs/README.md). The rules that hold for every change are in the [constitution](./docs/CONSTITUTION.md). Agents start with [AGENTS.md](./AGENTS.md).
+Typos and sharper wording: open a pull request. A different question, a new picture or a new file starts with a [spec](./docs/specs/README.md), as the [SDD guide](./docs/SDD_GUIDE.md) explains. The rules that hold for every change are in the [constitution](./docs/CONSTITUTION.md). Agents start with [AGENTS.md](./AGENTS.md).
 
 Work on a branch. The title of a pull request looks like `fix: shorten the question on KU-22`, and CI checks that the sections of the template are there.
 
@@ -44,9 +44,7 @@ Each object is a model in `engrave/objects/`, and its unknown part is marked `ga
 
 ## Release
 
-1. Set the version in `deck.json` and `package.json`, and describe it in `CHANGELOG.md`.
-2. Run `npm run build` and `npm run verify`, then merge.
-3. Tag the merge commit `vX.Y.Z`. Never move a tag: pull request comments link to pictures at a tag.
+The owner makes them. [Releases](./docs/RELEASE_PROCESS.md) has the steps.
 
 ## Licence of contributions
 

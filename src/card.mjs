@@ -8,7 +8,6 @@ import { HEAD, question } from "./layout.mjs";
 import { measure, outline } from "./type.mjs";
 
 const { width: W, height: H, bleed: B, margin: M } = CARD;
-const BLEED = { x0: -B, y0: -B, x1: W + B, y1: H + B };
 const ground = (fill) => ({ path: rect(-B, -B, W + 2 * B, H + 2 * B), fill });
 
 /**

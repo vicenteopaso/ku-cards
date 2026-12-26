@@ -1,6 +1,6 @@
 # ADR-0007: Adopt the SDD template, in a small form
 
-**Status:** Proposed
+**Status:** Superseded by [ADR-0009](./0009-adopt-the-rest-of-the-template.md)
 
 ## Context
 
