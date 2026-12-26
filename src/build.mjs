@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { Resvg } from "@resvg/resvg-js";
 import { backShapes, cardShapes } from "./card.mjs";
 import { loadDeck } from "./deck.mjs";
+import { iconSvg, logo, smallLogo } from "./logo.mjs";
 import { homePdf, SHEETS, shopPdf, spotPdf } from "./print.mjs";
 import { cardSvg, printSvg } from "./svg.mjs";
 import { CARD } from "./theme.mjs";
@@ -75,7 +76,7 @@ const overviewSvg = (pictures) => {
 export const build = (out) => {
   const deck = loadDeck();
   rmSync(out, { recursive: true, force: true });
-  for (const d of ["svg", "png", "print/png"]) mkdirSync(join(out, d), { recursive: true });
+  for (const d of ["svg", "png", "print/png", "logo"]) mkdirSync(join(out, d), { recursive: true });
   const write = (name, data) => writeFileSync(join(out, name), data);
 
   const fronts = deck.cards.map((card) => ({ card, shapes: cardShapes(deck, card) }));
@@ -93,6 +94,12 @@ export const build = (out) => {
     write(`png/${name}.png`, png(svg, PNG));
   }
   write("overview.png", png(overviewSvg(pictures.slice(0, -1)), 2600));
+
+  const icon = iconSvg(logo(0.92), { gap: 1.2, corner: 22 });
+  write("logo/icon.svg", icon);
+  write("logo/icon-512.png", png(icon, 512));
+  write("logo/icon-square-180.png", png(iconSvg(logo(0.84), { gap: 1.2, corner: 0 }), 180));
+  write("logo/favicon.svg", iconSvg(smallLogo(0.98), { gap: 2.2, corner: 20 }));
 
   const shapes = fronts.map((f) => f.shapes);
   [...fronts, { card: { id: "back" }, shapes: back }].forEach(({ card, shapes }) =>

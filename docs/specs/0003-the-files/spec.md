@@ -28,6 +28,7 @@ People take the cards without installing anything: a picture for a page, a sheet
 - REQ-0003-05: The print shop file MUST have fifty-two fronts and a back, at 63 x 88 mm with 3 mm bleed.
 - REQ-0003-06: Home sheets MUST fit A4 and US Letter at full size, and no card may have a blank back.
 - REQ-0003-07: There MUST be one picture of each front and of the back for online card printers, 1650 x 2250 pixels, with colour past the cut and no round corners.
+- REQ-0003-08: The logo MUST be the flower on the back of the cards, with one white petal and nothing else white, as SVG and PNG. For a browser tab there MUST be one with fewer petals.
 
 ## 4. How each one is checked
 
@@ -42,6 +43,7 @@ The names are those of the tests. `test/specs.test.mjs` fails if a requirement h
 | REQ-0003-05 | print shop file: 53 pages, 63 x 88 mm trim, 3 mm bleed on each side<br>colour reaches the full bleed on every side, front and back |
 | REQ-0003-06 | home sheets: right paper size, cards at full size, inside the printable area<br>home sheets: every sheet has nine backs, also the last one, so no card has a blank back |
 | REQ-0003-07 | pictures for online printers: every front and the back, at the promised size<br>pictures for online printers: solid colour in all four corners, past the cut |
+| REQ-0003-08 | logo: a petal for each card, a ring for each suit, and one white petal<br>logo: the pictures have the promised size |
 
 ## 5. Cross-cutting concerns
 
