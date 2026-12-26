@@ -129,3 +129,16 @@ test("site: every link has the same underline, and buttons change softly", () =>
     assert.ok((read(name).match(/text-decoration(?!:none)/g) ?? []).length <= (name === "site.css" ? 1 : 0), name);
   }
 });
+
+test("site: the install prompt is whole, the same in both languages, and can be read", () => {
+  const prompts = ["index.html", "index.es.html"].map((page) => {
+    const part = read(page).match(/<div class="do agent">[\s\S]*?<\/details>/)[0];
+    assert.match(part, /<button class="act" type="button" data-copy="prompt">/, page);
+    assert.match(part, /<details><summary>/, page);
+    return part.match(/<code id="prompt" lang="en">([\s\S]*?)<\/code>/)[1];
+  });
+  assert.equal(prompts[0], prompts[1]);
+  for (let step = 1; step <= 9; step += 1) assert.match(prompts[0], new RegExp(`^## ${step}\\. `, "m"));
+  assert.match(prompts[0], /Never push to the default branch, and never merge/);
+  assert.doesNotMatch(prompts[0], /<(?!\/?$)[a-z]/i); // escaped, so nothing in it becomes part of the page
+});

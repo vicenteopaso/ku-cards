@@ -32,6 +32,7 @@ People should be able to see the deck, learn how to use it and find the files wi
 - REQ-0004-09: The buttons under a card MUST stay in the same place on the screen from card to card, however long its words are.
 - REQ-0004-10: The page MUST say that the ledger keeps the answers in the repository, who can read them, and that older entries cannot be changed. Its sample MUST be marked as invented.
 - REQ-0004-11: Every link MUST have the same underline, which draws itself, and buttons MUST change colour softly. Links inside a text MUST be underlined at rest, and nothing moves with reduced motion.
+- REQ-0004-12: A button MUST copy the prompt that installs the check, the same in both languages, and the visitor MUST be able to read it first.
 
 ## 4. How each one is checked
 
@@ -50,6 +51,7 @@ The names are those of the tests. `test/specs.test.mjs` fails if a requirement h
 | REQ-0004-09 | site: the buttons under a card do not move with its words |
 | REQ-0004-10 | site: the ledger is explained, and its sample is said to be invented |
 | REQ-0004-11 | site: every link has the same underline, and buttons change softly |
+| REQ-0004-12 | site: the install prompt is whole, the same in both languages, and can be read |
 
 These tests read the files. How the site looks and behaves in a browser is checked by hand.
 
