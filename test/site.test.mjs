@@ -107,3 +107,14 @@ test("site: the buttons under a card do not move with its words", () => {
     assert.match(text, /\.nav\{position:sticky;bottom:0;/, page);
   }
 });
+
+test("site: the ledger is explained, and its sample is said to be invented", () => {
+  for (const [page, whole, stays, invented] of [
+    ["index.html", /In a public repository, that is the whole world/, /The check refuses changes to older entries/, /with invented entries/],
+    ["index.es.html", /En un repositorio público, eso es todo el mundo/, /El control rechaza los cambios en entradas anteriores/, /con entradas inventadas/],
+  ]) {
+    const part = read(page).match(/<section class="band ledger"[\s\S]*?<\/section>/)[0];
+    for (const words of [whole, stays, invented]) assert.match(part, words, page);
+    assert.match(read(page), /"ledger": true/, page);
+  }
+});

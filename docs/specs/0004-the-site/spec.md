@@ -30,6 +30,7 @@ People should be able to see the deck, learn how to use it and find the files wi
 - REQ-0004-07: With reduced motion, the hand MUST stay still under the pointer.
 - REQ-0004-08: The four cards of the hand that lie face up MUST be one of each colour.
 - REQ-0004-09: The buttons under a card MUST stay in the same place on the screen from card to card, however long its words are.
+- REQ-0004-10: The page MUST say that the ledger keeps the answers in the repository, who can read them, and that older entries cannot be changed. Its sample MUST be marked as invented.
 
 ## 4. How each one is checked
 
@@ -46,6 +47,7 @@ The names are those of the tests. `test/specs.test.mjs` fails if a requirement h
 | REQ-0004-07 | site: the hand stays still when motion is reduced |
 | REQ-0004-08 | site: the hand shows one card of each colour |
 | REQ-0004-09 | site: the buttons under a card do not move with its words |
+| REQ-0004-10 | site: the ledger is explained, and its sample is said to be invented |
 
 These tests read the files. How the site looks and behaves in a browser is checked by hand.
 

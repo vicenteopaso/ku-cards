@@ -365,6 +365,37 @@ I did not check who maintains it.</code></pre></div></li>
 </div></section>
 
 <style>
+.ledger .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,88px);align-items:center}
+.ledger .lead{margin-top:18px;color:var(--soft)}.ledger ul{list-style:none;margin:26px 0 0;padding:0}
+.ledger ul li{padding:13px 0;border-top:1px solid var(--hair);color:var(--soft);line-height:1.5}.ledger ul b{display:block;color:var(--ink);font-weight:var(--strong)}
+.book{margin:0}.book ol{list-style:none;margin:0;padding:clamp(6px,1vw,14px) clamp(18px,2.6vw,36px);background:var(--paper);border-radius:8px;box-shadow:var(--lift)}
+.book li{display:grid;grid-template-columns:minmax(0,13.5em) minmax(0,1fr);gap:6px 22px;padding:18px 0;border-top:1px solid var(--hair);line-height:1.5;font-size:16px}.book li:first-child{border:0}
+.book code{font-size:13px;line-height:1.85;color:var(--soft);overflow-wrap:anywhere}.book q{quotes:none}
+.book small{display:block;font-size:13px;line-height:1.85;color:var(--soft)}
+/* The line that is still empty is yours. */
+.book .yours code,.book .yours small{color:var(--ink);font-weight:var(--strong)}.book .blank{display:block;height:3.1em;margin-top:6px;border:1.5px dashed var(--soft);border-radius:6px}
+.book figcaption{font-size:14px;color:var(--soft);margin-top:14px}
+@media(max-width:900px){.ledger .in{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.book li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band ledger" id="ledger"><div class="in">
+  <div class="say">
+    <h2>The answers stay in the repository</h2>
+    <p class="lead">Once a pull request is merged, hardly anyone opens it again. With the ledger, its answers are merged too, in a file of their own next to the code.</p>
+    <ul>
+      <li><b>Everyone who can read the code can read them.</b>In a public repository, that is the whole world. You write a different answer when you know that it stays.</li>
+      <li><b>Nobody rewrites them.</b>The check refuses changes to older entries. A correction is a new entry.</li>
+      <li><b>They are there when something breaks.</b>What nobody checked in March may explain what fails in October.</li>
+    </ul>
+  </div>
+  <figure class="book"><ol>
+    <li><code>38-shipping-rates.md</code><div><small class="keep">KU-03</small><q>I did not test what happens when the prices come back in another currency.</q></div></li>
+    <li><code>39-refund-test.md</code><div><small class="keep">KU-04</small><q>It fails now and then. I do not know why.</q></div></li>
+    <li><code>40-order-status.md</code><div><small class="keep">KU-02</small><q>I did not try it on a copy of production.</q></div></li>
+    <li class="yours"><code>41-your-change.md</code><div><small><span class="keep">KU-14</span>. What did you assume and never check?</small><span class="blank"></span></div></li>
+  </ol><figcaption>The folder <code>known-unknowns/</code>, with invented entries.</figcaption></figure>
+</div></section>
+
+<style>
 .setup .in>.lead{margin:16px 0 0;max-width:42em;color:var(--soft)}
 .flag{margin-top:18px;padding:12px 16px;border-radius:8px;background:var(--flag);color:var(--flagink);font-size:15px;max-width:52em}
 .do{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px clamp(24px,4vw,64px);padding:clamp(24px,3vw,40px) 0;border-top:1px solid var(--hair);align-items:start}
@@ -416,6 +447,11 @@ I found nothing that promises it.</code></pre></div></div>
       "paths": ["src/payments/**"]
     }
   ]
+}</code></pre></div></div>
+  <div class="do"><div><h3>Keep a ledger, and shuffle</h3><p><b>The ledger</b> keeps every answer in <code>known-unknowns/</code>, on your default branch. The author adds the file, so the check needs no permission to write.</p><p><b>The shuffle</b> asks one fixed card, the one you choose, and draws two others for each pull request. When one gets “nothing” or “n/a”, it deals another, once.</p></div>
+    <div class="code"><button type="button" data-copy>Copy</button><pre tabindex="0"><code>{
+  "ledger": true,
+  "shuffle": { "fixed": "KU-14" }
 }</code></pre></div></div>
   <div class="do"><div><h3>Safe to run</h3><p>You are giving it access to your pull requests, so here is what it does with that.</p></div>
     <ul>
@@ -532,7 +568,7 @@ I found nothing that promises it.</code></pre></div></div>
 <p class="end-answer"><a href="https://opa.so/">Vicente Opaso</a> does. The idea grew out of a comment on one of his LinkedIn posts.</p></div>
 <nav aria-label="Footer">
 <div><h2>The cards</h2><ul><li><a href="#use">How to use them</a></li><li><a href="#deck">The deck</a></li><li><a href="#files">Print and files</a></li><li><a href="#printed">Printed deck</a></li><li><a href="#licence">Licence</a></li></ul></div>
-<div><h2>The CI check</h2><ul><li><a href="#gate">What it does</a></li><li><a href="#setup">Set it up</a></li></ul></div>
+<div><h2>The CI check</h2><ul><li><a href="#gate">What it does</a></li><li><a href="#ledger">The ledger</a></li><li><a href="#setup">Set it up</a></li></ul></div>
 <div><h2>On GitHub</h2><ul><li><a href="https://github.com/vicenteopaso/ku-cards">ku-cards</a></li><li><a href="https://github.com/vicenteopaso/ku-cards-gate">ku-cards-gate</a></li></ul></div>
 <div><h2>Legal</h2><ul><li><a href="legal-notice.html">Legal notice</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="cookies.html">Cookie policy</a></li><li><a href="accessibility.html">Accessibility</a></li></ul></div>
 </nav></div>
