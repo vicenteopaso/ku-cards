@@ -2,18 +2,20 @@
 
 Entry point for AI coding agents. People: see [README.md](./README.md) and [CONTRIBUTING.md](./CONTRIBUTING.md).
 
-This repository holds KU Cards: 52 questions as text, pictures and print files. Everything in `dist/` is built from `cards/`, `deck.json`, `plates/` and `fonts/`.
+This repository holds KU Cards: 52 questions as text, pictures and print files. Everything in `dist/` is built from `cards/`, `deck.json`, `plates/` and `fonts/`. The check that asks the questions and the website live in [their own repositories](./docs/adr/0010-three-repositories.md).
 
 ## What wins
 
 **[Constitution](./docs/CONSTITUTION.md) → [`sdd.yaml`](./sdd.yaml) → [ADRs](./docs/adr/README.md) → [specs](./docs/specs/README.md) → other documents → code.** If a request conflicts with the Constitution, say so and stop.
+
+Read those that concern your change first. [`docs/README.md`](./docs/README.md) says which document answers what, and the [SDD guide](./docs/SDD_GUIDE.md) how a change starts.
 
 ## Commands
 
 ```bash
 npm ci
 npm run build    # writes dist/ and the table in README.md
-npm run verify   # tests, dist/ against a fresh build, documents; takes about a minute
+npm run verify   # lint, tests, dist/ against a fresh build, documents; takes about a minute
 npm run engrave  # only after a model changed; takes minutes
 ```
 

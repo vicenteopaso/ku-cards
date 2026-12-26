@@ -1,19 +1,15 @@
 # Specs
 
-A spec says what has to be true before somebody builds it. This follows [web-app-sdd-template](https://github.com/vicenteopaso/web-app-sdd-template), in a smaller form ([ADR-0007](../adr/0007-adopt-the-sdd-template.md)).
+A spec says what has to be true before somebody builds it. This follows [web-app-sdd-template](https://github.com/vicenteopaso/web-app-sdd-template) ([ADR-0009](../adr/0009-adopt-the-rest-of-the-template.md)).
 
-| Change | What it needs |
-| --- | --- |
-| **Small:** a typo, sharper wording with the same purpose, a patch of a dependency | A pull request |
-| **Normal:** a different question, a new or changed picture, a new file in `dist/` | A new or changed spec first, then the work, with a test for each requirement |
-| **Large:** the look of the deck, a format, a build tool, the licence | The same, plus an ADR that the owner approves before the work starts |
+How large a change is, and what it needs, is in the [SDD guide](../SDD_GUIDE.md).
 
-To start one, copy [`_template/`](./_template/spec.md) to `NNNN-short-name/`, take the next free number and add a line here.
+To start one, copy [`_template/`](./_template/spec.md) to `NNNN-short-name/`, take the next free number and add a line here. A large change also gets a [`plan.md`](./_template/plan.md).
 
 | # | Title | Status |
 | --- | --- | --- |
-| 0001 | [The deck](./0001-the-deck/spec.md) | draft |
-| 0002 | [The pictures](./0002-the-pictures/spec.md) | draft |
-| 0003 | [The published files](./0003-the-files/spec.md) | draft |
+| 0001 | [The deck](./0001-the-deck/spec.md) | implemented |
+| 0002 | [The pictures](./0002-the-pictures/spec.md) | implemented |
+| 0003 | [The published files](./0003-the-files/spec.md) | implemented |
 
-`draft`, `approved` (ready to build), `implemented`, or `superseded` by a later one. These three describe what exists already and stay `draft` until the owner has reviewed them.
+`draft`, `approved` (ready to build), `implemented`, or `superseded` by a later one. These three were written after the work they describe, to put its intent on record.

@@ -16,7 +16,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Added
 
 - A large picture of each front and of the back, with bleed, for online card printers: `dist/print/png/`.
-- Governance after web-app-sdd-template, in a small form: constitution, `sdd.yaml`, specs, checks and instructions for agents.
+- Governance after web-app-sdd-template: constitution, `sdd.yaml`, decision records, specs, guides, a linter, checks and instructions for agents.
 
 ## [0.1.0]
 

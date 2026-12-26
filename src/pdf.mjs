@@ -2,7 +2,7 @@
 // Nothing is dated, so the same cards always give the same file. Colours are sRGB.
 
 import { deflateSync, inflateSync } from "node:zlib";
-import { rect, round } from "./path.mjs";
+import { rect } from "./path.mjs";
 
 const UNIT = 72 / 254; // one card unit (0.1 mm) in points
 export const mm = (n) => (n * 72) / 25.4;

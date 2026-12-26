@@ -2,7 +2,7 @@
 
 The rules of this repository that do not change without the process at the end. Everything else can.
 
-> The invariants and their numbers come from [web-app-sdd-template](https://github.com/vicenteopaso/web-app-sdd-template). [ADR-0007](./adr/0007-adopt-the-sdd-template.md) records what was kept, retired and added here, because this is a deck of cards and not a website.
+> The invariants and their numbers come from [web-app-sdd-template](https://github.com/vicenteopaso/web-app-sdd-template). [ADR-0007](./adr/0007-adopt-the-sdd-template.md) records which invariants were kept, retired and added here, because this is a deck of cards and not a website, and [ADR-0009](./adr/0009-adopt-the-rest-of-the-template.md) everything else that was taken over.
 
 ## What wins
 

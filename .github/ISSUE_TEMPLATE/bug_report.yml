@@ -1,0 +1,28 @@
+name: Something does not work
+description: A fault in a picture, a print file, cards.json or a document
+title: "Fault: "
+labels: [bug]
+body:
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where?
+      options: [A picture or cards.json, A print file, A document, The build]
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: "A security problem? Do not write it here. Report it privately: https://github.com/vicenteopaso/ku-cards/security/advisories/new"
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see it too?
+      description: Steps, a link, or a picture. For print, the printer or the service.
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: Which version?
+      placeholder: v0.1.0, or a commit

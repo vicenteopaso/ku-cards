@@ -23,9 +23,24 @@ jobs:
         with:
           node-version-file: .nvmrc
       - run: npm ci
-      - run: npm test
+      - run: npm run lint
+      - name: Tests, with coverage
+        run: npm run coverage
       - name: dist/ matches the sources
         run: npm run check
+
+  test-coverage-check:
+    name: test-coverage-check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    if: github.event_name == 'pull_request'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Changed code comes with a changed test
+        run: node scripts/check-pr-tests.mjs
 
   sdd-check:
     name: sdd-check

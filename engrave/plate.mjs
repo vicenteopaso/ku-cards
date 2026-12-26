@@ -196,7 +196,7 @@ const strung = (seen, wires = []) => {
 };
 
 /** Leaves a thin dark margin where a nearer part passes in front, so that shapes stay apart. */
-const separate = ({ w, h, res, part, face, depth }, parts, margin) => {
+const separate = ({ w, h, res, part, depth }, parts, margin) => {
   const keep = new Uint8Array(w * h);
   const R = max(1, Math.round(margin * res));
   const ring = [];
