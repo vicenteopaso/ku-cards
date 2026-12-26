@@ -365,6 +365,37 @@ No revisé quién lo mantiene.</code></pre></div></li>
 </div></section>
 
 <style>
+.ledger .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,88px);align-items:center}
+.ledger .lead{margin-top:18px;color:var(--soft)}.ledger ul{list-style:none;margin:26px 0 0;padding:0}
+.ledger ul li{padding:13px 0;border-top:1px solid var(--hair);color:var(--soft);line-height:1.5}.ledger ul b{display:block;color:var(--ink);font-weight:var(--strong)}
+.book{margin:0}.book ol{list-style:none;margin:0;padding:clamp(6px,1vw,14px) clamp(18px,2.6vw,36px);background:var(--paper);border-radius:8px;box-shadow:var(--lift)}
+.book li{display:grid;grid-template-columns:minmax(0,13.5em) minmax(0,1fr);gap:6px 22px;padding:18px 0;border-top:1px solid var(--hair);line-height:1.5;font-size:16px}.book li:first-child{border:0}
+.book code{font-size:13px;line-height:1.85;color:var(--soft);overflow-wrap:anywhere}.book q{quotes:none}
+.book small{display:block;font-size:13px;line-height:1.85;color:var(--soft)}
+/* The line that is still empty is yours. */
+.book .yours code,.book .yours small{color:var(--ink);font-weight:var(--strong)}.book .blank{display:block;height:3.1em;margin-top:6px;border:1.5px dashed var(--soft);border-radius:6px}
+.book figcaption{font-size:14px;color:var(--soft);margin-top:14px}
+@media(max-width:900px){.ledger .in{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.book li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band ledger" id="ledger"><div class="in">
+  <div class="say">
+    <h2>Las respuestas se quedan en el repositorio</h2>
+    <p class="lead">Una vez fusionado un pull request, casi nadie lo vuelve a abrir. Con el registro, sus respuestas también se fusionan, en un archivo propio junto al código.</p>
+    <ul>
+      <li><b>Quien puede leer el código puede leerlas.</b>En un repositorio público, eso es todo el mundo. La respuesta que escribes es otra cuando sabes que se queda.</li>
+      <li><b>Nadie las reescribe.</b>El control rechaza los cambios en entradas anteriores. Una corrección es una entrada nueva.</li>
+      <li><b>Están ahí cuando algo se rompe.</b>Lo que nadie comprobó en marzo puede explicar lo que falla en octubre.</li>
+    </ul>
+  </div>
+  <figure class="book"><ol>
+    <li><code>38-shipping-rates.md</code><div><small class="keep">KU-03</small><q>No probé qué pasa cuando los precios vuelven en otra moneda.</q></div></li>
+    <li><code>39-refund-test.md</code><div><small class="keep">KU-04</small><q>Falla de vez en cuando. No sé por qué.</q></div></li>
+    <li><code>40-order-status.md</code><div><small class="keep">KU-02</small><q>No lo probé con una copia de producción.</q></div></li>
+    <li class="yours"><code>41-your-change.md</code><div><small><span class="keep">KU-14</span>. ¿Qué diste por hecho y nunca comprobaste?</small><span class="blank"></span></div></li>
+  </ol><figcaption>La carpeta <code>known-unknowns/</code>, con entradas inventadas.</figcaption></figure>
+</div></section>
+
+<style>
 .setup .in>.lead{margin:16px 0 0;max-width:42em;color:var(--soft)}
 .flag{margin-top:18px;padding:12px 16px;border-radius:8px;background:var(--flag);color:var(--flagink);font-size:15px;max-width:52em}
 .do{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px clamp(24px,4vw,64px);padding:clamp(24px,3vw,40px) 0;border-top:1px solid var(--hair);align-items:start}
@@ -416,6 +447,11 @@ No encontré nada que lo prometa.</code></pre></div></div>
       "paths": ["src/payments/**"]
     }
   ]
+}</code></pre></div></div>
+  <div class="do"><div><h3>Lleva un registro y baraja</h3><p><b>El registro</b> guarda cada respuesta en <code>known-unknowns/</code>, en tu rama principal. El archivo lo agrega quien hace el cambio, así que el control no necesita permiso para escribir.</p><p><b>Al barajar</b>, el control pregunta una carta fija, la que tú elijas, y saca otras dos para cada pull request. Si una recibe «nothing» o «n/a», reparte otra, una sola vez.</p></div>
+    <div class="code"><button type="button" data-copy>Copiar</button><pre tabindex="0"><code>{
+  "ledger": true,
+  "shuffle": { "fixed": "KU-14" }
 }</code></pre></div></div>
   <div class="do"><div><h3>Se puede usar con confianza</h3><p>Le das acceso a tus pull requests, así que esto es lo que hace con él.</p></div>
     <ul>
@@ -533,7 +569,7 @@ No encontré nada que lo prometa.</code></pre></div></div>
 <p class="end-answer">De <a href="https://opa.so/">Vicente Opaso</a>. La idea surgió de un comentario en una de sus publicaciones de LinkedIn.</p></div>
 <nav aria-label="Pie de página">
 <div><h2>Las cartas</h2><ul><li><a href="#use">Cómo se usan</a></li><li><a href="#deck">El mazo</a></li><li><a href="#files">Impresión y archivos</a></li><li><a href="#printed">Mazo impreso</a></li><li><a href="#licence">Licencia</a></li></ul></div>
-<div><h2>El control de CI</h2><ul><li><a href="#gate">Qué hace</a></li><li><a href="#setup">Instalación</a></li></ul></div>
+<div><h2>El control de CI</h2><ul><li><a href="#gate">Qué hace</a></li><li><a href="#ledger">El registro</a></li><li><a href="#setup">Instalación</a></li></ul></div>
 <div><h2>En GitHub</h2><ul><li><a href="https://github.com/vicenteopaso/ku-cards">ku-cards</a></li><li><a href="https://github.com/vicenteopaso/ku-cards-gate">ku-cards-gate</a></li></ul></div>
 <div><h2>Legal</h2><ul><li><a href="legal-notice.es.html">Aviso legal</a></li><li><a href="privacy.es.html">Política de privacidad</a></li><li><a href="cookies.es.html">Política de cookies</a></li><li><a href="accessibility.es.html">Accesibilidad</a></li></ul></div>
 </nav></div>
