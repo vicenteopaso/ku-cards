@@ -428,7 +428,7 @@ Work through the steps in order. Talk to me in the language I use with you.
 
 Find out, and tell me in a few lines:
 
-- Is this repository on GitHub, and may GitHub Actions run in it? Do its settings allow actions from other owners? You may not be able to see that. If so, say it.
+- Is this repository on GitHub, and may GitHub Actions run in it? The gate works nowhere else yet. If it cannot run here, stop, and offer to report which tool this repository uses, as in step 9. Do its settings allow actions from other owners? You may not be able to see that. If so, say it.
 - Which branch is the default one?
 - Is the gate here already? Look for `ku-cards-gate` in `.github/workflows/`. If it is, do not install it twice: compare it with these steps and suggest an update.
 - Which of these files exist: `AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`, a pull request template, `.github/ku-cards.json`? Does `CLAUDE.md` already import `AGENTS.md`?
@@ -542,7 +542,9 @@ Finish with a short report:
   1. Review and merge the pull request. The settings count from then on.
   2. Watch it for some pull requests. Those that are already open need an answer as well, in a new file if I chose the ledger.
   3. When I trust it, set `mode: block` and make the check `ku-cards` required in the branch rules. Without that, a failed check is only a red cross. Offer to prepare the change, and touch the branch rules only if I say so.
-- How to remove it: delete the workflow, `.github/ku-cards.json`, `.github/ku-cards.md` and the lines that point to it. The entries in `known-unknowns/` can stay.</code></pre></div></details></div></div>
+- How to remove it: delete the workflow, `.github/ku-cards.json`, `.github/ku-cards.md` and the lines that point to it. The entries in `known-unknowns/` can stay.
+
+If one of these steps was wrong, unclear or did not work, its makers want to know. Write a short report: the step, what you ran, what came back, and which agent you are. Leave out code, names, paths and everything else that is private in this repository. Show it to me with this link, and send it only if I say yes: https://github.com/vicenteopaso/ku-cards-gate/issues/new/choose</code></pre></div></details></div></div>
   <div class="do"><div><h3>Add the workflow</h3><p>Save it as <code>.github/workflows/ku-cards.yml</code>. It needs no checkout and no secret: the token of the job is enough.</p><p>Safer still, pin the commit of the release in place of the tag.</p></div>
     <div class="code"><button type="button" data-copy>Copy</button><pre tabindex="0"><code>name: Known unknowns
 
@@ -597,6 +599,12 @@ I found nothing that promises it.</code></pre></div></div>
       <li><b>What you read is what runs.</b> Plain JavaScript, no runtime dependencies, no bundle.</li>
       <li><b>A pull request cannot loosen its own check.</b> Settings come from the base branch.</li>
       <li><b>No diff, no pass.</b> If it cannot read the whole diff, it says so and fails.</li>
+    </ul></div>
+  <div class="do" id="feedback"><div><h3>Tell us what does not work</h3><p>The check is open source and young. If it asks the wrong thing, misses something or does not install, that report is the most useful help there is.</p></div>
+    <ul>
+      <li><b>Something went wrong, or is unclear.</b> <a href="https://github.com/vicenteopaso/ku-cards-gate/issues/new/choose">Report it on GitHub</a>. A few lines are enough. Leave out secrets and private code.</li>
+      <li><b>You use another pipeline.</b> Today it works with GitHub Actions only. <a href="https://github.com/vicenteopaso/ku-cards-gate/issues/new/choose">Tell us which one you use</a>, so that we know what to build next.</li>
+      <li><b>You want to change it yourself.</b> Pull requests are welcome, from people and from agents. Start with the <a href="https://github.com/vicenteopaso/ku-cards-gate/blob/main/CONTRIBUTING.md">guide for contributors</a>.</li>
     </ul></div>
 </div></section>
 

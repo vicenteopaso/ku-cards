@@ -142,3 +142,12 @@ test("site: the install prompt is whole, the same in both languages, and can be 
   assert.match(prompts[0], /Never push to the default branch, and never merge/);
   assert.doesNotMatch(prompts[0], /<(?!\/?$)[a-z]/i); // escaped, so nothing in it becomes part of the page
 });
+
+test("site: it says where to report a problem and how to contribute", () => {
+  const gate = "https://github.com/vicenteopaso/ku-cards-gate";
+  for (const page of ["index.html", "index.es.html"]) {
+    const part = read(page).match(/<div class="do" id="feedback">[\s\S]*?<\/ul><\/div>/)[0];
+    assert.ok(part.includes(`"${gate}/issues/new/choose"`), page);
+    assert.ok(part.includes(`"${gate}/blob/main/CONTRIBUTING.md"`), page);
+  }
+});
