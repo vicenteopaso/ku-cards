@@ -1,3 +1,5 @@
+<img src="dist/logo/icon.svg" width="96" height="96" alt="">
+
 # KU Cards
 
 **Fifty-two questions that get an AI coding agent, or anyone else, to say what they did not check.**

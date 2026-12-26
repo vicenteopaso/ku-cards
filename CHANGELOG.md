@@ -4,6 +4,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- A logo: the flower on the back of the cards, with its one white petal, in `dist/logo/`.
+
 ## [0.1.0]
 
 ### Added

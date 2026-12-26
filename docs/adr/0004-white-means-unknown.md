@@ -15,6 +15,6 @@ Fifty-two pictures by one hand can still look like fifty-two ideas. The deck nee
 
 ## Consequences
 
-- The back follows the same rule: a rosette of fifty-two petals, one of them blank.
+- The back follows the same rule: a rosette of fifty-two petals, one of them blank. The logo is the same flower, drawn to be read small.
 - On paper the unknown part can be left unprinted, or finished in foil with the spot mask.
 - Contrast, line count, margins, bleed and the white rule are tested in `test/design.test.mjs`.
